@@ -1,0 +1,95 @@
+music=True backClipNull=True
+selected alpha=1.00 scale=1.07 dim alpha=0.45
+shot Unity_Menu_V3.png bytes=1529953
+mirrors=6 unlocked=1 draped=5
+shot Unity_ChapterSelect_V3.png bytes=1623950
+accessibility textScale=1.25 bg=0.8 quality=PC
+shot Unity_Settings_V3.png bytes=1577573
+shot menu_frames_v3/f_000.png bytes=1619460
+shot menu_frames_v3/f_001.png bytes=1619542
+shot menu_frames_v3/f_002.png bytes=1618874
+shot menu_frames_v3/f_003.png bytes=1619755
+shot menu_frames_v3/f_004.png bytes=1619721
+shot menu_frames_v3/f_005.png bytes=1618449
+shot menu_frames_v3/f_006.png bytes=1618243
+shot menu_frames_v3/f_007.png bytes=1617079
+shot menu_frames_v3/f_008.png bytes=1617307
+shot menu_frames_v3/f_009.png bytes=1616275
+shot menu_frames_v3/f_010.png bytes=1615883
+shot menu_frames_v3/f_011.png bytes=1616083
+shot menu_frames_v3/f_012.png bytes=1617489
+shot menu_frames_v3/f_013.png bytes=1615259
+shot menu_frames_v3/f_014.png bytes=1615999
+shot menu_frames_v3/f_015.png bytes=1615794
+shot menu_frames_v3/f_016.png bytes=1617258
+shot menu_frames_v3/f_017.png bytes=1617732
+shot menu_frames_v3/f_018.png bytes=1616390
+shot menu_frames_v3/f_019.png bytes=1615897
+shot menu_frames_v3/f_020.png bytes=1615921
+shot menu_frames_v3/f_021.png bytes=1616276
+shot menu_frames_v3/f_022.png bytes=1615913
+shot menu_frames_v3/f_023.png bytes=1616464
+shot menu_frames_v3/f_024.png bytes=1618805
+shot menu_frames_v3/f_025.png bytes=1618147
+shot menu_frames_v3/f_026.png bytes=1618806
+shot menu_frames_v3/f_027.png bytes=1618575
+shot menu_frames_v3/f_028.png bytes=1617406
+shot menu_frames_v3/f_029.png bytes=1617996
+shot menu_frames_v3/f_030.png bytes=1618595
+shot menu_frames_v3/f_031.png bytes=1617805
+shot menu_frames_v3/f_032.png bytes=1617465
+shot menu_frames_v3/f_033.png bytes=1618291
+shot menu_frames_v3/f_034.png bytes=1618205
+shot menu_frames_v3/f_035.png bytes=1618197
+shot menu_frames_v3/f_036.png bytes=1618573
+shot menu_frames_v3/f_037.png bytes=1618083
+shot menu_frames_v3/f_038.png bytes=1617989
+shot menu_frames_v3/f_039.png bytes=1618550
+shot menu_frames_v3/f_040.png bytes=1618682
+shot menu_frames_v3/f_041.png bytes=1617205
+shot menu_frames_v3/f_042.png bytes=1615803
+shot menu_frames_v3/f_043.png bytes=1617085
+shot menu_frames_v3/f_044.png bytes=1616571
+shot menu_frames_v3/f_045.png bytes=1616084
+shot menu_frames_v3/f_046.png bytes=1616269
+shot menu_frames_v3/f_047.png bytes=1615548
+shot menu_frames_v3/f_048.png bytes=1615088
+shot menu_frames_v3/f_049.png bytes=1614933
+shot menu_frames_v3/f_050.png bytes=1615278
+shot menu_frames_v3/f_051.png bytes=1615725
+shot menu_frames_v3/f_052.png bytes=1616096
+shot menu_frames_v3/f_053.png bytes=1616744
+shot menu_frames_v3/f_054.png bytes=1616218
+shot menu_frames_v3/f_055.png bytes=1616896
+shot menu_frames_v3/f_056.png bytes=1617205
+shot menu_frames_v3/f_057.png bytes=1615737
+shot menu_frames_v3/f_058.png bytes=1616591
+shot menu_frames_v3/f_059.png bytes=1617395
+shot menu_frames_v3/f_060.png bytes=1616518
+shot menu_frames_v3/f_061.png bytes=1616853
+shot menu_frames_v3/f_062.png bytes=1617552
+shot menu_frames_v3/f_063.png bytes=1617385
+shot menu_frames_v3/f_064.png bytes=1617335
+shot menu_frames_v3/f_065.png bytes=1617137
+shot menu_frames_v3/f_066.png bytes=1617531
+shot menu_frames_v3/f_067.png bytes=1617374
+shot menu_frames_v3/f_068.png bytes=1617553
+shot menu_frames_v3/f_069.png bytes=1618333
+shot menu_frames_v3/f_070.png bytes=1617937
+shot menu_frames_v3/f_071.png bytes=1617403
+menu frames=72
+pause=True ingameUI=True
+shot Unity_Pause_V3.png bytes=1511414
+auditor:
+| Metric | Actual | Quota | Result |
+|---|---|---|---|
+| Room zones | 1 | >= 32 | FAIL |
+| Camera rail | 28.5 m | >= 1600 m | FAIL |
+| Co-op puzzles | 1 | 8-10 | FAIL |
+| Stealth arenas | 0 | 5-6 | FAIL |
+| Chases | 0 | 2-3 | FAIL |
+| Boss (phases) | 0 (0) | 1 (>= 3 phases) | FAIL |
+| Secrets | 1 | >= 5 | FAIL |
+| Estimated playtime | 4.7 min | >= 80 min | FAIL |
+| Zero-Primitive Check | clean | 0 visible primitives | PASS |
+OVERALL: FAIL

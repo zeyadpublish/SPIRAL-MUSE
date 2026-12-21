@@ -1,0 +1,12 @@
+bow: shot=True aiming=True speedMult=0.35
+bow/rope: cut=True crateDrop=0.80m arrowHit= arrowPos=(4.41, 5.07, 0.30) verdict=PASS
+wrench/breakable: hit=True broken=True target=BreakableCrate verdict=PASS
+wrench/valve: hit=True target=Valve
+valve/gate: open=True turned=360deg gateTravel=2.20m verdict=PASS
+flashlight: on=True beamEnabled=True batteryDrained=0.0080 verdict=PASS
+umbrella/freefall: time=0.52s y=-0.01
+umbrella/glide: time=1.88s freefall=0.52s driftedX=0.00m verdict=PASS
+boost: started=True
+boost/ledge: archerY=0.99 ledgeY=1.02 dy=0.03 verdict=PASS
+callout: heard=1 listenerCount=1 pulseIntensity=1.5 verdict=PASS
+TOOLS TEST: 7 PASS, 0 FAIL

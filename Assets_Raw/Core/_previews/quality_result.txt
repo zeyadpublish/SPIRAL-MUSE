@@ -1,0 +1,8 @@
+start x=-10
+r1 archerX=-9.0
+wallStop z=3.84
+r3 archerX=103.0
+r6 archerX=271.0
+frames=577 duration=48s fps=12
+traversal startX=-10.0 maxX=287.2 endX=287.2 grounded=True speed=2.30
+DONE

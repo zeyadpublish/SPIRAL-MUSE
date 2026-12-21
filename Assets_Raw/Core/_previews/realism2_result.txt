@@ -1,0 +1,12 @@
+v3 close-camera proof start
+wall sprint+slide maxZ=2.74 finalZ=2.74 PASS=True
+forward-only minFacingVelocityDot=0.95 PASS=True
+bump non-pushable moved=0.000m
+bump ungrabbed crate moved=0.057m PASS=True
+grab-push crate dx=0.99m grabbing=True PASS=True
+grab-pull+release crate x=-3.73 released=True
+cart lone-handle dx=0.00m
+cart two-handle dx=3.11m PASS=True
+bow arrow hit=Crate_Body stuck=True
+umbrella descent 3.92s minVy=-1.20 PASS=True
+frames=673 duration=56s fps=12

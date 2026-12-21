@@ -1,0 +1,11 @@
+start enclosed room, camera=(-6.45, 1.74, -2.78)
+facing east dot=1.00 speed=2.30 animSpeed=1.00
+facing west dot=1.00
+wall collision maxZ=2.83 (inner wall z=3.00) PASS=True
+crate push dx=4.56m rotDelta=148.6deg crateVel=0.00 PASS=True
+bow shot=True facingDot=0.97
+arrow hit=Crate_Body stuck=True PASS=True
+umbrella descent 3.92s from 2.75m minVy=-1.20 (terminal -1.2) PASS=True
+cart lone-pusher dx=0.00m in 5s
+cart two-child dx=3.83m in 8s PASS=True
+frames=721 duration=60s fps=12
