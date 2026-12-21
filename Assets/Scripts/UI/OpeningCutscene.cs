@@ -122,7 +122,7 @@ namespace Spiral.UI
             Beat = "prison_wake";
             Detach(mira, prisonWakeMira);
             Detach(ren, prisonWakeRen);
-            if (cam) { cam.position = new Vector3(28f, 2.2f, -7.5f); cam.LookAt(new Vector3(28f, 1.2f, 2f)); }
+            if (cam) { cam.position = new Vector3(28f, 2.0f, -4.4f); cam.LookAt(new Vector3(28f, 1.2f, 2f)); }
             if (monster) monster.gameObject.SetActive(false);
             yield return FadeTo(0f, 0.45f);
             yield return Wait(3.4f);
@@ -157,14 +157,57 @@ namespace Spiral.UI
             Elapsed += Time.deltaTime;
             if (!_done && ((UnityEngine.InputSystem.Keyboard.current != null && (UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame || UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame))))
                 Skip();
-            if (cam && monster && Beat != "park" && Beat != "prison_wake" && Beat != "gameplay_begins")
+            if (cam) CinematicCamera();
+        }
+
+        private Vector3 _lookCur = new Vector3(0.4f, 1f, 1.6f);
+        private bool _lookInit;
+
+        /// <summary>Close diorama camera per beat: characters large and
+        /// readable, playground/fence/forest filling frame, grab closeups.</summary>
+        private void CinematicCamera()
+        {
+            Vector3 pos, look;
+            var m = monster ? monster.position : Vector3.zero;
+            var mid = (m + (ren ? ren.position : m)) * 0.5f;
+            switch (Beat)
             {
-                var target = new Vector3(monster.position.x * 0.72f, 3.6f, -10f);
-                cam.position = Vector3.Lerp(cam.position, target, Time.deltaTime * 1.6f);
-                cam.LookAt(new Vector3(monster.position.x * 0.85f, 1.1f, 3f));
+                case "park": // close two-shot, playground foreground
+                    pos = new Vector3(0.4f, 1.9f, -5.4f);
+                    look = new Vector3(0.4f, 1.0f, 1.6f);
+                    break;
+                case "monster_burst": // track monster through fence gap
+                    pos = m + new Vector3(2.6f, 1.7f, -5.6f);
+                    look = m + new Vector3(0f, 1.4f, 0f);
+                    break;
+                case "grab_mira_legs": // closeup on the grab
+                    pos = m + new Vector3(1.7f, 1.4f, -4.0f);
+                    look = m + new Vector3(0f, 1.0f, 0f);
+                    break;
+                case "drag_mira":
+                case "ren_shocked":
+                case "ren_chase": // side tracking, both in frame
+                    pos = mid + new Vector3(0.6f, 2.0f, -6.2f);
+                    look = mid + new Vector3(0f, 1.1f, 0f);
+                    break;
+                case "grab_ren_face": // closeup face grab
+                    pos = m + new Vector3(-1.6f, 1.5f, -4.2f);
+                    look = m + new Vector3(0f, 1.2f, 0f);
+                    break;
+                case "run_to_spiral": // pull wide, spiral house + forest
+                    pos = new Vector3(-5.5f, 3.0f, -7.5f);
+                    look = m + new Vector3(0f, 1.6f, 0f);
+                    break;
+                default: // prison wake medium shot, cell doors behind kids
+                    pos = new Vector3(28f, 2.0f, -4.4f);
+                    look = new Vector3(28f, 1.25f, 2f);
+                    break;
             }
-            else if (Beat == "park" && cam)
-                cam.position += Vector3.right * (Time.deltaTime * 0.12f);
+            if (!_lookInit) { _lookCur = look; _lookInit = true; }
+            float k = 1f - Mathf.Exp(-2.4f * Time.deltaTime);
+            cam.position = Vector3.Lerp(cam.position, pos, k);
+            _lookCur = Vector3.Lerp(_lookCur, look, k);
+            cam.LookAt(_lookCur);
         }
 
         public void Skip()
