@@ -37,3 +37,71 @@
 15:42:24   blobs uploaded=2 cached=124
 15:42:30   commit 5b6763efe537cf3882e7e25057c95a08a6c77f09
 15:42:30 batch (root)#0: 17 files 1MB
+15:42:32   blobs uploaded=6 cached=11
+15:42:38   commit 5c07c9311902b41caf9741e14a79ebacd4045be1
+15:42:38 skip Assets/Fonts#0 unchanged
+15:42:38 skip Assets/Audio#0 unchanged
+15:42:38 skip Assets/Animations#0 unchanged
+15:42:38 skip Assets_Raw/Animations#0 unchanged
+15:42:38 batch Assets_Raw/Core#1: 2000 files 62MB
+15:42:41   blobs uploaded=0 cached=2000
+15:43:34   commit 561fbd0640326ae45b0d9540d9d0dd88286cb2da
+15:43:34 batch Assets/Scenes#0: 30 files 69MB
+15:44:14   blobs uploaded=12 cached=18
+15:44:21   commit 5200a298e5ddc5a6922aa6c94d5116972031c6eb
+15:44:22 batch Assets_Raw/Core#6: 1847 files 75MB
+15:44:26   blobs uploaded=2 cached=1845
+15:45:12   commit b92bf83aaa9a397b2844fc0f627defb9396c0e7c
+15:45:13 batch Assets_Raw/Core#4: 2000 files 81MB
+15:46:00   blobs uploaded=137 cached=1863
+15:46:52   commit 35f0b45bbb35db0d007116b6f5af75b28a1e1281
+15:46:53 batch Assets_Raw/Core#3: 2000 files 90MB
+15:46:56   blobs uploaded=0 cached=2000
+15:48:27   commit a7cd6f4724eda8d9741ec6373d5ef37b8777a87e
+15:48:29 batch Assets_Raw/Core#2: 2000 files 92MB
+15:48:32   blobs uploaded=0 cached=2000
+15:49:20   commit 743e455ba6b07422f79ca212928b989720d136c9
+15:49:20 batch Assets_Raw/SketchfabMenu#0: 10 files 132MB
+15:49:38   blobs uploaded=10 cached=0
+15:49:43   commit db0d889a849ffcbe881438bcbf6d62173acbe087
+15:49:43 skip Assets_Raw/Itch#0 unchanged
+15:49:43 skip Assets_Raw/Characters#0 unchanged
+15:49:44 batch Assets/Textures#0: 744 files 606MB
+15:49:47   blobs uploaded=0 cached=744
+15:50:07   commit 9044aada3bf7977c92eeca7ea0d95598f80fb094
+15:50:08 batch Assets_Raw/Core#5: 2000 files 815MB
+16:02:25   blobs uploaded=727 cached=1273
+Traceback (most recent call last):
+  File "/home/hatch/workspace/custom-connectors/custom.github/bin/spiral_lfs_push.py", line 40, in api
+    with urllib.request.urlopen(req, timeout=timeout) as x:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 422: Unprocessable Entity
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/custom-connectors/custom.github/bin/spiral_lfs_push.py", line 288, in <module>
+    main()
+  File "/home/hatch/workspace/custom-connectors/custom.github/bin/spiral_lfs_push.py", line 255, in main
+    st, ref, _ = api("PATCH", "/git/refs/heads/main", {"sha": commit["sha"], "force": False})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/custom-connectors/custom.github/bin/spiral_lfs_push.py", line 52, in api
+    raise RuntimeError(f"{method} {path} -> {e.code} {detail}")
+RuntimeError: PATCH /git/refs/heads/main -> 422 {"message":"Update is not a fast forward","documentation_url":"https://docs.github.com/rest/git/refs#update-a-reference","status":"422"}

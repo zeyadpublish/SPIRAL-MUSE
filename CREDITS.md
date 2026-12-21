@@ -46,3 +46,44 @@ Gothic cloister Zoilo CC BY; Graveyard Angel Cultural Heritage Imaging Free Stan
 
 ## Menu/opening Sketchfab 2026-12-21 CC BY
 Pine Wenedi; Pine Forest Sereib; Snail House santos; Playground lucascsar; Kids Playground 99.Miles; Iron Fence plaggy; Gate Pack Oxygen3D; Prison Door Rivaldragon; Necromorph wojciechmiedziocha (IP check); Lanky Creature Pano (concept check).
+
+## New Hunt 2026-12-21 (30 files, Assets_Raw/NewHunt)
+browser-download-20261221T161947.976105661Z-0-kenney_graveyard-kit_5.0.zip
+browser-download-20261221T162029.578175969Z-1-kenney_nature-kit.zip
+browser-download-20261221T162044.509317388Z-2-kenney_furniture-kit.zip
+browser-download-20261221T162241.497926180Z-3-lighthouse.blend
+browser-download-20261221T162413.859260520Z-4-grave_coffin_4k_pbr_textures.glb
+browser-download-20261221T162445.981903284Z-5-abandoned_playground.glb
+browser-download-20261221T162512.991839707Z-6-pine-forest.zip
+browser-download-20261221T162540.679112387Z-7-decaying_prison_cell_interior.glb
+browser-download-20261221T162627.461347592Z-8-horror_doll.glb
+browser-download-20261221T162708.955039050Z-9-angel_statue.glb
+browser-download-20261221T162730.290980611Z-10-dusty_antique_mirror_free.glb
+browser-download-20261221T162752.957119696Z-11-old_lantern_game_ready_asset.glb
+browser-download-20261221T162817.358030541Z-12-antique_curiosity_skull_cabinet.glb
+browser-download-20261221T162845.257108261Z-13-old_hospital_bed_pbrgr.glb
+browser-download-20261221T162917.466155950Z-14-abandoned_carousel.glb
+browser-download-20261221T162948.296743983Z-15-factory_machine.glb
+browser-download-20261221T163025.829327469Z-16-old_lighthouse.glb
+browser-download-20261221T163108.661392250Z-17-mossy_wooden_crates.glb
+browser-download-20261221T163435.863985923Z-0-wendigo.glb
+browser-download-20261221T163502.299799747Z-1-victorian_child_-_low_poly_character_model.glb
+browser-download-20261221T163645.484847051Z-2-adventurer-boy-walking.zip
+browser-download-20261221T163709.919323269Z-3-archer-girl.zip
+browser-download-20261221T164019.736090530Z-4-Aj.fbx
+browser-download-20261221T164144.803190497Z-5-Erika_Archer_With_Bow_Arrow.fbx
+browser-download-20261221T164223.745777838Z-6-kenney_castle-kit.zip
+browser-download-20261221T164246.652456218Z-7-kenney_factory-kit_3.0.zip
+browser-download-20261221T164335.664571387Z-8-F07_Blender.zip
+browser-download-20261221T164400.206847848Z-9-kenney_pirate-kit.zip
+browser-download-20261221T164425.279139857Z-10-weathered_wrench_game_model.glb
+browser-download-20261221T164440.223944471Z-11-kenney_modular-dungeon-kit_1.0.zip
+AJ (Mixamo) = new Ren; Erika Archer With Bow Arrow (Mixamo) = new Mira. Kenney kits CC0. Sketchfab GLBs CC BY per download dialog - verify author credits before commercial.
+
+## HERO characters (2026-12-21, Zeyad approved)
+Mira + Ren generated in Zeyad's own CGTrader AI account (Hero Asset):
+- Homeless Horror Girl https://www.cgtrader.com/ai-3d-model-generator/3d-models/homeless-horror-girl-3d-model-wfmpudvaugk
+- Homeless Tinkerer Boy https://www.cgtrader.com/ai-3d-model-generator/3d-models/homeless-tinkerer-boy-character-3d-model-kavxxnmkehj
+Decimated 595k->30k tris, fitted mixamorig armature + auto weights (Blender),
+Mixamo humanoid animations retargeted in Unity. License terms: CGTrader AI
+generated in user's account; verify commercial terms before release.

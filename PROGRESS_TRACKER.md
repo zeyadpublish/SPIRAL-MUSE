@@ -631,3 +631,34 @@ Multiplayer automatic: host=Ren (most missions: Ch1 2v1, Ch2 5v2,
 Ch3 3v2 wrench vs bow), guest=Mira (fewer, distinct bow/zipline/
 stealth missions). See MULTIPLAYER_MISSIONS.md.
 Opening skip input fixed to InputSystem.
+
+## HERO Mira/Ren applied (2026-12-21, Zeyad approved photos)
+CGTrader AI Hero Asset homeless dirty kids replace AJ/Erika + old chibi.
+Blender: weld, decimate 595,620/595,637 -> 29,998/30,000 polys, fitted
+mixamorig armature (A-pose limbs), automatic weights (3/0 unweighted),
+posed deformation renders checked. FBX 1.80m, prefab scale 0.42 = 0.756m.
+Assets/Models/CharactersHero/HERO_{Mira,Ren}.fbx, textures 1024 PBR
+Assets/Textures/CharactersHero. HeroCharSwap: humanoid avatar, player
+prefabs (gameplay/slice/skin select via prefab), Opening + SkinSelect
+scene instances, BowVisual->Mira LeftHand, WrenchVisual->Ren RightHand
+(Ren mesh already holds wrench). OpeningBuilder paths updated to HERO.
+
+## Vertical slice rebuild (2026-12-21, Zeyad: only UI good)
+- SliceBuilder.cs: Opening rebuilt + Ch1 Act1 restyled in place. Removed
+  green flood sheets, T-pose doll, HQSwap red skull-cabinet/skeleton doll,
+  shattered HQ_Cloister (decimation broken), white OP pine forest/pine tree
+  (zero-bounds FBX), white hero kids in opening (reverted PlushAlt/KidAlt
+  textured), invisible OP iron fence/playground (zero bounds) replaced
+  KK fence_gate + carnival swing ride. HQ angel/coffin/crates/lantern/mirror
+  dressing all 8 rooms, PBR stone/bone/wood/metal re-skin, per-room warm +
+  teal practicals, deep-teal fog, closer camera (5.7m, FOV40), giant plush
+  doll patrol Room6. Opening camera run_to_spiral now tracks monster.
+- Frame gate personally viewed: opening f_040/f_090/f_180/f_240/f_330,
+  Ch1 rooms 1/3/6/8 + recorder frames 100/300. Iterated 4x.
+- SLICE_v1.mp4 78.6s 960x540: opening 368f/24.5s all beats + Ch1 Act1
+  649f recorder (timeout before result file, bow/valve not re-verified).
+- HONEST GAPS: still below UI quality. Ch1 too dark, white cloth/crates
+  blow out, floor swirl texture, Room1 north wall near-black, carousel
+  colors bright, prison bars white/kids tiny, monster partly occluded by
+  gate pillar, Ren cap oversized. EXE release NOT done (internal gate not
+  passed); GitHub LFS push started.
