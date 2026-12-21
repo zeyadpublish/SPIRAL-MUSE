@@ -513,3 +513,13 @@ stops short of threshold (endX=394.3 vs mirror 408).
 
 ## HQ Sketchfab Swap-In (2026-12-21)
 15 models Blender-processed (decimate: cloister 1.01M->60k, coffin 240k->20k, beetle 240k->15k, lighthouse 252k->40k, ferris 181k->42k, doll 67k->42k; textures <=1024) to Assets/Models/HQ/*.fbx embedded. Swapped into Ch1_Act1/2/4, Ch2_Act1/2, Ch3_Act1/2 showcase rooms + Testbed (bed/wheelchair/lighthouse): angel, coffins, skull cabinet, creepy doll, REAL CC0 stag beetle enemy, ornate mirror, lanterns, crates/barrels, cloister, vampire corridor, conveyor, ferris backdrop. Fitted MeshColliders every mesh (doll 161, corridor 382, ferris 116, conveyor 72, mirror 31), warm practical light per HQ prop. Video QUALITY_HQ.mp4 56s before/after (hq_result.txt: traversal grounded, angel collision z=3.38 — passed statue centre, concave mesh gap, verify). Auditor Zero-Primitive PASS. Gaps: scenes still dark/top-down camera, HQ props at north wall partially out of frame, hospital bed textures missing in source FBX, doll/beetle static (no rig), ferris/lighthouse backdrop only.
+
+## UI v4 — mirrors removed + menu order (2026-12-21, Zeyad)
+MainMenu backdrop: deleted 6 ChapterMirror + 6 MirrorDrape + 6 MirrorGlow
++ 6 MirrorChapterFX (UIV4Builder). Chapter select = floating text names
+only, panel-free. Menu order: Continue / New game / Singleplayer (3rd) /
+Multiplayer (4th) / Settings / Quit. Video SPIRAL_Menu_V4.mp4 11s
+960x540 (ui_v4_result.txt: backdropMirrors=0 mirrorFX=0, mainOrder
+verified, 132 frames). Screenshots Unity_Menu_V4.png,
+Unity_ChapterSelect_V4.png, Unity_Settings_V4.png. Gap: backdrop brick
+wall brighter/flatter now mirrors gone.
