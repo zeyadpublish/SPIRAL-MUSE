@@ -588,3 +588,19 @@ cap15 warm, rim teal cap7, directional 0.32, soft shadows.
 Video CHAR_Light_Fix.mp4 14.1s 960x540 closeup->walk, grounded.
 Gaps: Ren back-to-camera in closeup (controller facing), cap oversized,
 texture detail subtle at distance, wall still warm in Ch1 room1.
+
+## UI v8 EXACT ref menu (2026-12-21, Zeyad: copy paste as photo)
+Clean-plate backdrops from REF_MainMenu_Forest + REF_ChapterSelect_Final
+(interactive text diffusion-inpainted out, titles/version/hints kept
+baked = pixel exact, grain added) in Assets/Textures/UI/Ref*Plate.png.
+Live UI at measured ref coords: menu left Continue/New Game/
+Singleplayer(3rd)/Multiplayer(4th)/Settings/Quit + spiral selector;
+chapter labels I-VI above shrine markers, gold selected, marker
+gaze-glow + spiral selector follow hover/keyboard (InputSystem).
+Life: parallax sway, fog/dust layers, boss eye pulse, house flicker.
+RefMenuFX + UIV8ExactBuilder/UIV8Test. Video MENU_Exact.mp4 13s
+960x540 (hover sequence + chapter gaze I->VI). Side-by-side:
+MENU_SideBySide_Main.png, MENU_SideBySide_Chapter.png.
+Gaps: plate is 2D backdrop (3D forest/plain still in scene behind,
+covered), marker I doorway stays baked-lit, LiberationSerif vs ref
+thin serif, selector glyph lags one item in capture.
