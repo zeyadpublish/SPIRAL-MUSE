@@ -1,0 +1,39 @@
+15:38:49 files=16730 total=6.15GB lfs_files=120 lfs_bytes=3.39GB excluded=['.spiral-push-progress.json']
+15:39:22 unique LFS objects=98 unique_bytes=2.81GB
+15:39:22 LFS upload todo=7 already=91
+15:39:43 LFS ok 0e28c3ac 11MB cumulative=0.01GB
+15:39:44 LFS ok 0b709ba9 11MB cumulative=0.02GB
+15:39:55 LFS ok dc166481 19MB cumulative=0.04GB
+15:40:05 LFS ok c413112b 13MB cumulative=0.05GB
+15:40:06 LFS ok 8d36d8da 37MB cumulative=0.09GB
+15:40:35 LFS ok b0b8a0dc 11MB cumulative=0.10GB
+15:41:41 LFS ok d1c72f7a 37MB cumulative=0.14GB
+15:41:41 LFS all uploaded+verified
+15:41:42 skip hidden_files#0 unchanged
+15:41:42 skip ProjectSettings/Packages#0 unchanged
+15:41:42 skip UserSettings/Packages#0 unchanged
+15:41:42 skip Assets/PhysicsMaterials#0 unchanged
+15:41:42 batch UserSettings#0: 3 files 0MB
+15:41:44   blobs uploaded=1 cached=2
+15:41:50   commit f7abd7ddb33614326b6fdfe0307ded9bae966c01
+15:41:50 skip Packages#0 unchanged
+15:41:50 batch Assets#0: 20 files 0MB
+15:41:50   blobs uploaded=0 cached=20
+15:41:56   commit e44ef58e80241fea4c2967dd76650df17a87f603
+15:41:56 batch ProjectSettings#0: 31 files 0MB
+15:41:56   blobs uploaded=0 cached=31
+15:42:01   commit a155965a34d5c75d977a51c446f084131fc87122
+15:42:01 batch Assets/Settings#0: 16 files 0MB
+15:42:01   blobs uploaded=0 cached=16
+15:42:07   commit df99900d8666d14f4e1cb62bbb5792e012bd58b6
+15:42:07 skip Assets/Prefabs#0 unchanged
+15:42:07 batch Assets/Scripts#0: 122 files 0MB
+15:42:09   blobs uploaded=1 cached=121
+15:42:15   commit e1af42d22de6ec64c671239c7777d0802adfa497
+15:42:15 batch Assets/Materials#0: 394 files 1MB
+15:42:15   blobs uploaded=0 cached=394
+15:42:22   commit a4518d8a245a1a818bd86a9ada5dcc643eb2677f
+15:42:22 batch Assets/Editor#0: 126 files 1MB
+15:42:24   blobs uploaded=2 cached=124
+15:42:30   commit 5b6763efe537cf3882e7e25057c95a08a6c77f09
+15:42:30 batch (root)#0: 17 files 1MB
