@@ -34,7 +34,7 @@ namespace Spiral.Editor
 
             var stone = Mat("UI6_PlainStone",
                 "Assets/Textures/Quality/stone_albedo.png",
-                new Color(0.40f, 0.46f, 0.48f));
+                new Color(0.25f, 0.30f, 0.32f));
             stone.SetFloat("_Smoothness", 0.55f);
             var dark = Mat("UI6_BossDark", null,
                 new Color(0.030f, 0.045f, 0.055f));
@@ -84,38 +84,38 @@ namespace Spiral.Editor
             // colossal glowing spiral tower, center background
             var tower = Place(root.transform,
                 "Assets/Models/Core/CORE_Collectible_SpiralStatue.fbx",
-                "SpiralTower", new Vector3(0.35f, 0f, 7.5f),
-                0f, 4.6f, spiralMat);
+                "SpiralTower", new Vector3(0.55f, 0f, 11f),
+                13f, 4.3f, spiralMat);
             var towerGlow = LightAt(root.transform, "TowerGlow",
-                new Vector3(0.35f, 1.6f, 5.6f),
+                new Vector3(0.55f, 1.6f, 8.8f),
                 new Color(1f, 0.62f, 0.28f), 30f, 11f);
 
             // Reflection boss looming behind spiral
             var boss = Place(root.transform,
                 "Assets/Models/Mixamo/MIXAMO_Mutant.fbx",
-                "ReflectionBoss", new Vector3(0.1f, 0f, 9.5f),
-                180f, 7.2f, dark);
+                "ReflectionBoss", new Vector3(0.05f, 0f, 13.5f),
+                186f, 6.1f, dark);
             // cracked mirror oval face + glowing eyes (head group)
             var head = new GameObject("BossHead");
             head.transform.SetParent(root.transform, false);
-            head.transform.position = new Vector3(-0.15f, 5.1f, 8.6f);
+            head.transform.position = new Vector3(-0.2f, 4.7f, 12.7f);
             var face = Place(head.transform,
                 "Assets/Models/HQ/HQ_Mirror.fbx", "BossMirrorFace",
-                new Vector3(-0.15f, 4.35f, 8.6f), 180f, 1.55f, null);
+                new Vector3(-0.2f, 3.95f, 12.7f), 180f, 1.45f, null);
             foreach (float ex in new[] { -0.38f, 0.08f })
             {
                 var eye = Place(head.transform,
                     "Assets/Models/Itch/Ch1/KK_skull_candle.fbx",
-                    "BossEye", new Vector3(ex, 4.95f, 8.25f),
+                    "BossEye", new Vector3(ex - 0.05f, 4.55f, 12.35f),
                     180f, 0.16f, amber);
             }
             var eyeGlow = LightAt(head.transform, "BossEyeGlow",
-                new Vector3(-0.15f, 5.0f, 7.9f),
+                new Vector3(-0.2f, 4.6f, 11.9f),
                 new Color(1f, 0.66f, 0.30f), 12f, 6f);
             // gaze spotlight from boss head to markers
             var gazeGo = new GameObject("BossGaze");
             gazeGo.transform.SetParent(root.transform, false);
-            gazeGo.transform.position = new Vector3(-0.15f, 5.0f, 8.4f);
+            gazeGo.transform.position = new Vector3(-0.2f, 4.6f, 12.5f);
             var gaze = gazeGo.AddComponent<Light>();
             gaze.type = LightType.Spot;
             gaze.color = new Color(1f, 0.72f, 0.40f);
@@ -148,19 +148,19 @@ namespace Spiral.Editor
             fx.gazeSpot = gaze;
             for (int i = 0; i < 6; i++)
             {
-                float x = -3.25f + i * 1.30f;
+                float x = -2.92f + i * 1.17f + (i % 2 == 0 ? 0.03f : -0.04f);
                 var shrine = Place(root.transform,
                     "Assets/Models/Itch/Ch1/KK_shrine.fbx",
-                    $"ShrineMarker{i + 1}", new Vector3(x, 0f, 0.9f),
-                    0f, 1.15f, archDark);
+                    $"ShrineMarker{i + 1}", new Vector3(x, 0f, 2.35f + (i % 3) * 0.07f),
+                    (i - 2) * 3f, 0.98f + (i % 2) * 0.07f, archDark);
                 // draped cloth in shrine opening (locked look)
                 Place(root.transform,
                     "Assets/Models/Itch/Ch1/PSX_Door_01.fbx",
-                    $"ShrineDrape{i + 1}", new Vector3(x, 0.06f, 0.72f),
-                    0f, 0.72f, i == 0 ? amber : drape);
+                    $"ShrineDrape{i + 1}", new Vector3(x, 0.05f, 2.16f),
+                    0f, 0.62f, i == 0 ? amber : drape);
                 fx.markers[i] = shrine != null ? shrine.transform : null;
                 fx.markerLights[i] = LightAt(root.transform,
-                    $"MarkerGlow{i + 1}", new Vector3(x, 0.7f, 0.1f),
+                    $"MarkerGlow{i + 1}", new Vector3(x, 0.7f, 1.6f),
                     new Color(1f, 0.66f, 0.32f),
                     i == 0 ? 9f : 0f, 3.2f);
                 if (ctrl != null && i < ctrl.chapterButtons.Length &&
@@ -191,11 +191,11 @@ namespace Spiral.Editor
             // amber spiral selector glyph beside first marker
             var glyph = Place(root.transform,
                 "Assets/Models/Core/CORE_Collectible_SpiralStatue.fbx",
-                "SpiralGlyph", new Vector3(-2.70f, 0.35f, 0.7f),
+                "SpiralGlyph", new Vector3(-2.38f, 0.32f, 2.1f),
                 0f, 0.55f, amber);
             fx.glyph = glyph != null ? glyph.transform : null;
             LightAt(root.transform, "GlyphGlow",
-                new Vector3(-2.7f, 0.7f, 0.2f),
+                new Vector3(-2.38f, 0.7f, 1.7f),
                 new Color(1f, 0.70f, 0.35f), 7f, 3f);
 
             // title top center (keep v5), deep teal fog
