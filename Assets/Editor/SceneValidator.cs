@@ -14,12 +14,17 @@ namespace Spiral.Editor {
     foreach(var go in scene.GetRootGameObjects()){
      foreach(var t in go.GetComponentsInChildren<Transform>(true)){
       objs++;
-      foreach(var c in t.GetComponents<Component>()) if(c==null) missing++;
+      var comps=t.GetComponents<Component>(); for(int ci=0;ci<comps.Length;ci++) if(comps[ci]==null){missing++; var so=new SerializedObject(t.gameObject); var arr=so.FindProperty("m_Component"); var el=arr.GetArrayElementAtIndex(ci).FindPropertyRelative("component"); Debug.Log($"MISSING_IN {path} obj={t.name} idx={ci}/{comps.Length} ref={el.objectReferenceValue} instID={el.objectReferenceEntityIdValue}");}
      }
     }
     Debug.Log($"SCENE_VALIDATE {path} roots={scene.rootCount} objects={objs} missingScripts={missing}");
     totalMissing+=missing;
-    if(path.EndsWith("MainMenu.unity")){ EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); Debug.Log("SCENE_VALIDATE MainMenu reserialized"); }
+    int removed=0; foreach(var go in scene.GetRootGameObjects()) foreach(var t in go.GetComponentsInChildren<Transform>(true)){ removed+=GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
+      var so=new SerializedObject(t.gameObject); var arr=so.FindProperty("m_Component");
+      for(int i=arr.arraySize-1;i>=0;i--){ var el=arr.GetArrayElementAtIndex(i).FindPropertyRelative("component"); if(el.objectReferenceValue==null){ arr.DeleteArrayElementAtIndex(i); removed++; } }
+      so.ApplyModifiedPropertiesWithoutUndo(); }
+    if(removed>0||path.EndsWith("MainMenu.unity")){ EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); }
+    Debug.Log($"SCENE_VALIDATE {path} removedMissing={removed} saved");
    }
    Debug.Log($"SCENE_VALIDATE DONE scenes={scenes.Length} totalMissing={totalMissing}");
    EditorApplication.Exit(totalMissing==0?0:2);
