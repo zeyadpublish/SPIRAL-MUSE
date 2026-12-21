@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 7528eeeec21eff024aa486bf274ebd77
   - enabled: 1
+    path: Assets/Scenes/SkinSelect.unity
+    guid: 65130825244fa97eb9e3df3481add29c
+  - enabled: 1
     path: Assets/Scenes/Testbed.unity
     guid: 53b987d082263a8eea8d4159a76092fe
   - enabled: 1
