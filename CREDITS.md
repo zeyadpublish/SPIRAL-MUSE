@@ -43,3 +43,6 @@ per Act; final game credits must include every author below.
 
 ## Sketchfab HQ quality pass (2026-12-21)
 Gothic cloister Zoilo CC BY; Graveyard Angel Cultural Heritage Imaging Free Standard; Skull cabinet MightyPinecone CC BY; Grave Coffin shamanek CC BY; Pripyat ferris Ya CC BY; Conveyor Dumokan CC BY; Hospital bed tris.blend CC BY; Lighthouse Troublesome CC BY; Ornate Mirror Arnold Konrad Free Standard; Old Lantern Aparicio Silva CC BY; Crates/Barrels SpatialNeglect CC BY; Creepy Doll MAR.COS CC BY; Stag Beetle ffish.asia CC0; Wheelchair IZaRTaX CC BY; Vampire corridor Ethan McGuirk CC BY. URLs in manifest/chat 2026-12-21.
+
+## Menu/opening Sketchfab 2026-12-21 CC BY
+Pine Wenedi; Pine Forest Sereib; Snail House santos; Playground lucascsar; Kids Playground 99.Miles; Iron Fence plaggy; Gate Pack Oxygen3D; Prison Door Rivaldragon; Necromorph wojciechmiedziocha (IP check); Lanky Creature Pano (concept check).
