@@ -1,0 +1,11 @@
+Model Information:
+* title:	Gothic cloister corner
+* source:	https://sketchfab.com/3d-models/gothic-cloister-corner-69f4351215e84d3ca61feea9fe9890db
+* author:	Zoilo (https://sketchfab.com/iliedom)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Gothic cloister corner" (https://sketchfab.com/3d-models/gothic-cloister-corner-69f4351215e84d3ca61feea9fe9890db) by Zoilo (https://sketchfab.com/iliedom) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
