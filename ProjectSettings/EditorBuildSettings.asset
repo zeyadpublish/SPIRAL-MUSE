@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Testbed_Act2.unity
     guid: fd9a9950bdcdd9c5f8db51d9a53e34ee
   - enabled: 1
+    path: Assets/Scenes/Opening.unity
+    guid: 7ae6be5843c0c961e85e5b3b483d766f
+  - enabled: 1
     path: Assets/Scenes/Ch1_Act1.unity
     guid: 71020ebd18eea44bf9c2f7414b248530
   - enabled: 1
