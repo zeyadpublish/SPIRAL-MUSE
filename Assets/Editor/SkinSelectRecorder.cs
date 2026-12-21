@@ -38,13 +38,27 @@ namespace Spiral.Editor
             EditorApplication.isPlaying = true;
         }
 
-        private static void Shot()
+        private static RenderTexture _rt;
+        private static Texture2D _tex;
+        private static void Shot(string name = null)
         {
-            string path = Path.GetFullPath(Path.Combine(
-                Application.dataPath, "..", Out,
-                $"skin_frames/f_{_frame:D3}.png"));
-            ScreenCapture.CaptureScreenshot(path);
-            _frame++;
+            var cam = Camera.main;
+            if (cam == null) return;
+            if (_rt == null)
+            {
+                _rt = new RenderTexture(960, 540, 24);
+                _tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+                foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                    if (c.renderMode == RenderMode.ScreenSpaceOverlay)
+                    { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = 1f; }
+            }
+            cam.targetTexture = _rt; cam.Render();
+            RenderTexture.active = _rt;
+            _tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0); _tex.Apply();
+            RenderTexture.active = null; cam.targetTexture = null;
+            File.WriteAllBytes(Path.GetFullPath(Path.Combine(Application.dataPath, "..", Out,
+                name ?? $"skin_frames/f_{_frame:D3}.png")), _tex.EncodeToPNG());
+            if (name == null) _frame++;
         }
 
         private static void Tick()
@@ -67,17 +81,13 @@ namespace Spiral.Editor
                 case 0:
                     if (ctrl == null || now - _stageAt < 5f) return;
                     Lines.Add($"skin scene mira3d={GameObject.Find("Mira_Real3D") != null} ren3d={GameObject.Find("Ren_Real3D") != null} sel={ctrl.SelectedName}");
-                    ScreenCapture.CaptureScreenshot(Path.GetFullPath(
-                        Path.Combine(Application.dataPath, "..", Out,
-                            "SKIN_Select_Mira.png")));
+                    Shot("SKIN_Select_Mira.png");
                     ctrl.Select(1);
                     _stage = 1; _stageAt = now; break;
                 case 1:
                     if (now - _stageAt < 5f) return;
                     Lines.Add($"after select sel={ctrl.SelectedName} glyphX={ctrl.glyph.anchoredPosition.x:F0}");
-                    ScreenCapture.CaptureScreenshot(Path.GetFullPath(
-                        Path.Combine(Application.dataPath, "..", Out,
-                            "SKIN_Select_Ren.png")));
+                    Shot("SKIN_Select_Ren.png");
                     ctrl.Select(0);
                     _stage = 2; _stageAt = now; break;
                 case 2:
@@ -95,6 +105,7 @@ namespace Spiral.Editor
             Debug.Log("[Skin] Test done:\n" + string.Join("\n", Lines));
             SessionState.SetBool(Key + ".done", true);
             EditorApplication.isPlaying = false;
+            EditorApplication.Exit(0);
         }
     }
 }
