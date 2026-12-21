@@ -1,0 +1,217 @@
+using System.Collections;
+using Spiral.Core;
+using Spiral.Networking;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Spiral.UI
+{
+    /// <summary>
+    /// Main menu + lobby shell (Phase 1e). Panels are wired by the
+    /// editor builder; this controller owns navigation state:
+    /// Main (Continue/New Game/Co-op/Solo/Settings/Quit),
+    /// Chapter select (locked states from save), Co-op lobby
+    /// (host/join direct-IP today, online code when Services linked),
+    /// Settings (quality/volume stubs), Pause overlay in-game.
+    /// </summary>
+    public class MainMenuController : MonoBehaviour
+    {
+        [Header("Panels")]
+        public GameObject mainPanel;
+        public GameObject chapterPanel;
+        public GameObject coopPanel;
+        public GameObject settingsPanel;
+
+        [Header("Main")]
+        public Button continueButton;
+        public Button newGameButton;
+        public Button coopButton;
+        public Button soloButton;
+        public Button settingsButton;
+        public Button quitButton;
+
+        [Header("Chapters (index 0..5, locked beyond save progress)")]
+        public Button[] chapterButtons;
+        public Text[] chapterLabels;
+
+        [Header("Co-op lobby")]
+        public InputField addressField;
+        public InputField lobbyCodeField;
+        public Button hostButton;
+        public Button joinButton;
+        public Button hostOnlineButton;
+        public Button joinOnlineButton;
+        public Text coopStatusText;
+
+        [Header("Settings")]
+        public Slider volumeSlider;
+        public Dropdown qualityDropdown; // legacy v2, unused in v3
+        public Text qualityValueText;
+        public Button qualityPrevButton;
+        public Button qualityNextButton;
+        public AccessibilitySettings accessibility;
+        public Slider textSizeSlider;
+        public Slider textColourSlider;
+        public Slider bgOpacitySlider;
+        public CanvasGroup fadeGroup;
+        public GameObject titleGroup;
+
+        public string gameplayScene = "Testbed";
+        public CoopNetworkManager coop;
+
+        private void Start()
+        {
+            Show(mainPanel);
+            bool hasSave = SaveSystem.HasSave;
+            if (continueButton != null) continueButton.interactable = hasSave;
+            RefreshChapters();
+            Wire();
+            if (coop != null)
+                coop.OnStatusChanged += s =>
+                { if (coopStatusText != null) coopStatusText.text = s; };
+        }
+
+        private void Wire()
+        {
+            continueButton?.onClick.AddListener(() => LoadGameplay());
+            newGameButton?.onClick.AddListener(() => Show(chapterPanel));
+            soloButton?.onClick.AddListener(() => LoadGameplay());
+            coopButton?.onClick.AddListener(() => Show(coopPanel));
+            settingsButton?.onClick.AddListener(() => Show(settingsPanel));
+            quitButton?.onClick.AddListener(() =>
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+                Application.Quit();
+#endif
+            });
+            if (chapterButtons != null)
+                for (int i = 0; i < chapterButtons.Length; i++)
+                {
+                    int chapter = i + 1;
+                    chapterButtons[i]?.onClick.AddListener(
+                        () => LoadGameplay(chapter));
+                }
+            hostButton?.onClick.AddListener(() =>
+            { if (coop != null && coop.StartHostLocal()) LoadGameplay(); });
+            joinButton?.onClick.AddListener(() =>
+            {
+                if (coop != null && coop.StartClientLocal(
+                        addressField != null && addressField.text.Length > 0
+                            ? addressField.text : "127.0.0.1"))
+                    LoadGameplay();
+            });
+            hostOnlineButton?.onClick.AddListener(async () =>
+            { if (coop != null && await coop.StartHostOnlineAsync()) LoadGameplay(); });
+            joinOnlineButton?.onClick.AddListener(async () =>
+            {
+                if (coop != null && lobbyCodeField != null &&
+                    await coop.StartClientOnlineAsync(lobbyCodeField.text))
+                    LoadGameplay();
+            });
+            volumeSlider?.onValueChanged.AddListener(
+                v => AudioListener.volume = v);
+            qualityDropdown?.onValueChanged.AddListener(
+                q => QualitySettings.SetQualityLevel(q, true));
+            RefreshQuality();
+            qualityPrevButton?.onClick.AddListener(() => StepQuality(-1));
+            qualityNextButton?.onClick.AddListener(() => StepQuality(1));
+            if (accessibility != null)
+            {
+                if (textSizeSlider != null)
+                { textSizeSlider.value = accessibility.TextScale;
+                  textSizeSlider.onValueChanged.AddListener(
+                      v => accessibility.TextScale = v); }
+                if (textColourSlider != null)
+                { textColourSlider.value = accessibility.TextWarmth;
+                  textColourSlider.onValueChanged.AddListener(
+                      v => accessibility.TextWarmth = v); }
+                if (bgOpacitySlider != null)
+                { bgOpacitySlider.value = accessibility.BackgroundOpacity;
+                  bgOpacitySlider.onValueChanged.AddListener(
+                      v => accessibility.BackgroundOpacity = v); }
+            }
+        }
+
+        private bool _switching;
+        public void Show(GameObject panel)
+        {
+            // v3: fade through black, backdrop continuous
+            if (!Application.isPlaying || fadeGroup == null || _switching)
+            { ShowImmediate(panel); return; }
+            StartCoroutine(FadeShow(panel));
+        }
+        private IEnumerator FadeShow(GameObject panel)
+        {
+            _switching = true;
+            yield return UITween.FadeGroup(fadeGroup, fadeGroup.alpha, 1f, 0.28f);
+            ShowImmediate(panel);
+            yield return UITween.FadeGroup(fadeGroup, 1f, 0f, 0.42f);
+            _switching = false;
+        }
+        public void ShowImmediate(GameObject panel)
+        {
+            foreach (var p in new[] { mainPanel, chapterPanel, coopPanel, settingsPanel })
+                if (p != null) p.SetActive(p == panel);
+            if (titleGroup != null) titleGroup.SetActive(panel == mainPanel);
+        }
+        private void RefreshQuality()
+        {
+            if (qualityValueText != null)
+                qualityValueText.text =
+                    QualitySettings.names[QualitySettings.GetQualityLevel()];
+        }
+        private void StepQuality(int dir)
+        {
+            int n = QualitySettings.names.Length;
+            int q = (QualitySettings.GetQualityLevel() + dir + n) % n;
+            QualitySettings.SetQualityLevel(q, true);
+            RefreshQuality();
+        }
+
+        public void BackToMain() => Show(mainPanel);
+
+        private void RefreshChapters()
+        {
+            int unlocked = 1;
+            var data = SaveSystem.Load();
+            if (data != null) unlocked = Mathf.Clamp(data.chapter, 1, 6);
+            if (chapterButtons == null) return;
+            for (int i = 0; i < chapterButtons.Length; i++)
+            {
+                bool open = i + 1 <= unlocked;
+                if (chapterButtons[i] != null)
+                {
+                    chapterButtons[i].interactable = open;
+                    var mfx = chapterButtons[i]
+                        .GetComponent<MirrorChapterFX>();
+                    if (mfx != null)
+                    {
+                        mfx.unlocked = open;
+                        if (mfx.drape != null) mfx.drape.SetActive(!open);
+                    }
+                }
+                if (chapterLabels != null && i < chapterLabels.Length &&
+                    chapterLabels[i] != null)
+                {
+                    string[] names = { "The Sunken Necropolis",
+                        "The Candy Factory", "The Floating Carnevale",
+                        "The Abandoned Institute", "The Foundry of Hollows",
+                        "The Mirror Lighthouse" };
+                    chapterLabels[i].text = names[i];
+                    var c = chapterLabels[i].color;
+                    c.a = open ? 0.85f : 0.32f;
+                    chapterLabels[i].color = c;
+                }
+            }
+        }
+
+        private void LoadGameplay(int chapter = 1)
+        {
+            Debug.Log($"[Menu] Loading {gameplayScene} (chapter {chapter})");
+            SceneManager.LoadScene(gameplayScene, LoadSceneMode.Single);
+        }
+    }
+}
