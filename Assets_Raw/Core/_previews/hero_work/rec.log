@@ -1,0 +1,8 @@
+19:22:03 claiming recorder 485
+REC_OK
+0
+skin heroModels=72 sel=Mira
+kid Archer pos=(-7.79, -0.05, 0.12) animHuman=True state=-2089788878
+kid Tinkerer pos=(-7.09, -0.04, -0.02) animHuman=True state=-2089788878
+frames=600
+REC_PIPELINE_DONE

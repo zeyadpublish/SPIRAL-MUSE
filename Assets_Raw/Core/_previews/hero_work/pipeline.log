@@ -1,0 +1,45 @@
+18:53:20 claiming Spiral.Editor.HeroCharSwap.Run attempt 1
+retry Spiral.Editor.HeroCharSwap.Run
+18:53:25 claiming Spiral.Editor.HeroCharSwap.Run attempt 2
+retry Spiral.Editor.HeroCharSwap.Run
+18:53:35 claiming Spiral.Editor.HeroCharSwap.Run attempt 4
+retry Spiral.Editor.HeroCharSwap.Run
+18:53:40 claiming Spiral.Editor.HeroCharSwap.Run attempt 5
+retry Spiral.Editor.HeroCharSwap.Run
+18:53:47 claiming Spiral.Editor.HeroCharSwap.Run attempt 6
+retry Spiral.Editor.HeroCharSwap.Run
+18:53:52 claiming Spiral.Editor.HeroCharSwap.Run attempt 7
+OK Spiral.Editor.HeroCharSwap.Run
+Importing 'GUID: 3a0d67e6a3cbd19bc9f592b9035a842d - Path: Assets/Models/CharactersHero/HERO_Mira.fbx' with importer (FBXImporter)
+Mesh 'HERO_Mira_Mesh' has 3 (out of 14943) vertices with no weight and bone assigned (they will be assigned to bone #0 with weight 1). The list of vertices: 14940, 14941, 14942
+Importing 'GUID: 061d4f00812db31fc9facd4612bb9b49 - Path: Assets/Textures/CharactersHero/HERO_Mira_texture_0.png' with importer (TextureImporter)
+Importing 'GUID: 70700623148b4ed1ea455cc94249cf5c - Path: Assets/Textures/CharactersHero/HERO_Mira_texture_0_normal.png' with importer (TextureImporter)
+Importing 'GUID: 3abe697f0a3688fcb9a3a5970ecd6285 - Path: Assets/Textures/CharactersHero/HERO_Mira_texture_0_roughness.png' with importer (TextureImporter)
+Importing 'GUID: c3a3732753fb80ec588d460a84ea67b1 - Path: Assets/Materials/HERO_Mira.mat' with importer (NativeFormatImporter)
+Importing 'GUID: 2dbdc2a7d2d6ac9d192b4ca1779f3d0c - Path: Assets/Models/CharactersHero/HERO_Ren.fbx' with importer (FBXImporter)
+Importing 'GUID: 4bfeda8126a14b49d82649c33e87b325 - Path: Assets/Textures/CharactersHero/HERO_Ren_texture_0.png' with importer (TextureImporter)
+Importing 'GUID: f5dec9524848fc11aba06de83a783a70 - Path: Assets/Textures/CharactersHero/HERO_Ren_texture_0_normal.png' with importer (TextureImporter)
+Importing 'GUID: d146795cf833118adad7ea6944e6b2d8 - Path: Assets/Textures/CharactersHero/HERO_Ren_texture_0_roughness.png' with importer (TextureImporter)
+Importing 'GUID: f0cde19cef9734e8aa5837b4d2e984e6 - Path: Assets/Materials/HERO_Ren.mat' with importer (NativeFormatImporter)
+HERO Mira avatar human=True valid=True
+HERO Mira tool BowVisual -> mixamorig:LeftHand
+HERO_SWAPPED Assets/Prefabs/ArcherPlayer.prefab
+HERO Ren avatar human=True valid=True
+HERO Ren tool WrenchVisual -> mixamorig:RightHand
+HERO_SWAPPED Assets/Prefabs/TinkererPlayer.prefab
+HERO scene Assets/Scenes/Opening.unity Mira swapped
+HERO scene Assets/Scenes/Opening.unity Ren swapped
+Importing 'GUID: f0cde19cef9734e8aa5837b4d2e984e6 - Path: Assets/Materials/HERO_Ren.mat' with importer (NativeFormatImporter)
+Importing 'GUID: c3a3732753fb80ec588d460a84ea67b1 - Path: Assets/Materials/HERO_Mira.mat' with importer (NativeFormatImporter)
+HERO skin Mira human=True
+HERO skin Ren human=True
+HERO_SKINSELECT_DONE
+HERO_SWAP_DONE
+18:55:32 claiming Spiral.Editor.HeroRecorder.Start attempt 1
+OK Spiral.Editor.HeroRecorder.Start
+0
+skin heroModels=72 sel=Mira
+kid Archer pos=(-7.80, -0.05, 0.13) animHuman=True state=-2089788878
+kid Tinkerer pos=(-7.09, -0.03, -0.01) animHuman=True state=-2089788878
+frames=900
+HERO_PIPELINE_DONE
