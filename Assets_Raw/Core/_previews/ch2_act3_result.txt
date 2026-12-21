@@ -1,0 +1,18 @@
+start x=-10
+r1 archerX=-9.0
+beltCarried=29.16
+valveTurn=True
+gateTravel=3.40 valveOpen=True
+r3 archerX=103.0
+flashlightOn=True
+weevilRepelled=True weevilDist=9.0
+cartStartX=159.82
+cartDx=10.62 grabbingA=True grabbingT=True pushers=2
+r5 archerX=215.0
+r6 archerX=271.0
+bowShoot=True arrows=1
+ropeCut=True arrowHit=FloorS
+r8 archerX=383.0
+frames=1033 duration=86s fps=12
+traversal startX=-10.0 maxX=387.8 endX=387.8 grounded=True speed=0.80
+DONE
