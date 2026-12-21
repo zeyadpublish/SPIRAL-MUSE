@@ -559,3 +559,32 @@ Burst AOT OOM-killed twice on VM (exit 137); succeeded with
 -burst-disable-compilation (test build perf not final). Zip 82MB:
 ~/workspace/your_files/SPIRAL_Windows.zip (304 files, README controls).
 Not launch-tested (no Wine/Windows on VM); PE32+ x86-64 verified.
+
+## UI v5-v7 — doorways superseded by Spiral Plain + Forest menu (2026-12-21, Zeyad refs)
+Chapter select: cracked plain, kitbash spiral tower (stacked arches),
+Reflection boss (Mutant silhouette + HQ mirror face + glowing eyes),
+tiny child, six arch shrine markers draped, first amber lit, roman+
+names above gold/bone, CHOOSE YOUR DESCENT. Boss head/gaze tracks
+selection (headYaw -18.8..+21.6 verified ui_v6_result.txt).
+Main menu: asymmetric dead forest (12 trees), spiral house far,
+boss above, tiny child, menu left Continue/New game/Singleplayer(3rd)/
+Multiplayer(4th)/Settings/Quit + spiral selector glyph. Human-touch:
+jittered tiles/trees, uneven fog, muted colors, vignette/dust.
+Video SPIRAL_Menu_V7.mp4 12.2s 960x540. Screenshots Unity_Menu_V6.png,
+Unity_ChapterSelect_V6.png. Gaps: boss muscular/T-pose-ish silhouette,
+ground tiles smooth, handprint trail removed (glass plaque glitch),
+tower kitbash not shell, trees trunk-heavy. Editor queue fought
+Windows builds; license/Xvfb reactivated twice.
+
+## Lighting + Character Textures Fix (2026-12-21, Zeyad)
+Mira materials were flat colors, zero texture maps; Ren 256px palette.
+Generated 1024 PBR detail maps Assets/Textures/Characters (skin pores,
+fabric weave, leather, hair strands albedo+normal+roughness), applied
+all 8 Mira materials + Ren enhanced 1024 albedo preserving UV palette
++ fabric normal/roughness. Mood: exposure 0.85->0.1, contrast 24,
+saturation -22, teal color filter/white balance -18, vignette 0.42;
+12 scenes deep-teal fog 0.02, ambient teal 0.6, practicals x0.42
+cap15 warm, rim teal cap7, directional 0.32, soft shadows.
+Video CHAR_Light_Fix.mp4 14.1s 960x540 closeup->walk, grounded.
+Gaps: Ren back-to-camera in closeup (controller facing), cap oversized,
+texture detail subtle at distance, wall still warm in Ch1 room1.
