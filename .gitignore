@@ -1,13 +1,9 @@
-# Unity
+# Unity regenerable cache only — everything else is pushed (large files via Git LFS)
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
-[Bb]uild/
-[Bb]uilds/
 [Ll]ogs/
-[Uu]ser[Ss]ettings/
 MemoryCaptures/
-Recordings/
 *.csproj
 *.sln
 *.suo
@@ -19,16 +15,7 @@ Recordings/
 *.mdb
 *.opendb
 *.VC.db
-
-# Raw downloads / previews / builds (kept locally, not in git)
-Assets_Raw/
-*.mp4
-*.mov
-*.zip
-*.exe
 .spiral-push-progress.json
-
-# OS / editors
 .DS_Store
 .vs/
 .vscode/

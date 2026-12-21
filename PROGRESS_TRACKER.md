@@ -534,3 +534,19 @@ CONNECTOR.md). Includes Assets/Packages/ProjectSettings/docs; excludes
 Library/Temp/Logs/Assets_Raw/videos/zips/exe and files >40MB (blob API 422):
 Mixamo Ch04 56.6MB, Ch25 83MB, Ch30 100.5MB excluded, kept locally.
 First snapshot: 1977 files, 1558MB, head 7b5d042c1ab31127e3bccaf87029fee45688c56f.
+
+## Camera/Lighting/Collider Presentation Fix (2026-12-21)
+SplineDioramaCamera: low 3/4 offset (0,0.34,-1), distance 6.4 (4.8-10),
+FOV 40, depth clamp scales height proportionally (no top-down steepening).
+12 scenes: warm practicals x1.9, HQ light 30/range9 + cool rim point per
+HQ prop, directional cool rim 0.55, ambient flat 0.32/0.36/0.42 x1.15,
+fog <=0.016, mood profile postExposure 0.85 contrast 8. HQ north props
+z 3.0-3.3 -> 2.15 in frame; ferris/lighthouse backdrop z<=6.5.
+39 invisible scene-root box backstops HQBackstop_* around HQ props
+(height >=1.5 so CharacterController cannot step over; prefab-child
+version was ignored/stepped over, angel z stop failed 3.38 twice).
+Video QUALITY_HQ2.mp4 31.9s 960x540: 10s before (QUALITY_HQ) + after
+collision closeups (angel stop visible frame ~120, coffin beat).
+Gaps: recorder cut at 260/577 frames (VM render ~0.4fps under parallel
+agents), angel model reads as arch/shrine silhouette, Tinkerer cap huge
+in foreground, exposure now bright/warm may need mood rebalance.
