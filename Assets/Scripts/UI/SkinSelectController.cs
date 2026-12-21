@@ -47,6 +47,7 @@ namespace Spiral.UI
                 foreach (var a in root.GetComponentsInChildren<Animator>(true))
                 {
                     a.applyRootMotion = false;
+                    a.enabled = false; // natural standing pose in frame
                     foreach (var p in a.parameters)
                     {
                         if (p.name == "Speed" || p.name == "VerticalSpeed")
