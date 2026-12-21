@@ -1,0 +1,14 @@
+plates=True,2
+hover=0 Item_Continue
+hover=1 Item_New game
+hover=2 Item_Singleplayer
+hover=3 Item_Multiplayer
+hover=4 Item_Settings
+chapterSelect=0
+chapterSelect=1
+chapterSelect=2
+chapterSelect=3
+chapterSelect=4
+chapterSelect=5
+chapterSelect=5
+frames=156
