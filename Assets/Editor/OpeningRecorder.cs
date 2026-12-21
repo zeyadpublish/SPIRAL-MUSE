@@ -77,6 +77,7 @@ namespace Spiral.Editor
                     $"frames={_idx} duration={_t:F1}s\n" + string.Join("\n", _beats) + "\n");
                 Debug.Log("[OpeningRec] DONE frames=" + _idx);
                 EditorApplication.isPlaying = false;
+                if (Application.isBatchMode) EditorApplication.Exit(0);
             }
         }
     }
