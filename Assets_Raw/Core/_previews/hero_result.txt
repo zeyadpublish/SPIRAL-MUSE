@@ -1,4 +1,4 @@
-skin heroModels=72 sel=Mira
-kid Archer pos=(-9.93, -0.04, 0.30) animHuman=True state=-2089788878
-kid Tinkerer pos=(-10.93, -0.02, -0.50) animHuman=True state=-2089788878
-frames=9
+skin heroModels=68 sel=Mira
+kid Archer pos=(-10.47, -0.04, 0.19) animHuman=True state=-2089788878
+kid Tinkerer pos=(-11.47, -0.03, -0.61) animHuman=True state=-2089788878
+frames=76
