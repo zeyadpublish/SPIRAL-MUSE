@@ -86172,7 +86172,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 641456943}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 184417498}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch3_act1_cp7
@@ -107823,7 +107823,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 790404032}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 184417498}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch3_act1_cp5
@@ -119840,7 +119840,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 869790765}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 184417498}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch3_act1_cp1
@@ -183729,7 +183729,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1343564582}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 184417498}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch3_act1_cp8
@@ -197442,7 +197442,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1445583134}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 184417498}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch3_act1_cp3
@@ -272026,7 +272026,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990659499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 747334112}
+  m_Script: {fileID: 11500000, guid: 95a6685cbc05ebabf81082a976423007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Coop.CalloutListener
 --- !u!114 &1990659503

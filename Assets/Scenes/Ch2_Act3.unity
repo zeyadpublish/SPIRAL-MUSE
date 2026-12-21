@@ -19578,7 +19578,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 206266783}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 787252922}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act3_cp5
@@ -81853,7 +81853,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 803787636}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 787252922}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act3_cp1
@@ -82041,6 +82041,7 @@ MonoBehaviour:
   requiresArcher: 1
   requiresTinkerer: 1
   estimatedMinutes: 3.5
+  solved: 0
 --- !u!1 &804156615
 GameObject:
   m_ObjectHideFlags: 0
@@ -93872,6 +93873,7 @@ MonoBehaviour:
   requiresArcher: 1
   requiresTinkerer: 1
   estimatedMinutes: 3
+  solved: 0
 --- !u!1 &926932271
 GameObject:
   m_ObjectHideFlags: 0
@@ -170593,7 +170595,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1702580279}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 787252922}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act3_cp3
@@ -174340,6 +174342,7 @@ MonoBehaviour:
   requiresArcher: 1
   requiresTinkerer: 1
   estimatedMinutes: 3
+  solved: 0
 --- !u!1 &1748292886
 GameObject:
   m_ObjectHideFlags: 0
@@ -186183,7 +186186,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1880303944}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 787252922}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act3_cp8
@@ -197518,7 +197521,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990659499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 747334112}
+  m_Script: {fileID: 11500000, guid: 95a6685cbc05ebabf81082a976423007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Coop.CalloutListener
 --- !u!114 &1990659503
@@ -198703,7 +198706,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2014541787}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 787252922}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act3_cp7

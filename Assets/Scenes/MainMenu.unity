@@ -765,21 +765,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1307084981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &21271784
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: MarkerSelectFX
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1001 &21925585
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4413,11 +4398,7 @@ GameObject:
   - component: {fileID: 147430872}
   - component: {fileID: 147430876}
   - component: {fileID: 147430877}
-  - component: {fileID: 147430878}
-  - component: {fileID: 147430879}
-  - component: {fileID: 147430880}
   - component: {fileID: 147430881}
-  - component: {fileID: 147430882}
   m_Layer: 0
   m_Name: Item_The Mirror Lighthouse
   m_TagString: Untagged
@@ -4568,49 +4549,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 147430869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 5
---- !u!114 &147430878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147430869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 554506893}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 5
---- !u!114 &147430879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147430869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 564676540}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 5
---- !u!114 &147430880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147430869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 21271784}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 5
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &147430881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4620,25 +4567,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 147430869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 0}
-  index: 5
---- !u!114 &147430882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 147430869}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1576756237}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 5
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &149214783
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11806,21 +11748,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 112689c523638b46faad992c76f1c982, type: 3}
   m_PrefabInstance: {fileID: 399786209}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &402948596
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: ChapterHover
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1001 &404830513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13029,9 +12956,6 @@ GameObject:
   - component: {fileID: 457821584}
   - component: {fileID: 457821588}
   - component: {fileID: 457821589}
-  - component: {fileID: 457821590}
-  - component: {fileID: 457821591}
-  - component: {fileID: 457821592}
   - component: {fileID: 457821593}
   m_Layer: 0
   m_Name: Item_The Candy Factory
@@ -13183,49 +13107,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 457821581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 1
---- !u!114 &457821590
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457821581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 554506893}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 1
---- !u!114 &457821591
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457821581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 564676540}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 1
---- !u!114 &457821592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457821581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 21271784}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 1
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &457821593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13235,11 +13125,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 457821581}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 1
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &463614855
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17762,9 +17661,6 @@ GameObject:
   - component: {fileID: 535881745}
   - component: {fileID: 535881749}
   - component: {fileID: 535881750}
-  - component: {fileID: 535881751}
-  - component: {fileID: 535881752}
-  - component: {fileID: 535881753}
   - component: {fileID: 535881754}
   m_Layer: 0
   m_Name: Item_The Foundry of Hollows
@@ -17916,49 +17812,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 535881742}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 4
---- !u!114 &535881751
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535881742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 554506893}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 4
---- !u!114 &535881752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535881742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 564676540}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 4
---- !u!114 &535881753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535881742}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 21271784}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 4
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &535881754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17968,11 +17830,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 535881742}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 4
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &536642721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18463,21 +18334,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d379796f08cdb81b8f00c06fdab8b9, type: 3}
   m_PrefabInstance: {fileID: 554379259}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &554506893
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: MarkerSelectFX
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &557587166
 GameObject:
   m_ObjectHideFlags: 0
@@ -18722,21 +18578,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 112689c523638b46faad992c76f1c982, type: 3}
   m_PrefabInstance: {fileID: 562819199}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &564676540
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: MarkerSelectFX
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1001 &565316785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22877,21 +22718,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 112689c523638b46faad992c76f1c982, type: 3}
   m_PrefabInstance: {fileID: 700668331}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &701181425
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: MarkerSelectFX
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1001 &701647063
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28451,10 +28277,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 894773462}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 3
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &894773471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28464,11 +28295,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 894773462}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 3
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &897625122
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35141,10 +34981,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1109608044}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 0
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &1109608053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35154,11 +34999,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 1109608044}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 0
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &1114971085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37988,10 +37842,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1200651373}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 701181425}
+  m_Script: {fileID: 11500000, guid: 5e825260a95ece017bd00ae7ed4887c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.MarkerSelectFX
-  index: 2
+  markers: []
+  markerLights: []
+  bossHead: {fileID: 0}
+  glyph: {fileID: 0}
+  gazeSpot: {fileID: 0}
+  selected: 0
 --- !u!114 &1200651382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38001,11 +37860,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 1200651373}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 402948596}
+  m_Script: {fileID: 11500000, guid: eac2e035bf9a969758de9856584e8b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.ChapterHover
-  fx: {fileID: 1849254544}
-  index: 2
+  plate: {fileID: 0}
+  eyeGlowL: {fileID: 0}
+  eyeGlowR: {fileID: 0}
+  houseGlow: {fileID: 0}
+  chapterSelector: {fileID: 0}
+  markerGlow: {fileID: 0}
+  markerPos: []
+  selectorPos: []
+  chapterLabels: []
+  selected: 0
+  chapterMode: 0
 --- !u!1001 &1203580289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49303,21 +49171,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 112689c523638b46faad992c76f1c982, type: 3}
   m_PrefabInstance: {fileID: 1575096232}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &1576756237
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: ChapterHover
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1583142361
 GameObject:
   m_ObjectHideFlags: 0

@@ -15136,7 +15136,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1098671080}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 155842754}
+  m_Script: {fileID: 11500000, guid: d12348f3d8939870c99720fd7c3afdd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.StreamTrigger
   activateScene: Testbed_Act2
@@ -16942,7 +16942,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1250905275}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1048983249}
+  m_Script: {fileID: 11500000, guid: c611407164372cb2eb5144fdd9299f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.UI.UISoundBank
   hover: {fileID: 8300000, guid: 1358ec76f6b72f109b7390775739c1d0, type: 3}
@@ -17989,7 +17989,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1328666170}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 667283158}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: testbed_mid
@@ -26336,7 +26336,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1903985245}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 667283158}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: testbed_start
@@ -27344,7 +27344,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990659499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 747334112}
+  m_Script: {fileID: 11500000, guid: 95a6685cbc05ebabf81082a976423007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Coop.CalloutListener
 --- !u!114 &1990659503

@@ -94563,7 +94563,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 868659274}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 609233896}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act4_cp7
@@ -158538,7 +158538,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1479208105}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 609233896}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act4_cp1
@@ -196918,7 +196918,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1883614103}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 609233896}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act4_cp5
@@ -199717,7 +199717,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1910473455}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 609233896}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act4_cp8
@@ -208056,7 +208056,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990659499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 747334112}
+  m_Script: {fileID: 11500000, guid: 95a6685cbc05ebabf81082a976423007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Coop.CalloutListener
 --- !u!114 &1990659503
@@ -219904,7 +219904,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2097190794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 609233896}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch2_act4_cp3

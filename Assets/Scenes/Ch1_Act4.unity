@@ -24211,7 +24211,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 173388098}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 676335836}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch1_act4_cp7
@@ -123024,7 +123024,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 863598293}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 676335836}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch1_act4_cp5
@@ -217746,7 +217746,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1533014367}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 676335836}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch1_act4_cp3
@@ -273736,7 +273736,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1931598872}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 676335836}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch1_act4_cp1
@@ -277982,7 +277982,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1957924794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 676335836}
+  m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
   checkpointId: ch1_act4_cp8
@@ -282281,7 +282281,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1990659499}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 747334112}
+  m_Script: {fileID: 11500000, guid: 95a6685cbc05ebabf81082a976423007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Coop.CalloutListener
 --- !u!114 &1990659503
@@ -292813,6 +292813,7 @@ MonoBehaviour:
   requiresArcher: 1
   requiresTinkerer: 1
   estimatedMinutes: 4
+  solved: 0
 --- !u!1 &2058623323
 GameObject:
   m_ObjectHideFlags: 0
