@@ -550,3 +550,12 @@ collision closeups (angel stop visible frame ~120, coffin beat).
 Gaps: recorder cut at 260/577 frames (VM render ~0.4fps under parallel
 agents), angel model reads as arch/shrine silhouette, Tinkerer cap huge
 in foreground, exposure now bright/warm may need mood rebalance.
+
+## Windows EXE test build (2026-12-21, Zeyad laptop)
+windows-mono module installed via Unity CLI. Build: StandaloneWindows64
+Mono, 13 scenes (MainMenu, Testbed x2, Ch1 Act1-4, Ch2 Act1-4,
+Ch3 Act1-2), result Succeeded size 218,642,346 errors 0 warnings 1.
+Burst AOT OOM-killed twice on VM (exit 137); succeeded with
+-burst-disable-compilation (test build perf not final). Zip 82MB:
+~/workspace/your_files/SPIRAL_Windows.zip (304 files, README controls).
+Not launch-tested (no Wine/Windows on VM); PE32+ x86-64 verified.
