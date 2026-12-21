@@ -1,0 +1,35 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Raw downloads / previews / builds (kept locally, not in git)
+Assets_Raw/
+*.mp4
+*.mov
+*.zip
+*.exe
+.spiral-push-progress.json
+
+# OS / editors
+.DS_Store
+.vs/
+.vscode/
+*.swp
