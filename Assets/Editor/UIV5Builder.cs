@@ -56,7 +56,7 @@ namespace Spiral.Editor
 
             for (int i = 0; i < 6; i++)
             {
-                float x = -2.375f + i * 0.95f;
+                float x = -2.05f + i * 0.82f;
                 bool open = i == 0;
                 var arch = Place(root.transform,
                     "Assets/Models/Itch/Ch1/KK_arch.fbx",
@@ -64,11 +64,11 @@ namespace Spiral.Editor
                     0f, 2.05f, archDark);
                 // keep row readable: cap arch width to spacing
                 var b = Bounds(arch);
-                if (b.size.x > 0.90f)
+                if (b.size.x > 0.78f)
                 {
                     var s = arch.transform.localScale;
                     arch.transform.localScale = new Vector3(
-                        s.x * 0.90f / b.size.x, s.y, s.z);
+                        s.x * 0.78f / b.size.x, s.y, s.z);
                     Recenter(arch, new Vector3(x, 0f, 2.35f));
                 }
                 // draped door slab inside the arch
@@ -77,11 +77,11 @@ namespace Spiral.Editor
                     $"DoorwayDoor{i + 1}", new Vector3(x, 0f, 2.42f),
                     0f, 1.72f, open ? glowDoor : (i == 5 ? darkVoid : drape));
                 var db = Bounds(door);
-                if (db.size.x > 0.66f)
+                if (db.size.x > 0.58f)
                 {
                     var s = door.transform.localScale;
                     door.transform.localScale = new Vector3(
-                        s.x * 0.66f / db.size.x, s.y, s.z);
+                        s.x * 0.58f / db.size.x, s.y, s.z);
                     Recenter(door, new Vector3(x, 0f, 2.42f));
                 }
                 // sheet drape over locked doors: arch silhouette copy
@@ -93,11 +93,11 @@ namespace Spiral.Editor
                         $"DoorwayDrape{i + 1}",
                         new Vector3(x, 0f, 2.28f), 0f, 2.12f, drape);
                     var sb = Bounds(sheet);
-                    if (sb.size.x > 0.94f)
+                    if (sb.size.x > 0.82f)
                     {
                         var s = sheet.transform.localScale;
                         sheet.transform.localScale = new Vector3(
-                            s.x * 0.94f / sb.size.x, s.y, s.z);
+                            s.x * 0.82f / sb.size.x, s.y, s.z);
                         Recenter(sheet, new Vector3(x, 0f, 2.28f));
                     }
                 }
@@ -139,8 +139,8 @@ namespace Spiral.Editor
 
             // HQ angel statues flanking the row
             foreach (var (name, x, rot) in new[]
-                     { ("MenuAngelL", -3.15f, 165f),
-                       ("MenuAngelR", 3.15f, 195f) })
+                     { ("MenuAngelL", -2.85f, 165f),
+                       ("MenuAngelR", 2.85f, 195f) })
             {
                 var angel = Place(root.transform,
                     "Assets/Models/HQ/HQ_Angel.fbx", name,
@@ -180,6 +180,41 @@ namespace Spiral.Editor
                     r.bounds.size.x > 2f)
                     r.sharedMaterial = wet;
 
+            // ref v2 layout: CHOOSE YOUR DESCENT top center,
+            // roman + name above each doorway
+            if (ctrl != null && ctrl.chapterPanel != null)
+            {
+                foreach (var t in ctrl.chapterPanel
+                             .GetComponentsInChildren<UnityEngine.UI.Text>(true))
+                    if (t.gameObject.name == "SubTitle")
+                    {
+                        t.text = "CHOOSE YOUR DESCENT";
+                        t.fontSize = 44;
+                        t.rectTransform.anchoredPosition =
+                            new Vector2(0f, 408f);
+                        t.rectTransform.sizeDelta = new Vector2(1200f, 60f);
+                        t.color = new Color(0.93f, 0.89f, 0.80f, 0.95f);
+                    }
+                for (int i = 0; i < 6; i++)
+                {
+                    float sx = -615f + i * 246f;
+                    var btn = ctrl.chapterButtons[i];
+                    if (btn == null) continue;
+                    var brt = btn.GetComponent<RectTransform>();
+                    brt.anchoredPosition = new Vector2(sx, -60f);
+                    brt.sizeDelta = new Vector2(240f, 620f);
+                    var label = ctrl.chapterLabels[i];
+                    if (label != null)
+                    {
+                        label.fontSize = 21;
+                        label.alignment = TextAnchor.MiddleCenter;
+                        label.rectTransform.sizeDelta =
+                            new Vector2(238f, 110f);
+                        label.rectTransform.anchoredPosition =
+                            new Vector2(0f, 330f);
+                    }
+                }
+            }
             if (ctrl != null)
             {
                 ctrl.chapterBackdrop = root;
