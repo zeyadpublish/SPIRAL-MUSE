@@ -1,0 +1,257 @@
+fileFormatVersion: 2
+guid: a0f34c386b893763e84e80f518f86849
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 1_5488123
+    second: {fileID: 2100000, guid: 760e6928a11ca6aa1a96425204fdbc98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 2_5488142
+    second: {fileID: 2100000, guid: 19dce3651aa86e9699c72dfd6f3d3a6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 3_5488161
+    second: {fileID: 2100000, guid: a086187e3bdbe28f5843cf8d51a1adea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 4_5488180
+    second: {fileID: 2100000, guid: df315c171a8550292b073b17cd3ab490, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 5_5488199
+    second: {fileID: 2100000, guid: 7c681e3b3a23b73868035ae3ee225f72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 6_5488218
+    second: {fileID: 2100000, guid: a0f72e1047894e96cbda1c6cf1991a17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 7_5488237
+    second: {fileID: 2100000, guid: 7c7fcdf55f699c7209e63f853f159b9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 8_5488256
+    second: {fileID: 2100000, guid: 01b2aae6e55be371ebe2d616d789e310, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02 Copy 9_5488275
+    second: {fileID: 2100000, guid: 400afab53a5ba0815b1a676f6d4f51a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2_Shank_Button_02_5488104
+    second: {fileID: 2100000, guid: 4c39b65e63cd384c6bf2240e739cbb57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FABRIC 1_3494128
+    second: {fileID: 2100000, guid: 75edbe2c312210f3baff2ed7e70572fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FABRIC 1_5488064
+    second: {fileID: 2100000, guid: 9874cee973e4867249551f4fcf9ea27e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FABRIC 1_5488071
+    second: {fileID: 2100000, guid: 7539cdd58f0d532edb2a5e0194cf7aa6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FABRIC 1_5488078
+    second: {fileID: 2100000, guid: f66b1e49355c50eff9b395c4ac3af91f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FABRIC 1_5488085
+    second: {fileID: 2100000, guid: ebd18c58702d5418f8f928f8324bfc7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_Hair_2511164
+    second: {fileID: 2100000, guid: e6a4e148a1f777c93b5f5ddf2066c0cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_Hair_2511168
+    second: {fileID: 2100000, guid: 51804e6ce66fcf5d097a3f4d5e4f91aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_LeftShoe_6293803
+    second: {fileID: 2100000, guid: 5ae15df4605c4255f9727919ad86558a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_LeftShoe_6293808
+    second: {fileID: 2100000, guid: e4eb8d15d082e8bdca9ecc593be2aeec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_RightShoe_6293821
+    second: {fileID: 2100000, guid: dcbaf45305e76a9dfa4e34aef4c743e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_RightShoe_6293825
+    second: {fileID: 2100000, guid: ad60aacd0dd1ef71799048c5230efc85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_arm1_2510702
+    second: {fileID: 2100000, guid: 6b77ef2f4a38ff483b027269ef0bbb58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_body2_2510698
+    second: {fileID: 2100000, guid: 47f117958e4932d609596e5def722c38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_eye4_2510721
+    second: {fileID: 2100000, guid: e74cb26a9837c45fe880f1e188526dd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_eyelash4_2510728
+    second: {fileID: 2100000, guid: 1bb11fa2e0ea6eb04ba6fa3169ac5bca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_face1_2510710
+    second: {fileID: 2100000, guid: 0b8ecc688bc5c5604b00216e50cae75f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_leg1_2510706
+    second: {fileID: 2100000, guid: 2bd41d9b4e4903077906829ef9dd878a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Robin7_tooth1_2510714
+    second: {fileID: 2100000, guid: 00a00f2b9d1187bcb86581ca453fe806, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
