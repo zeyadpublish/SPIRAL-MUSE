@@ -1,4 +1,4 @@
 skin scene mira3d=True ren3d=True sel=Mira
 after select sel=Ren glyphX=298
 back sel=Mira glyphX=-298
-frames=300
+frames=25
