@@ -523,3 +523,14 @@ Multiplayer (4th) / Settings / Quit. Video SPIRAL_Menu_V4.mp4 11s
 verified, 132 frames). Screenshots Unity_Menu_V4.png,
 Unity_ChapterSelect_V4.png, Unity_Settings_V4.png. Gap: backdrop brick
 wall brighter/flatter now mirrors gone.
+
+## GitHub (2026-12-21, Zeyad)
+Repo https://github.com/zeyadpublish/SPIRAL-MUSE (public, main).
+PUSH AFTER EVERY CHAPTER/ACT: run
+`python3 ~/workspace/custom-connectors/custom.github/bin/spiral_push.py "<act name>"`
+(SSH blocked, git-HTTPS surrogate rejected, so Git Database API blobs/trees/
+commits; resumable cache .spiral-push-progress.json; see custom.github
+CONNECTOR.md). Includes Assets/Packages/ProjectSettings/docs; excludes
+Library/Temp/Logs/Assets_Raw/videos/zips/exe and files >40MB (blob API 422):
+Mixamo Ch04 56.6MB, Ch25 83MB, Ch30 100.5MB excluded, kept locally.
+First snapshot: 1977 files, 1558MB, head 7b5d042c1ab31127e3bccaf87029fee45688c56f.
