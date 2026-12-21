@@ -1,0 +1,9 @@
+20:05:02 claiming recorder 1
+REC_OK
+80
+mira pos=(-1.02, -17.91, 0.00) active=True rend=True bounds=(-1.03, -17.43, 0.01)(0.61, 1.03, 0.40)
+skin heroModels=68 sel=Mira
+kid Tinkerer pos=(-11.66, -0.03, -0.59) animHuman=True state=-2089788878
+kid Archer pos=(-10.66, -0.04, 0.21) animHuman=True state=-2089788878
+frames=80
+REC_PIPELINE_DONE

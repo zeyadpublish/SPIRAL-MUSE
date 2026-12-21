@@ -1,4 +1,5 @@
+mira pos=(-1.02, -0.12, 0.00) active=True rend=True bounds=(-1.03, 0.36, 0.01)(0.61, 1.03, 0.40)
 skin heroModels=68 sel=Mira
-kid Archer pos=(-10.47, -0.04, 0.19) animHuman=True state=-2089788878
-kid Tinkerer pos=(-11.47, -0.03, -0.61) animHuman=True state=-2089788878
-frames=76
+kid Archer pos=(-10.64, -0.04, 0.20) animHuman=True state=-2089788878
+kid Tinkerer pos=(-11.64, -0.03, -0.60) animHuman=True state=-2089788878
+frames=45
