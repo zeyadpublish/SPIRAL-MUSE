@@ -118,3 +118,6 @@ Children playing in a park by slides/swings beside a huge forest surrounded by a
 
 ## Missing model rule (Zeyad 2026-12-21)
 If a needed 3D model (not maps) is not found free on Sketchfab/itch.io/Mixamo, Muse gives Zeyad a Gemini/Nano Banana prompt for a clean model reference photo (front/side/back, neutral pose, plain background), Zeyad generates photo and makes the model himself. Do not substitute boxy placeholders.
+
+## Campaign flow (Zeyad 2026-12-21)
+No chapter chooser; chapters not selectable. Singleplayer/New Game -> choose Mira or Ren (other AI companion) -> opening cutscene -> Chapter 1 instantly. Act/chapter-end mirror instantly to next act/chapter. Every chapter long, different story continuing canon. Checkpoints autosave scene/character/progress; Continue/reconnect resumes same checkpoint.
