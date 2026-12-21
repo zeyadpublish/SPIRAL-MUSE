@@ -14,7 +14,19 @@ namespace Spiral.Editor
             Debug.Log("WINDOWS_BUILD scenes=" + string.Join(",", scenes));
             string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Builds/Windows"));
             Directory.CreateDirectory(outDir);
-            PlayerSettings.productName = "SPIRAL";
+            // Burst AOT OOM-killed on this VM (exit 137); Mono player runs
+            // jobs uncompiled fine for a test build.
+            try
+            {
+                var t = System.Type.GetType("Unity.Burst.Editor.BurstPlatformAotSettings, Unity.Burst.Editor");
+                var get = t.GetMethod("GetOrCreateSettings", new[] { typeof(BuildTargetGroup) });
+                var settings = get.Invoke(null, new object[] { BuildTargetGroup.Standalone });
+                t.GetProperty("EnableBurstCompilation").SetValue(settings, false);
+                t.GetMethod("Save", System.Type.EmptyTypes).Invoke(settings, null);
+                Debug.Log("WINDOWS_BUILD burst AOT disabled");
+            }
+            catch (System.Exception e) { Debug.LogWarning("burst disable failed: " + e.Message); }
+            PlayerSettings.stripEngineCode=false; PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Standalone,ManagedStrippingLevel.Disabled); PlayerSettings.productName = "SPIRAL";
             PlayerSettings.companyName = "Little Color Club";
             var opts = new BuildPlayerOptions
             {
