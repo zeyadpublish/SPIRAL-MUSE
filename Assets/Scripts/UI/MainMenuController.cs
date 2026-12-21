@@ -162,6 +162,27 @@ namespace Spiral.UI
                 chapterBackdrop.SetActive(panel == chapterPanel);
             if (mainBackdrop != null)
                 mainBackdrop.SetActive(panel != chapterPanel);
+            // v8 exact-ref overlays follow panel
+            bool chap = panel == chapterPanel;
+            foreach (var n in new[] { "RefMarkerGlow",
+                         "RefChapterSelector", "ChapterUI" })
+            {
+                var go = GameObject.Find(n);
+                if (go != null) go.SetActive(chap);
+                else
+                {
+                    var all = Resources.FindObjectsOfTypeAll<GameObject>();
+                    foreach (var g in all)
+                        if (g.name == n && g.scene.IsValid())
+                            g.SetActive(chap);
+                }
+            }
+            foreach (var n in new[] { "RefEyeL", "RefEyeR",
+                         "RefHouseGlow" })
+            {
+                var go = GameObject.Find(n);
+                if (go != null) go.SetActive(!chap);
+            }
         }
         private void RefreshQuality()
         {
@@ -223,7 +244,7 @@ namespace Spiral.UI
         private void LoadGameplay(int chapter = 1)
         {
             Debug.Log($"[Menu] Loading {gameplayScene} (chapter {chapter})");
-            SceneManager.LoadScene(gameplayScene, LoadSceneMode.Single);
+            string target=chapter<=1?"Opening":gameplayScene; SceneManager.LoadScene(target, LoadSceneMode.Single);
         }
     }
 }
