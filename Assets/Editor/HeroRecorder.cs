@@ -94,6 +94,9 @@ namespace Spiral.Editor
             {
                 case 0: // skin select idle, then select Ren
                     if (scene != "SkinSelect" || now - _stageAt < 6f) return;
+                    var mira = GameObject.Find("Mira_Real3D");
+                    var hr = mira ? mira.GetComponentInChildren<Renderer>() : null;
+                    Lines.Add($"mira pos={(mira ? mira.transform.position.ToString() : "?")} active={(mira && mira.activeInHierarchy)} rend={(hr ? hr.enabled + " bounds=" + hr.bounds.center + hr.bounds.size : "?")}");
                     var ctrl = Object.FindFirstObjectByType<SkinSelectController>();
                     Lines.Add($"skin heroModels={Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Length} sel={(ctrl ? ctrl.SelectedName : "?")}");
                     if (ctrl) ctrl.Select(1);

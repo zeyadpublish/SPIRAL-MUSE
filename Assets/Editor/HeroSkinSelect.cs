@@ -131,6 +131,12 @@ namespace Spiral.Editor
                 }
                 Debug.Log($"HERO skin {n} human={anim.isHuman}");
             }
+            foreach (var rb in root.GetComponentsInChildren<Rigidbody>(true))
+                Object.DestroyImmediate(rb);
+            foreach (var cc in root.GetComponentsInChildren<CharacterController>(true))
+                Object.DestroyImmediate(cc);
+            foreach (var mb in root.GetComponents<MonoBehaviour>())
+                Object.DestroyImmediate(mb);
             root.transform.position = pos;
             root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
             root.transform.localScale = Vector3.one * 1.32f;
