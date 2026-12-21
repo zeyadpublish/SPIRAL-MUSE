@@ -195,7 +195,7 @@ namespace Spiral.UI
                     look = m + new Vector3(0f, 1.2f, 0f);
                     break;
                 case "run_to_spiral": // pull wide, spiral house + forest
-                    pos = new Vector3(-5.5f, 3.0f, -7.5f);
+                    pos = m + new Vector3(2.8f, 2.0f, -6.0f);
                     look = m + new Vector3(0f, 1.6f, 0f);
                     break;
                 default: // prison wake medium shot, cell doors behind kids

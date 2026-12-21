@@ -81,8 +81,11 @@ namespace Spiral.UI
         private void Wire()
         {
             continueButton?.onClick.AddListener(() => CampaignFlow.ContinueSaved());
-            newGameButton?.onClick.AddListener(() => Show(_characterPanel));
-            soloButton?.onClick.AddListener(() => Show(_characterPanel));
+            // REAL 3D skin select scene (Mira/Ren models, no boxes)
+            newGameButton?.onClick.AddListener(() =>
+                SceneManager.LoadScene("SkinSelect", LoadSceneMode.Single));
+            soloButton?.onClick.AddListener(() =>
+                SceneManager.LoadScene("SkinSelect", LoadSceneMode.Single));
             coopButton?.onClick.AddListener(() => Show(coopPanel));
             settingsButton?.onClick.AddListener(() => Show(settingsPanel));
             quitButton?.onClick.AddListener(() =>

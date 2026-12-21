@@ -194,6 +194,7 @@ namespace Spiral.Core
         public void EnterMirror(string fromScene, string nextScene,
                                 Transform mirrorPoint = null)
         {
+            Debug.Log($"[Flow] EnterMirror called {fromScene}->{nextScene} transitioning={_transitioning}");
             if (_transitioning) return;
             _transitioning = true;
             StartCoroutine(MirrorTransition(fromScene, nextScene, mirrorPoint));
