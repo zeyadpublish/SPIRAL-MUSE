@@ -56,7 +56,8 @@ namespace Spiral.UI
         public Slider bgOpacitySlider;
         public CanvasGroup fadeGroup;
         public GameObject titleGroup;
-        public GameObject chapterBackdrop; // v5 draped doorways
+        public GameObject chapterBackdrop; // v6 spiral plain
+        public GameObject mainBackdrop; // corridor, hidden on plain
 
         public string gameplayScene = "Testbed";
         public CoopNetworkManager coop;
@@ -159,6 +160,8 @@ namespace Spiral.UI
             if (titleGroup != null) titleGroup.SetActive(panel == mainPanel);
             if (chapterBackdrop != null)
                 chapterBackdrop.SetActive(panel == chapterPanel);
+            if (mainBackdrop != null)
+                mainBackdrop.SetActive(panel != chapterPanel);
         }
         private void RefreshQuality()
         {
