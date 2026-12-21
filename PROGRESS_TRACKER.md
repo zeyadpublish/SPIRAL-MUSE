@@ -604,3 +604,30 @@ MENU_SideBySide_Main.png, MENU_SideBySide_Chapter.png.
 Gaps: plate is 2D backdrop (3D forest/plain still in scene behind,
 covered), marker I doorway stays baked-lit, LiberationSerif vs ref
 thin serif, selector glyph lags one item in capture.
+
+## Opening Cutscene (2026-12-21, Zeyad canon)
+Scene Assets/Scenes/Opening.unity before Ch1_Act1 in build order.
+Park slide/swing kitbash (real meshes, zero primitives) + giant fence with
+opening + huge dead forest + spiral statue far; Mixamo Mutant monster grabs
+Mira by legs, Ren shocked/chases, grabbed by face, run to Spiral, fade,
+wake in 4-level prison, fade to Ch1 gameplay. OpeningCutscene director
+(Mixamo Speed-param animation only), Skip button/Esc/Space. Video
+OPENING_Cutscene.mp4 ~26s 960x540, beats verified in opening_result.txt.
+FLAG for main: Sketchfab playground manifest (real slide/swing set, park
+trees/grass) to replace kitbash; ground tiles flat, kids small in frame.
+
+## Campaign Flow / Autosave / Multiplayer assignment (2026-12-21, Zeyad)
+No chapter chooser (panel/buttons disabled, Show redirects to main).
+Singleplayer/New Game -> skin select Mira/Ren (other AI companion) ->
+Opening -> Ch1_Act1 instantly. CampaignFlow sequence Ch1Act1..Ch6Act4;
+act/chapter-end mirror = SHORT WALK THROUGH mirror (both kids walk in
+2.4s, silver fade) to next act/chapter, not instant teleport.
+Autosave EVERY progress: puzzle solved (rope/valve/break/puzzle API),
+room entered (nearest RoomZone), checkpoint, secret collect, tool
+pickup/owned, scene/chapter transition; atomic JSON with scene,
+character, checkpoint, room, solved/visited/secrets/tools, exact kid
+positions; Continue/reconnect resumes exact state.
+Multiplayer automatic: host=Ren (most missions: Ch1 2v1, Ch2 5v2,
+Ch3 3v2 wrench vs bow), guest=Mira (fewer, distinct bow/zipline/
+stealth missions). See MULTIPLAYER_MISSIONS.md.
+Opening skip input fixed to InputSystem.
