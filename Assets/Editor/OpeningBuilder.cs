@@ -30,7 +30,7 @@ namespace Spiral.Editor
             // Ground: dirt tiles park side, dark forest floor beyond fence
             for (int x = -24; x <= 16; x += 4)
                 for (int z = -8; z <= 12; z += 4)
-                    Place(root, "PSX_Floor_Tiles", "Ground", new Vector3(x, -0.05f, z), (x + z) % 90, 0.35f,
+                    Place(root, "IND_Palet_single", "Ground", new Vector3(x, -0.35f, z), (x + z) % 90, 0.4f,
                         z > 5 ? _dark : ((x / 4 + z / 4) % 2 == 0 ? _grass : _dirt));
 
             // Giant fence along z=5 with opening gap at x=-9.5
@@ -58,16 +58,16 @@ namespace Spiral.Editor
             Place(root, "CORE_Collectible_SpiralStatue", "SpiralFar", new Vector3(-20f, 0f, 11f), 20f, 7f, _dark);
 
             // Playground: swing kitbash (pillars + chains + bench seat)
-            Place(root, "KK_fence_pillar", "SwingPostL", new Vector3(3.2f, 0f, 1.5f), 0f, 2.6f, _iron);
-            Place(root, "KK_fence_pillar", "SwingPostR", new Vector3(6.4f, 0f, 1.5f), 0f, 2.6f, _iron);
-            var bar = Place(root, "KK_fence", "SwingBar", new Vector3(4.8f, 2.45f, 1.5f), 90f, 0.5f, _iron);
+            Place(root, "KK_fence_pillar", "SwingPostL", new Vector3(3.2f, 0f, -0.8f), 0f, 2.6f, _iron);
+            Place(root, "KK_fence_pillar", "SwingPostR", new Vector3(6.4f, 0f, -0.8f), 0f, 2.6f, _iron);
+            var bar = Place(root, "KK_fence", "SwingBar", new Vector3(4.8f, 2.45f, -0.8f), 90f, 0.5f, _iron);
             if (bar) bar.transform.rotation = Quaternion.Euler(0f, 90f, 90f);
-            Place(root, "PSX_Chain", "SwingChainL", new Vector3(4.1f, 1.15f, 1.5f), 0f, 1.5f, _iron);
-            Place(root, "PSX_Chain", "SwingChainR", new Vector3(5.5f, 1.15f, 1.5f), 0f, 1.5f, _iron);
-            Place(root, "KK_bench", "SwingSeat", new Vector3(4.8f, 0.95f, 1.5f), 0f, 0.55f, _wood);
+            Place(root, "PSX_Chain", "SwingChainL", new Vector3(4.1f, 1.15f, -0.8f), 0f, 1.5f, _iron);
+            Place(root, "PSX_Chain", "SwingChainR", new Vector3(5.5f, 1.15f, -0.8f), 0f, 1.5f, _iron);
+            Place(root, "KK_bench", "SwingSeat", new Vector3(4.8f, 0.95f, -0.8f), 0f, 0.55f, _wood);
             // Slide kitbash (stairs up + inclined bench chute)
-            Place(root, "PSX_Stairs", "SlideStairs", new Vector3(-3.4f, 0f, 1.8f), 90f, 1.9f, _iron);
-            var chute = Place(root, "KK_bench_decorated", "SlideChute", new Vector3(-1.2f, 0.75f, 1.8f), 90f, 0.6f, _slide);
+            Place(root, "PSX_Stairs", "SlideStairs", new Vector3(-3.4f, 0f, -0.6f), 90f, 1.9f, _iron);
+            var chute = Place(root, "KK_bench_decorated", "SlideChute", new Vector3(-1.2f, 0.75f, -0.6f), 90f, 0.6f, _slide);
             if (chute) chute.transform.rotation = Quaternion.Euler(0f, 90f, -32f);
             Place(root, "KK_bench", "ParkBench", new Vector3(0.6f, 0f, -1.6f), 12f, 0.8f, _wood);
             Place(root, "KK_lantern_standing", "ParkLamp", new Vector3(-5.5f, 0f, -0.5f), 0f, 2.4f, null);
@@ -90,8 +90,8 @@ namespace Spiral.Editor
             Place(root, "KK_lantern_hanging", "PrisonLamp", new Vector3(28f, 2.2f, 2.2f), 0f, 1.1f, null);
 
             // Characters
-            var mira = SpawnPlayer("Assets/Models/Core/CORE_Char_Archer.fbx", "Mira", new Vector3(4.8f, 1.25f, 1.5f), 180f);
-            var ren = SpawnPlayer("Assets/Models/Core/CORE_Char_KidAlt.fbx", "Ren", new Vector3(-0.6f, 0f, 0.4f), -70f);
+            var mira = SpawnPlayer("Assets/Models/Core/CORE_Char_Archer.fbx", "Mira", new Vector3(4.8f, 1.25f, -0.8f), 180f);
+            var ren = SpawnPlayer("Assets/Models/Core/CORE_Char_KidAlt.fbx", "Ren", new Vector3(-0.6f, 0f, -0.2f), -70f);
             var monster = SpawnMonster(new Vector3(-9.5f, 0f, 8.5f));
 
             var holdL = new GameObject("MiraHold"); holdL.transform.SetParent(monster.transform, false);
@@ -207,6 +207,7 @@ namespace Spiral.Editor
                 AssetDatabase.CreateAsset(m, path);
             }
             m.SetColor("_BaseColor", tint);
+            m.SetColor("_EmissionColor", tint * 0.35f); m.EnableKeyword("_EMISSION");
             m.SetFloat("_Metallic", 0f); m.SetFloat("_Smoothness", 0.2f);
             EditorUtility.SetDirty(m);
             return m;
@@ -224,7 +225,8 @@ namespace Spiral.Editor
         private static GameObject Place(Transform parent, string model, string name,
             Vector3 pos, float rotY, float height, Material mat)
         {
-            string path = model.StartsWith("CORE_") ? "Assets/Models/Core/" + model + ".fbx"
+            string path = model.StartsWith("IND_") ? "Assets/Models/Itch/Ch2/" + model + ".fbx"
+                : model.StartsWith("CORE_") ? "Assets/Models/Core/" + model + ".fbx"
                 : "Assets/Models/Itch/Ch1/" + model + ".fbx";
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab == null) { Debug.LogError("[Opening] missing " + path); return null; }
