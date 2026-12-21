@@ -1,0 +1,515 @@
+# Progress Tracker — SPIRAL (working title)
+
+## Phase 0 — Environment & MCP check
+- [x] Blender 5.2.5 LTS installed on VM + MCP add-on verified end-to-end
+      (mcp-for-blender 2.6.7, localhost:9876 only, safe mode on, telemetry off,
+      get_scene_info + execute_blender_code verified; Blender left running)
+- [x] Unity CLI 1.4.0 + Editor 6000.7.1f1 installed on VM
+- [x] Unity license activated (Sebastian signed in 2026-12-20, Personal,
+      Editor terms accepted)
+- [x] Unity MCP connection verified live 2026-12-20: Pipeline 1.2.0 in
+      batchmode Editor, `unity mcp` tools/list = 308 tools, editor_status
+      tools/call returned ready/6000.7.1f1 (see custom.unity-mcp CONNECTOR.md;
+      Editor must run via bin/run-unity-editor.sh — /dev/shm workaround)
+- [x] Unity project created at project root (3D URP template 17.3.2 merged
+      in, productName SPIRAL; template SampleScene NOT copied — zero-primitive)
+- [x] Packages installed (resolved 2026-12-20, 0 compiler errors): URP 17.7.0,
+      Input System 6.7.0, Cinemachine 6.7.0, Splines 2.9.2, AI Navigation
+      2.0.17, Animation Rigging 6.7.0, Timeline 6.7.0, Netcode for
+      GameObjects 3.3.1, Unity Transport 6.7.0, Authentication 3.9.1,
+      Lobby 1.3.0, Relay 1.2.0, Test Framework 1.9.0, Pipeline 1.2.0
+      (no ProBuilder — Sketchfab-only)
+- [x] All 19 Assets/Models/Core/*.fbx imported clean (Generic rigs; Archer
+      45 bones + idle/walk/run/crouch/prone clips; Tinkerer 100 bones, no clips)
+- [x] Folder hierarchy created (Assets_Raw, Assets/{Scripts,Editor,Prefabs,
+      Scenes,Models,Materials,Audio,Animations,Textures,Settings})
+- [x] GAME_DESIGN_DOC.md written
+- [x] PROGRESS_TRACKER.md written
+
+## Phase 1 — Core gameplay vertical slice + PlaytimeAuditor
+- [x] Phase 1 Core Sketchfab manifest presented; all 22 models downloaded
+      2026-12-20 (Sebastian authorized Muse to sign in + download; all CC
+      Attribution incl. dungeon pack; 313 MB in Assets_Raw/Core + Animations)
+- [x] Blender batch 1: 16 Core assets inspected/normalized/exported FBX to
+      Assets/Models/Core/ (see Assets_Raw/Core/PROCESSING_REPORT.md)
+- [x] Archer replaced: Avri plush character (CC BY) chosen after inspecting
+      3 candidates — clothed doll-like child, dark outfit, clean 45-bone rig,
+      idle/walk/run/crouch/prone clips; exported 0.75 m as CORE_Char_Archer.fbx.
+      Mini Chibi Kid = backup, Stylized Boy = enemy base (missing textures)
+- [x] Starter Sketchfab testbed assembled 2026-12-20: Assets/Scenes/Testbed.unity
+      (Dungeon Corridor X2 module x1.5 = 30.5x3.4x8.1 m, Archer+Tinkerer,
+      lantern/crate/bottle/cart/lever/valve/statue/mirror props, fog+lights,
+      invisible collider wrappers, camera rail spline; in build settings;
+      first Unity screenshot Assets_Raw/Core/_previews/Unity_Testbed.png.
+      Texture gap FIXED Phase 1b 2026-12-20: Unity ExtractTextures writes
+      extensionless Image_N for Blender FBX; instead Blender headless exported
+      per-material <Mat>_basecolor.png to Assets/Textures/<id>/ (41 textures,
+      <=2048), assigned to extracted materials in Assets/Materials/<id>/ with
+      metallic=0. All textured models assigned (dungeon 5/5, Tinkerer 17/20,
+      props/tools all); Archer/Umbrella flat-color, BoyAlt textures missing)
+- [x] Spline diorama camera 2026-12-20: Assets/Scripts/Camera/SplineDioramaCamera.cs
+      (midpoint projected on rail spline, SmoothDamp, look-ahead, separation zoom)
+- [x] Weighted child controller 2026-12-20: Assets/Scripts/Player/WeightedChildController.cs
+      (accel/decel inertia, walk/run/crouch/jump+coyote, ledge grab/climb stub,
+      push/pull speed stub, Input System + keyboard/gamepad fallback, test hook;
+      throw still TODO). Archer AnimatorController from her Sketchfab clips
+      (idle/walk/run blend by Speed + Crouch state); Tinkerer static (no clips yet)
+- [x] Bow & arrow + rope cutting (Archer) 2026-12-20 Phase 1c:
+      BowTool/ArrowProjectile/RopeTarget; aim slows move x0.35, gravity-arc
+      Sketchfab arrow cut rope trigger, hanging crate dropped 0.82 m (Play Mode PASS)
+- [x] Heavy wrench + breakables/valves (Tinkerer) 2026-12-20 Phase 1c:
+      WrenchTool/BreakableProp/ValveInteractable; crate broken to debris,
+      valve turned 360deg, gate cart slid 2.20 m (Play Mode PASS).
+      Tinkerer still no clips — tool logic only
+- [x] Umbrella glider, flashlight, callout/distraction, co-op boost
+      2026-12-20 Phase 1c: glide fall 2.56 s vs 0.54 s free fall +0.48 m drift;
+      flashlight spotlight+battery drain; callout heard by listener + statue
+      light pulse; boost onto 1.02 m crate-stack ledge (all Play Mode PASS,
+      7/7 in Assets_Raw/Core/_previews/tools_result.txt)
+- [x] Horror mood pass 2026-12-20 Phase 1c: south-wall triangle cutaway of
+      merged dungeon meshes (Assets/Models/Core/Cutaway/), lower cinematic
+      camera (offset 0.44, rail y0.9), URP volume (desat -32, contrast 16,
+      vignette 0.38, cool WB), denser fog, lantern warm pool, carpet tinted
+      deep oxblood; screenshots Unity_Testbed_Mood.png + Unity_Tools.png;
+      Zero-Primitive PASS. Archer restructured parent rig + ArcherModel
+      child (clip root cm-scale); prop colliders local-sized (FBX 100x roots)
+- [x] Networked 2P co-op Phase 1e 2026-12-20: CoopNetworkManager
+      (host=Archer/client=Tinkerer role spawn via connection approval,
+      player prefabs NetworkObject+NetworkTransform owner-authority,
+      NetworkPlayerSync tool RPCs bow/wrench/callout/boost,
+      NetworkCheckpointSync NetworkVariable). Direct-IP localhost host
+      Play Mode PASS (spawn, moved 8.63 m, bow RPC, checkpoint sync).
+      Two-process clone test attempted: 2nd Editor import hung >15 min
+      under 8 GB RAM, killed — cross-process client sync NOT yet verified.
+      Relay/Lobby code implemented with graceful fallback; needs Unity
+      Services cloud project link by Sebastian (dashboard) to go online
+- [x] Solo AI companion 2026-12-20 Phase 1d: Assets/Scripts/AI/CompanionAI.cs
+      (follow via WeightedChildController synthetic input, catch-up teleport
+      >14 m, puzzle wait point, Callout return, crouch-mirror, boost stub).
+      Play Mode: followed sprinting Archer (moved 4.41 m, max dist 2.49 m),
+      callout return 11 m -> 1.80 m in 3.2 s (PASS)
+- [x] Additive scene streaming Phase 1e 2026-12-20:
+      AdditiveSceneStreamer (preload gated activation, unload,
+      AdvanceAct) + StreamTrigger; Testbed_Act2 ruins scene streamed
+      in (activation 0.07 s after preload, 2 room zones resident) and
+      unloaded clean in Play Mode regression
+- [x] Checkpoint/save system 2026-12-20 Phase 1d:
+      Assets/Scripts/Core/CheckpointSystem.cs + SaveSystem.cs (trigger +
+      proximity activation, both-kids respawn, killY death, JSON save
+      chapter/act/checkpoint/secrets in persistentDataPath, restore).
+      Play Mode: checkpoint activated, respawn 0.45/1.07 m from point,
+      save/load roundtrip + restore PASS
+- [x] Mixamo retargeting 2026-12-20 Phase 1d: 16 Mixamo clips Humanoid;
+      Archer (Avri) avatar valid/human, AnimatorController ArcherMixamo
+      (locomotion blend, crouch, jump/fall, climb/push/pull/carry,
+      BowShoot/Melee/Throw/Hit/Die). CC Tinkerer rig COLLAPSES under
+      Humanoid and Blender-baked Generic in Unity (extreme node scales;
+      bake correct in Blender, FBX export breaks bind matrices) ->
+      Tinkerer body switched to KidAlt backup (clean rig, avatar
+      valid/human, humanScale 0.173); CC model + baked FBX + bake script
+      kept (Assets_Raw/Animations/Mixamo/). KidAlt cap retexture DONE Phase 1e (dark desaturated horror materials, 7 slots).
+      Screenshots Unity_Retarget_Run.png + Unity_Retarget_Bow.png
+- [x] Mixamo boss inspection 2026-12-20 Phase 1d: 7 bosses imported
+      Humanoid, textures extracted+assigned (emission zeroed), scaled
+      1.5-3.3 m vs 0.75 m kids, Unity_BossLineup.png. Parasite 3.1 m/69
+      bones, Skeletonzombie 2.6/73, Mutant 3.3/37 (avatar human=False,
+      needs manual map), Ch25 2.1/52, Pumpkinhulk 3.3/66, Demon 3.0/632,
+      Goblin 1.5/138. Boss AI not built yet
+- [x] Assets/Editor/PlaytimeAuditor.cs (incl. Zero-Primitive Check) 2026-12-20:
+      SPIRAL/Playtime Auditor window + Audit Build Scenes; marker components
+      in Assets/Scripts/Core/ (one class per file); 0 compiler errors;
+      Testbed audit FAIL vs chapter quotas as expected, Zero-Primitive PASS
+- [x] Phase 1e bosses+menu+sign-off 2026-12-20: remaining 6 Mixamo
+      bosses imported Humanoid (Ch04/Ch30/Whiteclown/Warzombie/
+      Zombiegirl/Ch45, all avatar human=True), Mutant manual mixamorig
+      map fixed (valid/human True) — roster 13. MainMenu scene (SPIRAL
+      title, Continue/New Game/Co-op/Solo/Settings/Quit, chapter select
+      locked states, co-op lobby direct-IP + online code, pause menu),
+      Unity_MainMenu.png. Regression PASS (locomotion 4.96 m, bow,
+      flashlight, callout heard=1, checkpoint respawn, streaming),
+      Unity_Phase1_Signoff.png, Zero-Primitive PASS, 0 compile errors.
+      PHASE 1 COMPLETE
+- [x] Play Mode smoke test 2026-12-20 PASS: Archer ran 6.35 m in 3 s via test
+      input, animator Speed hit 2.30, camera followed 3.11 m (railT 0.39->0.50);
+      0 compiler errors; screenshots Unity_Testbed_Textured.png + Unity_PlayMode.png.
+      NOTE: rendering needs batchmode Editor with DISPLAY=:99 Xvfb running
+      (GUI Editor hangs under Xvfb; plain batchmode renders blank grey)
+
+## Phase 2 — Protagonists & shared props (Sketchfab handoff)
+- [ ] Asset manifest presented / downloads confirmed
+- [ ] Blender processing + rigging / Unity animation + IK wiring
+
+## Phases 3–6 — Chapters 1–4 (1 Act / 8 rooms per milestone)
+- [ ] Ch1 Act1–Act4 (32+ zones, auditor PASS)
+- [ ] Ch2 Act1–Act4 (32+ zones, auditor PASS)
+- [ ] Ch3 Act1–Act4 (32+ zones, auditor PASS)
+- [ ] Ch4 Act1–Act4 (32+ zones, auditor PASS)
+
+## Phases 7–8 — Bonus Spiral Chapters 5–6
+- [ ] Ch5 Act1–Act4 (32+ zones, auditor PASS)
+- [ ] Ch6 Act1–Act4 (32+ zones, auditor PASS)
+
+## Phase 9 — Polish & build
+- [x] Menu V2 (animated title/fog/dust, chapter cards, co-op, settings, synthesized UI audio, in-game prompts/death/chapter card) — credits/epilogue remain
+- [ ] Profiling, occlusion culling, lighting bake, audio pass
+- [ ] Full-campaign PlaytimeAuditor PASS (>=480 min, >=192 zones)
+- [ ] Standalone build verified
+
+## Playtime audit log
+| Date | Scope | Zones | Rail (m) | Puzzles | Stealth | Chases | Boss | Secrets | Est. min | Result |
+|------|-------|-------|----------|---------|---------|--------|------|---------|----------|--------|
+| 2026-12-20 | Phase 0 env/MCP | - | - | - | - | - | - | - | - | PASS: Unity project+packages+MCP live, 19/19 FBX import, 0 CS errors |
+| 2026-12-20 | Testbed scene | 1 | 28.5 | 1 | 0 | 0 | 0 | 1 | 4.7 | FAIL vs chapter quotas (expected, testbed); Zero-Primitive PASS |
+| 2026-12-20 | Phase 1c tools+mood | 1 | 28.5 | 1 | 0 | 0 | 0 | 1 | 4.7 | FAIL vs chapter quotas (expected); Zero-Primitive PASS; Play Mode tools 7/7 PASS |
+| 2026-12-20 | Phase 1d retarget+AI+save | 1 | 28.5 | 1 | 0 | 0 | 0 | 1 | 4.7 | FAIL vs chapter quotas (expected); Zero-Primitive PASS; Play Mode retarget/AI/checkpoint/save all PASS |
+| 2026-12-20 | Phase 1e netcode+streaming+menu | 1 | 28.5 | 1 | 0 | 0 | 0 | 1 | 4.7 | FAIL vs chapter quotas (expected); Zero-Primitive PASS; regression+host netcode PASS; PHASE 1 COMPLETE |
+
+| 2026-12-20 | UI overhaul V2 | 1 | 28.5 | 1 | 0 | 0 | 0 | 1 | 4.7 | Zero-Primitive PASS; menu/chapter/settings/death/chapter-card screenshots + 6s menu video; hover slide + music verified Play Mode |
+
+## Sketchfab asset log
+See SKETCHFAB_MANIFEST.md for the living manifest (100% Sketchfab-only policy).
+| Asset ID | Title | License | Raw path | Processed FBX | Status |
+|----------|-------|---------|----------|---------------|--------|
+
+## Realism Fix milestone (2026-12-20, Zeyad feedback)
+Zeyad reviewed SPIRAL_Try_Phase1.mp4 and rejected it: "no colliders the
+animations so bad and reverseal thats not real i need real physics
+colliders and close that room with walls but the walls are same texture
+the umbrella is going froward nothing real".
+
+Fixes (RealismFixBuilder + PushableBody + WallOcclusionFader):
+- Real colliders/physics: non-convex MeshColliders on split
+  South/North/End walls, floor, trim, statues; fitted colliders +
+  Rigidbodies on crate (8 kg, 1 pusher), cart (18 kg, 2 pushers),
+  debris crate, bottles; Stone/Wood/Metal PhysicsMaterials; invisible
+  backstop boxes moved OUTSIDE visual walls (anti-tunnel only).
+  Push forces applied in FixedUpdate at contact point (torque/tumble).
+- Animation direction: facing follows input (not residual velocity),
+  turn 380 deg/s, animator playback scaled to ground speed, Pushing
+  bool, push detection spherecast skips own collider.
+- Closed room: south-wall cutaway undone, walls split from original
+  Sketchfab mesh with per-wall varied materials (north brick, south
+  ruins stone, ends dungeon stone, ruins trim, cobble floor, oxblood
+  carpet), pillars/statues/lanterns/ceiling beams/tapestries dressing,
+  interior camera clamp (z<=2.78, y<=1.75) + south-wall occlusion fade.
+- Umbrella: canopy horizontal overhead (open bounds 0.76x0.41x0.76),
+  drag terminal velocity 1.2 m/s, no self-propelled forward drift,
+  momentum+steering only, sway/tilt, hidden when not held.
+- Arrow: Rigidbody projectile, gravity, sticks into wood (parents to
+  crate), clatters off stone.
+
+Measured (realism_result.txt, SPIRAL_Try_Phase1_v2.mp4 60.08 s,
+960x540, h264, 12 fps capture upscaled from 640x360):
+facing east/west dot=1.00; wall stop maxZ=2.83 vs inner wall 3.00 PASS;
+crate push dx=4.56 m rotDelta=148.6 deg PASS; bow facingDot=0.97,
+arrow hit=Crate_Body stuck=True PASS; umbrella descent 3.92 s from
+2.75 m, minVy=-1.20 PASS; cart lone pusher dx=0.00 m/5 s, two-child
+dx=3.83 m/8 s PASS. Tools regression 7/7 PASS (umbrella driftedX=0.00).
+Phase1d AI/checkpoint/save PASS except respawn distance marginal
+(tinkerer 1.28 m vs 1.2 m threshold, AI walks off after respawn).
+Auditor: Zero-Primitive PASS; chapter quotas FAIL as expected (testbed).
+Known gaps: cart wheels are one merged mesh (no independent rotation);
+umbrella handle is head/root-anchored with hand reference, not full IK;
+Tinkerer cap still oversized (skinned mesh, transform scale ignored);
+rope visual still missing; crate tumbles a lot when pushed (148 deg).
+
+## Chapter 1 Act 1 — Sunken Necropolis: Arrival (2026-12-21)
+Scene Assets/Scenes/Ch1_Act1.unity (additive-ready, in build settings),
+built by Ch1Act1Builder from Testbed players/camera/tools/AI/checkpoints.
+8 rooms: Flooded Street Entry (chalk handprints + spiral sign), Tomb
+Corridor, Glass-Case Gallery (cased child silhouettes), Boost Ledge
+(co-op puzzle), Bow Rope Puzzle, Doll Stealth (3.3 m doll silhouette
+patrol, StealthArenaZone), Valve Co-op (gate), Mirror Exit + Spiral
+Statue secret. Assets: itch.io KayKit Halloween Bits (CC0) + PSX Dungeon
+(CC BY, Goblinatron) in Assets/Models/Itch/Ch1, Sketchfab core props,
+Mixamo Zombiegirl as doll. Cold teal mood, fog, practical lights,
+MeshColliders on architecture/props, 5 checkpoints.
+Auditor (act scope): 8 rooms, 224.0 m rail, 3 puzzles, 1 stealth,
+0 chases, 0 boss, 1 secret, est 17.1 min, Zero-Primitive PASS
+(chapter quotas FAIL as expected for 1 of 4 acts).
+Play Mode test+video (Ch1Act1Recorder, ch1_act1_result.txt): traversal
+all 8 rooms, bowShoot=True ropeCut=True, valveTurn/Open=True
+gateTravel=3.20, grounded end. Video Ch1_Act1.mp4 56.1 s 960x540
+h264 12 fps capture. Screenshots ch1_act1/Ch1_Act1_Room1-8.png.
+Known gaps: handprint decals small/low-contrast; doll T-pose in edit
+captures (animator poses in Play Mode); no beetle enemy yet; boost
+puzzle wired but not exercised in recording; rooms share shell rhythm
+(varied walls/props per room, Act 2+ should vary silhouettes more);
+video ends before mirror threshold.
+
+## Animation loop + room quality fix (2026-12-21, Zeyad feedback)
+Walk looked like walk-and-return: Mixamo clips were NOT in-place —
+hips travelled walk 1.85 m, run 2.64 m, sneak 3.71 m, push 1.05 m
+per cycle, snapping back each loop. Fixed in Blender headless:
+removed linear root drift from hips forward axis (bob/sway kept),
+exported FBX over Assets/Animations/Mixamo/{Walking,Running,
+Sneaking_Forward,Pushing,Pull_Heavy_Object,Climbing_Ladder}
+(originals in Assets_Raw/Animations/Mixamo/orig_backup).
+Loop discontinuity after: walk 0.024 m, run 0.034, sneak 0.048,
+push 0.014, pull 0.004 (was 1.85/2.64/3.71/1.05/0.28).
+Unity: loopBlend=1 on locomotion/idle clips; WeightedChildController
+animator speed now matches measured natural stride speeds at child
+scale (walk 0.80, run 1.66, sneak 0.98, push 0.30 m/s).
+Proof: Anim_Loop_Proof.mp4 28.1 s 960x540 h264 close-up
+walk/run/turn/sneak; anim_loop_result.txt maxHipsHorizontalOffset
+0.030 m, grounded end. Planted-foot metric crude (1.06 m/s incl.
+swing-low samples) — visual loop is continuous, no snap-back.
+Room dressing (AnimRoomFix.cs, idempotent DressingFix root):
+killed acid-green light (0.55,0.95,0.18) -> warm amber; teal tints
+-> desaturated stone/bone/ash; fog cold only in air; ambient Flat
+(sky ambient was washing floor pale blue); reflection intensity
+0.15; dense props all 8 rooms (coffins, shrines, candles, bones,
+barrels, chests, debris, skull posts, chains, hanging lanterns,
+wall trim, floor dirt, candle glow pools) from owned itch/Sketchfab.
+Before/after: ch1_act1/before_Room{1,3,6}.png, after_Room{1,3,6}.png.
+Auditor: Zero-Primitive PASS (chapter quotas FAIL expected, Act 1).
+Gaps: doll T-pose in edit captures; floor texture still dark
+green-black in shadow; foot-slide metric needs better contact test.
+
+## Realism Fix 2 (Zeyad v2 review, 2026-12-21)
+Feedback: "still no colliders in this record for the walls also walk is
+going back must be only forward also make a handle for pushable things
+not everything can push as the little nightmares video".
+- Wall colliders: audit raycasts + fitted invisible box colliders exactly
+  at visual inner faces (north/south inner z=+-2.92, ends, floor top y=0);
+  mesh colliders remain. CC radius 0.17.
+- Forward-only locomotion: turn-first (500 deg/s), velocity rotates with
+  body turn, reverse component killed, speed scales with facing alignment,
+  animator speed = forward component only. No backward/moonwalk.
+- Push handles: visible Sketchfab lever grab bars on Crate (1) + Cart (2);
+  PushHandle component; hold E/gamepad West to grab (hand prompt via
+  InGameUI), push/pull only while grabbed along axis, release detaches;
+  bumping anything moves nothing; DebrisCrate/Bottles static kinematic;
+  push speed capped 0.6 m/s.
+- Proof SPIRAL_Try_Phase1_v3.mp4 (56.08s, 960x540, h264, close camera):
+  wall sprint+slide maxZ=2.74 PASS; forward-only minFacingVelocityDot=0.95
+  PASS; bump non-pushable 0.000m; bump ungrabbed crate 0.057m PASS;
+  grab-push crate dx=0.99m PASS; pull+release OK; cart lone handle 0.00m,
+  two handles dx=3.11m PASS; bow arrow stuck; umbrella minVy=-1.20 PASS.
+  realism2_result.txt. Auditor Zero-Primitive PASS.
+- Gaps: hands not IK-locked to bar (anchor glue + Pushing clip); handle
+  bar is lever mesh kitbash; crate can yaw while pushed.
+
+## UI v3 — LN3 vibes grammar (2026-12-21, Zeyad feedback)
+Original staging, no copy: UI is a place (dim teal diorama, warm lantern,
+row of 6 tall Sketchfab mirrors), no cards/boxes/borders/filled buttons,
+narrow centered column, selection = brightness/scale only (selected
+alpha 1.00 scale 1.07, siblings dim 0.45), sub-screen titles with thin
+hand-drawn rule, chapter select = mirrors (unlocked glowing, locked
+dark sheet-draped), settings centered hairline sliders + chevron quality
++ hairline scrollbar, accessibility (text size/colour/background opacity,
+PlayerPrefs), chalk-handprint cursor, quiet synthesized sounds under
+ambience (wood tick / thunk / music box, back = silence), fades through
+black, tiny bottom-right glyph prompts, pause restyled, in-game boxes
+stripped. PauseMenu split to own file (was unserializable 2nd class).
+Verified Play Mode (ui_v3_result.txt): music playing, back clip null,
+mirrors=6 unlocked=1 draped=5, accessibility applied, 72 menu frames,
+pause + in-game UI present, PlaytimeAuditor Zero-Primitive PASS
+(chapter quotas FAIL expected, testbed). Screenshots Unity_Menu_V3 /
+ChapterSelect_V3 / Settings_V3 / Pause_V3 + SPIRAL_Menu_V3.mp4 (6s).
+Gaps: backdrop still brighter than ideal LN murk; drape is dark cloth
+mirror-silhouette, not simulated cloth; audio levels unverifiable on VM;
+settings hairlines long; pause shade subtle.
+
+## Chapter 1 Act 2 — Sunken Necropolis: Mechanisms (2026-12-21)
+Scene Assets/Scenes/Ch1_Act2.unity (build settings), Ch1Act2Builder.
+Rooms 9-16: Zipline Descent, Weighted Cart Causeway (two-handle,
+requiredPushers=2), Split-Path Levers (beetle stealth), Beetle Warren
+(stealth), Glass-Case Vault (tall, stacked cases, secret), Flooded
+Stairwell Chase (doll patrol, ChaseSequenceController), Counterweight
+Lift (pull handle + bow rope), Mirror Threshold. Varied shell heights
+3.6-6.8 m / widths 3.8-5.6 m, chalk handprints 0.9 m brightened.
+Beetles: no beetle model in allowed packs — Mixamo Parasite scaled
+0.55 m + ribcage shell, DollPatrol (gap: needs real beetle asset).
+Auditor act scope: 8 rooms, 256.0 m rail (cumulative Act1+2 = 480 m),
+4 puzzles, 2 stealth, 1 chase, 1 secret, est 29.9 min,
+Zero-Primitive PASS. Cumulative Ch1 so far: 16 rooms, 7 puzzles,
+3 stealth, 1 chase, 2 secrets.
+Play Mode video Ch1_Act2.mp4 56.1 s 960x540 h264 (ch1_act2_result.txt):
+traversal all rooms maxX=204.9 grounded, bowShoot=True but
+ropeCut=False (aim offset, fix in Act 3/polish), valveTurn/Open=True
+gateTravel=3.40. Screenshots ch1_act2/Ch1_Act2_Room1-8.png.
+Gaps: room captures washed-out floor/fog, narrow-room capture cam
+inside south wall; zipline/cart-grab/chase not exercised in recording;
+beetle stand-in model; rope cut failed in test.
+
+## Chapter 1 Act 3 — Sunken Necropolis: Gauntlet (2026-12-21)
+Scene Assets/Scenes/Ch1_Act3.unity (build settings), Ch1Act3Builder.
+Rooms 17-24: Zipline Pit (real ZiplineRide gravity ride), Cart Gauntlet
+(two-handle, requiredPushers=2), Beetle Split (stealth), Beetle Crypts
+(stealth), Case Chapel (secret), Doll Chase Causeway (chase), Rope
+Counterweight (bow rope cut), Mirror Gate. Dense dressing, no green
+(warm amber practicals, stone/bone/ash, dirt-slab floor), handprints 1.35m.
+Beetle: searched itch.io free 3D beetle — only pixel sprites / paid-tier
+gem beetle found, no suitable free 3D model; Mixamo Parasite+ribcage
+stand-in remains (gap).
+Auditor act scope: 8 rooms, 512.0 m rail, 2 puzzles, 2 stealth, 1 chase,
+1 secret, est 28.8 min, Zero-Primitive PASS. Cumulative Ch1: 24 rooms,
+rail 992 m, 9 puzzles, 5 stealth, 2 chases, 3 secrets (Act 4 needs
+8 rooms, >=608 m rail, boss >=3 phases, 2 secrets).
+Play Mode video Ch1_Act3.mp4 70.1 s 960x540 h264 (ch1_act3_result.txt):
+ziplineCompleted=True, cartDx=9.14 both grabbing pushers=2,
+ropeCut=True, traversal grounded end. Fixes during Act3: PushHandle
+follow-body (parent scale), cart convex+freeze Y/Z+raised, arrow spawn
+grace + WakeUp, floor-slab sink, south dressing behind camera, bow lane
+cleared. Screenshots ch1_act3/Ch1_Act3_Room1-8.png.
+Gaps: beetle stand-in; camera steep in narrow rooms; floor slabs sandy
+bright; recorder teleports between rooms.
+
+## Chapter 1 Act 4 — BossAndMirror (2026-12-21)
+Scene Assets/Scenes/Ch1_Act4.unity (build settings), Ch1Act4Builder +
+GiantDollBoss (Assets/Scripts/Enemies/GiantDollBoss.cs).
+Rooms 25-32: Gaze Gallery (boss phase 1 stone-gaze spotlight sweep +
+capture check, stealth), Case Capture (valve puzzle + secret), Doll
+Pursuit, Mirror Shards (beetles), Counterweight (bow rope), Glass
+Vault Deep (secret), Boss Arena (phase 2 chase, BossPhaseController
+3 phases, chase marker), Mirror Escape (phase 3 doll drawn to mirror).
+Auditor act scope: 8 rooms, 640.0 m rail, 1 puzzle, 1 stealth,
+1 chase, boss 1 (3 phases), 2 secrets, est 37.0 min, Zero-Primitive PASS.
+CHAPTER 1 AUDIT (all 4 acts loaded, ch1_chapter_audit.txt): 32 rooms,
+1632.1 m rail, 10 puzzles, 6 stealth, 3 chases, boss 1 (3 phases),
+5 secrets, est 112.8 min, Zero-Primitive PASS — OVERALL PASS.
+Play Mode video Ch1_Act4.mp4 84.1 s 960x540 h264 7.9 MB
+(ch1_act4_result.txt): bossPhase1/2/3 all entered, gazeCaught=False
+(crouched), bowShoot=True ropeCut=True, chase dollX=385.8 behind
+archerX=387.3, mirror dollX=450.3, grounded end. Screenshots
+ch1_act4/Ch1_Act4_Room1-8.png. Recorder teleports between rooms.
+Gaps: gaze capture only telegraph-checked (no case-capture sequence
+on player), doll T-pose in edit captures, sandy bright floor slabs,
+beetle stand-in remains, mirror-end archer stops short of threshold.
+
+## Chapter 2 Act 1 — Candy Factory: Arrival (2026-12-21)
+Scene Assets/Scenes/Ch2_Act1.unity (build settings), Ch2Act1Builder +
+Ch2Act1Recorder; new ConveyorBelt + WeevilSwarm scripts. Industrial kit
+split in Blender to Assets/Models/Itch/Ch2 (34 IND models) + textures.
+Rooms 1-8: Factory Gate (overseer silhouette), Sorting Hall (conveyor
+intro), Fuse Routing (puzzle), Weevil Cellar (flashlight stealth),
+Conveyor Crossing (bow rope), Hands Inspection (overseer patrol stealth,
+sorted children on tables), Weighted Cart Fuse (puzzle, 2-handle cart),
+Loading Dock Mirror (secret). Dense dressing, real colliders.
+Auditor act scope: 8 rooms, 560.0 m rail, 2 puzzles, 2 stealth,
+1 secret, est 27.5 min, Zero-Primitive PASS (chapter quotas FAIL as
+expected for 1 of 4 acts).
+Play Mode video Ch2_Act1.mp4 80.1 s 960x540 h264 14.8 MB
+(ch2_act1_result.txt): beltCarried>0, valveTurn/gateTravel=3.40,
+flashlightOn, bowShoot, traversal grounded end. Screenshots
+ch2_act1/Ch2_Act1_Room1-8.png.
+Gaps: ropeCut=False (arrow hits arch), weevil repel flaky by distance
+in final take (True in prior take), overseer T-pose in edit captures,
+camera steep/top-down in narrow rooms, sandy pallet floor, recorder
+teleports between rooms. License reactivated via CLI mid-task.
+
+## Chapter 2 Act 2 — Candy Factory: Mechanisms (2026-12-21)
+Scene Assets/Scenes/Ch2_Act2.unity (build settings), Ch2Act2Builder + Ch2Act2Recorder.
+Rooms 9-16: Syrup Conveyor Hall, Fuse Routing II (puzzle), Weevil Pantry
+(flashlight stealth), Weighted Cart Line (2-handle cart puzzle), Overseer
+Patrol (stealth), Conveyor Chase (chase + overseer), Bow Rope Fuse
+(puzzle, proven Act3 rope geometry), Mirror Dock (secret). Dense dressing,
+real colliders, industrial itch kit + Sketchfab core + Mixamo overseer/weevils.
+Auditor act scope: 8 rooms, 560.0 m rail, 3 puzzles, 2 stealth, 1 chase,
+1 secret, est 32.5 min, Zero-Primitive PASS (chapter quotas FAIL as
+expected for 2 of 4 acts). Cumulative Ch2: 16 rooms, 1120 m, 5 puzzles,
+4 stealth, 1 chase, 2 secrets.
+Play Mode video Ch2_Act2.mp4 80.1 s 960x540 h264 15 MB (ch2_act2_result.txt):
+beltCarried=29.16, valveTurn/Open=True gateTravel=3.40, flashlightOn,
+weevilRepelled=True, bowShoot=True ropeCut=True, traversal grounded end.
+Screenshots ch2_act2/Ch2_Act2_Room1-8.png.
+Gaps: recorder teleports between rooms; cart push not exercised in recording;
+overseer T-pose in edit captures; camera steep in narrow rooms.
+
+## Chapter 2 Act 3 — Candy Factory: Gauntlet (2026-12-21)
+Scene Assets/Scenes/Ch2_Act3.unity (build settings), Ch2Act3Builder + Ch2Act3Recorder.
+Rooms 17-24: Syrup Gauntlet (conveyor), Fuse Routing III (puzzle), Weevil Vault
+(flashlight stealth + secret), Weighted Cart Gauntlet (2-handle cart puzzle,
+proven Ch1 geometry: lever handles grabRadius 0.8, convex cart freeze Y/Z,
+pushForce 220), Overseer Hands Patrol, Conveyor Chase II (chase),
+Bow Rope Fuse II (puzzle), Mirror Dock Deep (secret). Dense dressing, real
+colliders, industrial itch kit + Sketchfab core + Mixamo overseer/weevils.
+Auditor act scope: 8 rooms, 560.0 m rail, 3 puzzles, 1 stealth, 1 chase,
+2 secrets, est 30.5 min, Zero-Primitive PASS. Cumulative Ch2: 24 rooms,
+1680 m, 8 puzzles, 5 stealth, 2 chases, 4 secrets (Act 4 needs 8 rooms,
+boss >=3 phases, 1 secret; rail/puzzle/stealth/chase quotas already met).
+Play Mode video Ch2_Act3.mp4 86.1 s 960x540 h264 16.7 MB (ch2_act3_result.txt):
+beltCarried=29.16, valveTurn/Open=True gateTravel=3.40, flashlightOn,
+weevilRepelled=True, cartDx=10.62 grabbingA/T=True pushers=2, bowShoot=True
+ropeCut=True, traversal grounded end. Screenshots ch2_act3/Ch2_Act3_Room1-8.png.
+Gaps: recorder teleports between rooms; overseer T-pose in edit captures;
+camera steep in narrow rooms. License reactivated via CLI mid-task.
+
+## Chapter 2 Act 4 — Candy Factory: BossAndMirror (2026-12-21)
+Scene Assets/Scenes/Ch2_Act4.unity (build settings), Ch2Act4Builder +
+Ch2Act4Recorder; new OverseerBoss (Assets/Scripts/Enemies/OverseerBoss.cs).
+Rooms 25-32: Hands Gallery (boss phase 1 sorting-hands inspection
+spotlight + capture check, stealth), Fuse Heart (valve puzzle),
+Weevil Pantry Deep (flashlight), Sorting Line Chase (chase),
+Bow Rope Final, Hands Inspection Deep, Overseer Arena (phase 2 chase,
+BossPhaseController 3 phases), Mirror Escape (phase 3 overseer drawn
+to mirror + secret). Dense dressing, real colliders, industrial itch
+kit + Sketchfab core + Mixamo overseer/weevils.
+Auditor act scope: 8 rooms, 560.0 m rail, 1 puzzle, 1 stealth,
+1 chase, boss 1 (3 phases), 1 secret, est 33.0 min, Zero-Primitive PASS.
+CHAPTER 2 AUDIT (all 4 acts loaded, ch2_chapter_audit.txt): 32 rooms,
+2240.0 m rail, 9 puzzles, 6 stealth, 3 chases, boss 1 (3 phases),
+5 secrets, est 123.5 min, Zero-Primitive PASS — OVERALL PASS.
+Play Mode video Ch2_Act4.mp4 86.1 s 960x540 h264 14.9 MB
+(ch2_act4_result.txt): bossPhase1/2/3 all entered, gazeCaught=False
+(crouched), valveTurn/Open=True gateTravel=3.40, flashlightOn,
+weevilRepelled=True, bowShoot=True ropeCut=True, chase bossX=333.1
+behind archerX=334.8, mirror bossX=392.5, grounded end.
+Screenshots ch2_act4/Ch2_Act4_Room1-8.png. Recorder teleports between rooms.
+Gaps: gaze capture only telegraph-checked; overseer T-pose in edit
+captures; camera steep in narrow rooms; mirror-end archer stops short
+of threshold (endX=386.9 vs mirror 408).
+
+## Chapter 3 Act 1 — Floating Carnevale: Arrival (2026-12-21)
+Scene Assets/Scenes/Ch3_Act1.unity (build settings), Ch3Act1Builder +
+Ch3Act1Recorder; new SpotlightSweep + ShardFloor scripts. itch
+LowPolyCarnivalPack (reodesuxz, free commercial, in CREDITS.md) 27 FBX
+to Assets/Models/Itch/Ch3 (CAR_*) with muted/desaturated material
+variants; Mixamo Whiteclown = Ringmaster, evil_clown_statue = Dummy,
+seated PlushAlt audience children who cannot leave seats.
+Rooms 1-8: Carnevale Gate (ringmaster+dummy tableau, ferris wheel),
+Audience Rows (crowd stealth, ringmaster patrol), Spotlight Stage
+(sweeping beam, crouch-safe), Winch Trap (puzzle, winch gate),
+Mirror-Shard Floor (sustained-run noise), Carousel Crowd, Hanging
+Dummy Rope (bow puzzle), Mirror Maze Exit (secret).
+Auditor act scope: 8 rooms, 560.0 m rail, 2 puzzles, 1 stealth,
+1 secret, est 24.5 min, Zero-Primitive PASS (chapter quotas FAIL as
+expected for 1 of 4 acts).
+Play Mode video Ch3_Act1.mp4 86.1 s 960x540 h264 15.9 MB
+(ch3_act1_result.txt): spotlightCaught=False (crouched), winchTurn/
+gateTravel=3.60 gateOpen=True, shardNoise=False (crouch quiet),
+bowShoot=True ropeCut=True, traversal grounded end.
+Screenshots ch3_act1/Ch3_Act1_Room1-8.png.
+Gaps: recorder teleports between rooms; ringmaster T-pose in edit
+captures; camera steep/top-down in narrow rooms; mirror-end archer
+stops short of threshold (endX=394.3 vs mirror 408); handprint plaque
+visual oddity inherited.
+
+## Chapter 3 Act 2 — Floating Carnevale: Mechanisms (2026-12-21)
+Scene Assets/Scenes/Ch3_Act2.unity (build settings), Ch3Act2Builder +
+Ch3Act2Recorder. itch LowPolyCarnivalPack + Mixamo Whiteclown ringmaster
++ evil_clown_statue puppets + seated PlushAlt audience.
+Rooms 9-16: Puppet Audience (crowd stealth), Winch Trap II (puzzle),
+Spotlight Gallery (stealth), Hanging Puppet Rope (bow puzzle),
+Ringmaster Chase (chase), Mirror-Shard Winch (puzzle + shard floor),
+Puppet Theatre, Mirror Maze Deep (secret). Dense dressing, real colliders.
+Auditor act scope: 8 rooms, 560.0 m rail, 3 puzzles, 2 stealth,
+1 chase, 1 secret, est 33.5 min, Zero-Primitive PASS (chapter quotas
+FAIL as expected for 2 of 4 acts). Cumulative Ch3: 16 rooms, 1120 m,
+5 puzzles, 3 stealth, 1 chase, 2 secrets.
+Play Mode video Ch3_Act2.mp4 86.1 s 960x540 h264 15.2 MB
+(ch3_act2_result.txt): winchTurn/gateTravel=3.60 gateOpen=True,
+spotlightCaught=False (crouched), bowShoot=True ropeCut=True,
+chase ringmasterX=207.7 behind archerX=213.9, winch2 gateOpen=True,
+shardNoise=False (crouch quiet), traversal grounded end.
+Screenshots ch3_act2/Ch3_Act2_Room1-8.png.
+Gaps: recorder teleports between rooms; ringmaster T-pose in edit
+captures; camera steep/top-down in narrow rooms; mirror-end archer
+stops short of threshold (endX=394.3 vs mirror 408).
+
+## Quality Overhaul (2026-12-21, Zeyad: glitches/boxes/no colliders)
+10 scenes Ch1-3: 1272 fitted MeshColliders added (every solid visible mesh), ~12k PBR reskins (generated stone/wood/metal/fabric/bone albedo+normal, tiling), flood-green planes reskinned stone, point lights dimmed, fog/ambient unified, shadows on all renderers, decal z-fight offset, animators always-animate. Video QUALITY_Overhaul.mp4 48s. Gaps: no new Sketchfab downloads (needs browser agent), wallStop z=3.84 north boundary to verify, Tinkerer cap oversized, rooms still lowpoly silhouettes under PBR skin.
+
+## HQ Sketchfab Swap-In (2026-12-21)
+15 models Blender-processed (decimate: cloister 1.01M->60k, coffin 240k->20k, beetle 240k->15k, lighthouse 252k->40k, ferris 181k->42k, doll 67k->42k; textures <=1024) to Assets/Models/HQ/*.fbx embedded. Swapped into Ch1_Act1/2/4, Ch2_Act1/2, Ch3_Act1/2 showcase rooms + Testbed (bed/wheelchair/lighthouse): angel, coffins, skull cabinet, creepy doll, REAL CC0 stag beetle enemy, ornate mirror, lanterns, crates/barrels, cloister, vampire corridor, conveyor, ferris backdrop. Fitted MeshColliders every mesh (doll 161, corridor 382, ferris 116, conveyor 72, mirror 31), warm practical light per HQ prop. Video QUALITY_HQ.mp4 56s before/after (hq_result.txt: traversal grounded, angel collision z=3.38 — passed statue centre, concave mesh gap, verify). Auditor Zero-Primitive PASS. Gaps: scenes still dark/top-down camera, HQ props at north wall partially out of frame, hospital bed textures missing in source FBX, doll/beetle static (no rig), ferris/lighthouse backdrop only.
