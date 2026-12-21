@@ -64,7 +64,7 @@ namespace Spiral.UI
 
         private void Start()
         {
-            Show(mainPanel);
+            if(fadeGroup!=null)fadeGroup.alpha=0f; ShowImmediate(mainPanel); Debug.Log("[Menu] Start visible");
             bool hasSave = SaveSystem.HasSave;
             if (continueButton != null) continueButton.interactable = hasSave;
             RefreshChapters();
