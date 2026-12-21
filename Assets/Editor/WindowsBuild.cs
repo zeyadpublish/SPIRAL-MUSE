@@ -10,23 +10,57 @@ namespace Spiral.Editor
     {
         public static void Build()
         {
-            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            Debug.Log("WINDOWS_BUILD scenes=" + string.Join(",", scenes));
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../Builds/Windows"));
+            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled)
+                .Select(s => s.path).ToArray();
+            string outDir = Path.GetFullPath(Path.Combine(
+                Application.dataPath, "..", "Builds", "Windows"));
             Directory.CreateDirectory(outDir);
-            // Burst AOT OOM-killed on this VM (exit 137); Mono player runs
-            // jobs uncompiled fine for a test build.
+            Debug.Log("WINDOWS_BUILD scenes=" + string.Join(",", scenes));
             try
             {
-                var t = System.Type.GetType("Unity.Burst.Editor.BurstPlatformAotSettings, Unity.Burst.Editor");
-                var get = t.GetMethod("GetOrCreateSettings", new[] { typeof(BuildTargetGroup) });
-                var settings = get.Invoke(null, new object[] { BuildTargetGroup.Standalone });
-                t.GetProperty("EnableBurstCompilation").SetValue(settings, false);
-                t.GetMethod("Save", System.Type.EmptyTypes).Invoke(settings, null);
-                Debug.Log("WINDOWS_BUILD burst AOT disabled");
+                System.Type t = null;
+                foreach (var asm in System.AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    t = asm.GetType("Unity.Burst.Editor.BurstPlatformAotSettings");
+                    if (t != null) break;
+                }
+                if (t != null)
+                {
+                    var bf = System.Reflection.BindingFlags.Public |
+                        System.Reflection.BindingFlags.NonPublic |
+                        System.Reflection.BindingFlags.Static |
+                        System.Reflection.BindingFlags.Instance;
+                    var get = t.GetMethods(bf).First(m => m.Name == "GetOrCreateSettings");
+                    object settings = null;
+                    foreach (var args in new object[][] {
+                        new object[] { (BuildTarget?)BuildTarget.StandaloneWindows64, true },
+                        new object[] { (BuildTarget?)BuildTarget.StandaloneWindows64, false },
+                        new object[] { null, true }, new object[] { null, false } })
+                    {
+                        try { settings = get.Invoke(null, args); } catch { }
+                        Debug.Log("WINDOWS_BUILD burst settings=" +
+                            (settings == null ? "null" : settings.ToString()));
+                        if (settings != null) break;
+                    }
+                    if (settings == null)
+                        settings = ScriptableObject.CreateInstance(t);
+                    var fld = t.GetField("EnableBurstCompilation", bf);
+                    Debug.Log("WINDOWS_BUILD burst field=" +
+                        (fld == null ? "null" : fld.Name));
+                    fld.SetValue(settings, false);
+                    t.GetMethods(bf).First(m => m.Name == "Save").Invoke(settings,
+                        new object[] { (BuildTarget?)BuildTarget.StandaloneWindows64 });
+                    Debug.Log("WINDOWS_BUILD burst AOT disabled");
+                }
             }
-            catch (System.Exception e) { Debug.LogWarning("burst disable failed: " + e.Message); }
-            PlayerSettings.stripEngineCode=false; PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Standalone,ManagedStrippingLevel.Disabled); PlayerSettings.productName = "SPIRAL";
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("burst disable failed: " + e.Message);
+            }
+            PlayerSettings.stripEngineCode = false;
+            PlayerSettings.SetManagedStrippingLevel(
+                BuildTargetGroup.Standalone, ManagedStrippingLevel.Disabled);
+            PlayerSettings.productName = "SPIRAL";
             PlayerSettings.companyName = "Little Color Club";
             var opts = new BuildPlayerOptions
             {
@@ -41,7 +75,8 @@ namespace Spiral.Editor
                       " errors=" + report.summary.totalErrors +
                       " warnings=" + report.summary.totalWarnings +
                       " time=" + report.summary.totalTime);
-            EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);
+            EditorApplication.Exit(
+                report.summary.result == BuildResult.Succeeded ? 0 : 1);
         }
     }
 }

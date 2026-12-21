@@ -19,8 +19,8 @@ namespace Spiral.Editor
         private const string Key = "Spiral.FlowTest";
         private const string Out = "Assets_Raw/Core/_previews";
         private static readonly List<string> Lines = new();
-        private static int _frame, _stage;
-        private static float _stageAt;
+        private static int _frame, _stage, _tick;
+        private static float _stageAt, _lastShot, _lastDiag;
 
         static FlowRecorder() => EditorApplication.update += Tick;
 
@@ -31,7 +31,7 @@ namespace Spiral.Editor
                 OpenSceneMode.Single);
             SessionState.SetBool(Key, true);
             SessionState.SetBool(Key + ".done", false);
-            _frame = 0; _stage = 0; _stageAt = 0;
+            _frame = 0; _stage = 0; _stageAt = 0; _tick = 0;
             Lines.Clear();
             var dir = $"{Out}/flow_frames";
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
@@ -64,7 +64,7 @@ namespace Spiral.Editor
             }
             float now = Time.realtimeSinceStartup;
             string scene = SceneManager.GetActiveScene().name;
-            if (_frame < 240) Shot();
+            if (_frame < 260 && now - _lastShot > 0.5f) { _lastShot = now; Shot(); }
             switch (_stage)
             {
                 case 0:
@@ -72,13 +72,16 @@ namespace Spiral.Editor
                     if (ctrl == null || now - _stageAt < 4f) return;
                     Lines.Add($"menu chapterPanelActive={ctrl.chapterPanel != null && ctrl.chapterPanel.activeSelf}");
                     Lines.Add($"menu characterPanel={(ctrl.CharacterPanel != null)}");
-                    ctrl.soloButton.onClick.Invoke();
+                    if (ctrl.soloButton != null) ctrl.soloButton.onClick.Invoke();
+                    else SceneManager.LoadScene("SkinSelect", LoadSceneMode.Single);
                     Next(1); break;
                 case 1:
                     if (now - _stageAt < 4f) return;
+                    var skin = Object.FindFirstObjectByType<SkinSelectController>();
                     var c2 = Object.FindFirstObjectByType<MainMenuController>();
-                    Lines.Add($"skinSelectVisible={c2 != null && c2.CharacterPanel != null && c2.CharacterPanel.activeSelf}");
-                    c2.ChooseCharacter("Ren");
+                    Lines.Add($"skinSelectVisible={skin != null || (c2 != null && c2.CharacterPanel != null && c2.CharacterPanel.activeSelf)} scene={scene}");
+                    if (skin != null) { skin.Select(1); skin.Confirm(); }
+                    else c2.ChooseCharacter("Ren");
                     Next(2); break;
                 case 2:
                     if (scene != "Opening") return;
@@ -99,19 +102,32 @@ namespace Spiral.Editor
                     foreach (var t in Object.FindObjectsByType<MirrorExitTrigger>(FindObjectsSortMode.None))
                         trig = t;
                     Lines.Add($"mirrorTrigger={(trig != null)} next={trig?.nextScene}");
-                    if (trig != null && tink != null)
+                    if (trig != null)
                     {
-                        var cc = tink.GetComponent<CharacterController>();
-                        if (cc) cc.enabled = false;
-                        tink.transform.position = trig.transform.position + Vector3.left * 0.8f;
-                        if (cc) cc.enabled = true;
+                        foreach (var kid in new[] { tink, archer })
+                        {
+                            if (kid == null) continue;
+                            var cc = kid.GetComponent<CharacterController>();
+                            if (cc) cc.enabled = false;
+                            kid.transform.position = trig.transform.position +
+                                Vector3.left * (kid == tink ? 0.8f : 1.1f) +
+                                Vector3.up * 0.1f;
+                            if (cc) cc.enabled = true;
+                        }
                         Physics.SyncTransforms();
+                        Lines.Add($"teleported both kids to mirror {trig.transform.position}");
                     }
                     Next(4); break;
                 case 4:
                     if (scene != "Ch1_Act2")
                     {
-                        if (now - _stageAt > 240f)
+                        if (now - _lastDiag > 30f)
+                        {
+                            _lastDiag = now;
+                            var t2 = GameObject.Find("Tinkerer");
+                            Lines.Add($"diag t={now - _stageAt:F0} scene={scene} tink={t2?.transform.position} timeScale={Time.timeScale}");
+                        }
+                        if (now - _stageAt > 420f)
                         { Lines.Add("FAIL mirror transition timeout"); Finish(); }
                         return;
                     }

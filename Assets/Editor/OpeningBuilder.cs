@@ -31,12 +31,12 @@ namespace Spiral.Editor
             // Ground: textured dirt/grass tiles park side, dark forest floor
             for (int x = -24; x <= 16; x += 4)
                 for (int z = -8; z <= 14; z += 4)
-                    Place(root, "KK_floor_dirt", "Ground", new Vector3(x, -0.12f, z), (x * 7 + z * 13) % 90, 0.35f,
+                    Place(root, "KK_floor_dirt", "Ground", new Vector3(x, -0.12f, z), (x * 7 + z * 13) % 90, 0.06f,
                         z > 4 ? _dark : ((x / 4 + z / 4) % 2 == 0 ? _grass : _dirt));
             // Foreground framing (diorama depth, edges of frame)
             Place(root, "KK_lantern_standing", "FGLamp", new Vector3(-4.6f, 0f, -2.6f), 0f, 2.6f, null);
             Place(root, "KK_bench", "FGBench", new Vector3(4.9f, 0f, -2.8f), 168f, 0.85f, _wood);
-            PlaceOP(root, "OP_PineTree", "FGPine", new Vector3(-6.4f, 0f, -1.8f), 40f, 8.5f, 7f, null);
+            Place(root, "KK_tree_dead_large", "FGTree", new Vector3(-6.4f, 0f, -1.8f), 40f, 7.5f, _dark);
             PlaceHQ(root, "HQ_CratesBarrels", "FGCrates", new Vector3(6.6f, 0f, -1.6f), -25f, 1.4f);
 
             // Giant iron fence along z=5 with opening gap at x=-9.5,
@@ -44,28 +44,23 @@ namespace Spiral.Editor
             for (float x = -23f; x <= 15f; x += 3.55f)
             {
                 if (Mathf.Abs(x + 9.5f) < 3.4f) continue; // the opening
-                PlaceOP(root, "OP_IronFence", "GiantFence", new Vector3(x, 0f, 4.2f), 0f, 4.6f, 3.6f, null);
+                Place(root, "KK_fence_gate", "GiantFence", new Vector3(x, 0f, 4.2f), 0f, 4.6f, _iron);
             }
-            PlaceOP(root, "OP_Gate", "GateLeafL", new Vector3(-12.4f, 0f, 5.6f), 55f, 4.2f, 3.2f, null);
-            PlaceOP(root, "OP_Gate", "GateLeafR", new Vector3(-6.6f, 0f, 5.4f), -38f, 4.2f, 3.2f, null);
+            Place(root, "KK_fence_gate", "GateLeafL", new Vector3(-12.4f, 0f, 5.6f), 55f, 4.2f, _iron);
+            Place(root, "KK_fence_gate", "GateLeafR", new Vector3(-6.6f, 0f, 5.4f), -38f, 4.2f, _iron);
             Place(root, "KK_fence_broken", "BrokenFenceL", new Vector3(-13.4f, 0f, 4.2f), 18f, 2.2f, _iron);
             Place(root, "KK_fence_broken", "BrokenFenceR", new Vector3(-5.6f, 0f, 4.4f), -24f, 2.0f, _iron);
             Place(root, "KK_fence_pillar", "FencePillarL", new Vector3(-12.6f, 0f, 5f), 0f, 4.4f, _stone);
             Place(root, "KK_fence_pillar", "FencePillarR", new Vector3(-6.4f, 0f, 5f), 0f, 4.4f, _stone);
 
             // Huge forest behind fence: pine pack backdrop + pine clones
-            var forest = PlaceOP(root, "OP_PineForest", "PineForestBackdrop",
-                new Vector3(-4f, 0f, 17f), 8f, 13.5f, 60f, null);
-            if (forest) { var s = forest.transform.localScale;
-                forest.transform.localScale = new Vector3(s.x, s.y, s.z * 0.32f); }
             var rng = new System.Random(7);
             for (int i = 0; i < 30; i++)
             {
                 float x = -26f + (float)rng.NextDouble() * 48f;
                 float z = 7.2f + (float)rng.NextDouble() * 7.5f;
                 if (x > -13f && x < -6f && z < 11f) continue; // monster path
-                PlaceOP(root, "OP_PineTree", "ForestPine", new Vector3(x, 0f, z),
-                    (float)rng.NextDouble() * 360f, 7f + (float)rng.NextDouble() * 4.5f, 7f, null);
+                Place(root, "KK_tree_dead_large", "ForestTree", new Vector3(x, 0f, z), (float)rng.NextDouble() * 360f, 7f + (float)rng.NextDouble() * 4.5f, _dark);
             }
             for (int i = 0; i < 8; i++) // dead trees near fence, horror fringe
             {
@@ -80,7 +75,7 @@ namespace Spiral.Editor
             PlaceOP(root, "OP_Lanky", "LankyWatcher", new Vector3(11.5f, 0f, 10.5f), 195f, 6.5f, 5f, _dark);
 
             // Real playground (slide + swings, PBR) + park dressing
-            PlaceOP(root, "OP_Playground", "Playground", new Vector3(0.6f, 0f, 0.7f), 72f, 2.7f, 8f, null);
+            PlacePath(root, "Assets/Models/Itch/Ch3/CAR_swing_chair_ride.fbx", "Playground", new Vector3(0.6f, 0f, 0.7f), 72f, 3.4f, 9f, null);
             Place(root, "KK_bench", "ParkBench", new Vector3(-3.6f, 0f, -1.8f), 12f, 0.8f, _wood);
             Place(root, "KK_bench_decorated", "ParkBench2", new Vector3(8.2f, 0f, -2.2f), -14f, 0.8f, _wood);
             Place(root, "KK_lantern_standing", "ParkLamp", new Vector3(-5.5f, 0f, -0.5f), 0f, 2.4f, null);
@@ -110,7 +105,7 @@ namespace Spiral.Editor
             Place(root, "PSX_Chain", "PrisonChain2", new Vector3(30.4f, 1.9f, 3.6f), 0f, 1.5f, _iron);
 
             // Characters: Mira by the swings, Ren by the slide
-            var mira = SpawnPlayer("Assets/Models/Core/CORE_Char_Archer.fbx", "Mira", new Vector3(2.9f, 0f, 2.2f), 195f);
+            var mira = SpawnPlayer("Assets/Models/Core/CORE_Char_PlushAlt.fbx", "Mira", new Vector3(2.9f, 0f, 2.2f), 195f);
             var ren = SpawnPlayer("Assets/Models/Core/CORE_Char_KidAlt.fbx", "Ren", new Vector3(-2.2f, 0f, 2.0f), -70f);
             var monster = SpawnMonster(new Vector3(-9.5f, 0f, 8.5f));
 
@@ -319,6 +314,7 @@ namespace Spiral.Editor
             if (b.size.x * s > maxW) s = maxW / Mathf.Max(0.01f, b.size.x);
             go.transform.localScale = Vector3.one * s;
             b = BoundsOf(go);
+            Debug.Log($"[Opening] place {name} rawY={b.size.y / s:F2} scale={s:F3} final={b.size}");
             go.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
             if (mat != null)
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.sharedMaterial = mat;
