@@ -40,6 +40,22 @@ namespace Spiral.UI
 
         private void Start()
         {
+            // hero models idle in frames: grounded locomotion at Speed 0
+            foreach (var root in new[] { miraRoot, renRoot })
+            {
+                if (root == null) continue;
+                foreach (var a in root.GetComponentsInChildren<Animator>(true))
+                {
+                    a.applyRootMotion = false;
+                    foreach (var p in a.parameters)
+                    {
+                        if (p.name == "Speed" || p.name == "VerticalSpeed")
+                            a.SetFloat(p.name, 0f);
+                        if (p.name == "Grounded") a.SetBool(p.name, true);
+                        if (p.name == "Crouch") a.SetBool(p.name, false);
+                    }
+                }
+            }
             _glyphFrom = glyphMira;
             Apply(true);
             Debug.Log("[Skin] real-3D selector ready, Mira selected");
