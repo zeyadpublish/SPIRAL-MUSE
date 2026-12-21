@@ -1,0 +1,11 @@
+frames=368 duration=24.5s
+0.1s park
+5.4s monster_burst
+8.9s grab_mira_legs
+9.6s drag_mira
+10.7s ren_shocked
+11.7s ren_chase
+12.2s grab_ren_face
+13.6s run_to_spiral
+18.8s prison_wake
+24.5s gameplay_begins
