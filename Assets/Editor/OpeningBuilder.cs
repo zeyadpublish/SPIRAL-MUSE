@@ -30,14 +30,14 @@ namespace Spiral.Editor
             // Ground: dirt tiles park side, dark forest floor beyond fence
             for (int x = -24; x <= 16; x += 4)
                 for (int z = -8; z <= 12; z += 4)
-                    Place(root, "KK_floor_dirt", "Ground", new Vector3(x, -0.05f, z), (x + z) % 90, 0.35f,
+                    Place(root, "PSX_Floor_Tiles", "Ground", new Vector3(x, -0.05f, z), (x + z) % 90, 0.35f,
                         z > 5 ? _dark : ((x / 4 + z / 4) % 2 == 0 ? _grass : _dirt));
 
             // Giant fence along z=5 with opening gap at x=-9.5
             for (float x = -22f; x <= 14f; x += 2.2f)
             {
                 if (Mathf.Abs(x + 9.5f) < 2.4f) continue; // the opening
-                Place(root, "KK_fence", "GiantFence", new Vector3(x, 0f, 5f), 0f, 3.4f, _iron);
+                var fp = Place(root, "KK_fence", "GiantFence", new Vector3(x, 0f, 5f), 0f, 3.4f, _iron); if (fp) { var sc = fp.transform.localScale; fp.transform.localScale = new Vector3(sc.x, sc.y * 4.2f, sc.z); }
             }
             Place(root, "KK_fence_broken", "BrokenFenceL", new Vector3(-12.2f, 0f, 5f), 18f, 3.0f, _iron);
             Place(root, "KK_fence_broken", "BrokenFenceR", new Vector3(-6.8f, 0f, 5.2f), -24f, 2.7f, _iron);
@@ -105,18 +105,18 @@ namespace Spiral.Editor
 
             // Camera + light + fog mood (dusk park -> dark forest)
             var cam = Camera.main;
-            cam.transform.position = new Vector3(1.5f, 2.6f, -9.5f);
-            cam.transform.LookAt(new Vector3(0.5f, 1.4f, 3f));
-            cam.fieldOfView = 42f;
+            cam.transform.position = new Vector3(0.5f, 3.6f, -11f);
+            cam.transform.LookAt(new Vector3(0f, 1.1f, 3f));
+            cam.fieldOfView = 46f;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.05f, 0.10f, 0.12f);
             var sun = Object.FindFirstObjectByType<Light>();
-            if (sun) { sun.color = new Color(0.75f, 0.62f, 0.5f); sun.intensity = 1.1f;
+            if (sun) { sun.color = new Color(0.75f, 0.62f, 0.5f); sun.intensity = 1.7f;
                 sun.transform.rotation = Quaternion.Euler(38f, -35f, 0f); }
             RenderSettings.fog = true;
             RenderSettings.fogColor = new Color(0.06f, 0.11f, 0.13f);
-            RenderSettings.fogDensity = 0.028f;
-            RenderSettings.ambientLight = new Color(0.30f, 0.36f, 0.42f);
+            RenderSettings.fogDensity = 0.016f;
+            RenderSettings.ambientLight = new Color(0.48f, 0.52f, 0.55f);
             PointLight(root, new Vector3(-5.5f, 2.3f, -0.5f), new Color(1f, 0.66f, 0.38f), 26f);
             PointLight(root, new Vector3(8.5f, 2.3f, 0.5f), new Color(1f, 0.66f, 0.38f), 22f);
             PointLight(root, new Vector3(28f, 2.4f, 1.4f), new Color(1f, 0.6f, 0.34f), 30f);
@@ -142,7 +142,7 @@ namespace Spiral.Editor
             go.name = name;
             go.transform.rotation = Quaternion.Euler(0f, rotY, 0f);
             var b = BoundsOf(go);
-            float s = 0.85f / Mathf.Max(0.01f, b.size.y);
+            float s = 0.98f / Mathf.Max(0.01f, b.size.y);
             go.transform.localScale = Vector3.one * s;
             b = BoundsOf(go);
             go.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
@@ -163,7 +163,7 @@ namespace Spiral.Editor
             go.name = "Monster"; go.transform.position = pos;
             go.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
             var b = BoundsOf(go);
-            float s = 2.7f / Mathf.Max(0.01f, b.size.y);
+            float s = 4.3f / Mathf.Max(0.01f, b.size.y);
             go.transform.localScale = Vector3.one * s;
             b = BoundsOf(go);
             go.transform.position += new Vector3(pos.x - b.center.x, -b.min.y, pos.z - b.center.z);
@@ -187,10 +187,10 @@ namespace Spiral.Editor
 
         private static void MakeMaterials()
         {
-            _grass = Mat("Opening_Grass", new Color(0.16f, 0.24f, 0.14f));
+            _grass = Mat("Opening_Grass", new Color(0.24f, 0.36f, 0.20f));
             _dirt = Mat("Opening_Dirt", new Color(0.30f, 0.24f, 0.17f));
             _wood = Mat("Opening_Wood", new Color(0.42f, 0.30f, 0.19f));
-            _iron = Mat("Opening_Iron", new Color(0.13f, 0.14f, 0.16f));
+            _iron = Mat("Opening_Iron", new Color(0.30f, 0.24f, 0.18f));
             _stone = Mat("Opening_Stone", new Color(0.34f, 0.36f, 0.38f));
             _dark = Mat("Opening_Dark", new Color(0.07f, 0.10f, 0.10f));
             _slide = Mat("Opening_Slide", new Color(0.55f, 0.22f, 0.16f));
@@ -235,6 +235,8 @@ namespace Spiral.Editor
             go.transform.localScale = Vector3.one;
             var b = BoundsOf(go);
             float s = height / Mathf.Max(0.01f, b.size.y);
+            float maxW = name == "Ground" ? 4.2f : name.Contains("Fence") || name == "CellBars" ? 2.3f : name.Contains("Tree") || name == "SpiralFar" || name.Contains("Prison") ? 99f : 3.0f;
+            if (b.size.x * s > maxW) s = maxW / Mathf.Max(0.01f, b.size.x);
             go.transform.localScale = Vector3.one * s;
             b = BoundsOf(go);
             go.transform.position += new Vector3(pos.x - b.center.x, pos.y - b.min.y, pos.z - b.center.z);
