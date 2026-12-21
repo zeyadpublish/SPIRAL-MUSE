@@ -112,3 +112,9 @@ Licenses: CC0/CC-BY only, attribution recorded in CREDITS.md (to create).
 
 ## Canon story (Zeyad, 2026-12-21)
 Mira (Archer) & Ren (Tinkerer). Full text in REFERENCE_STUDY.md. Chalk handprints guidance, hand-holding quiet rooms, mirrors as chapter transport, Ren's bedroom hub with changing drawings, glass-case/seat motifs, name-forgetting theme, ending: Mira refuses keeper bargain, mirror broken, light dark, children wake, Ren remembers name not street, two chalk handprints post-credits.
+
+## Opening cutscene (Zeyad 2026-12-21)
+Children playing in a park by slides/swings beside a huge forest surrounded by a giant wide fence. Through an opening in the fence a monster bursts out, grabs Mira by the legs, drags her and runs. Ren sees it, shocked, runs after her. The monster looks at him, grabs him too by the face, takes both and runs toward the Spiral region. This is a short story cutscene at game start, not gameplay; then gameplay begins. Children wake imprisoned inside a prison with many levels; story begins there.
+
+## Missing model rule (Zeyad 2026-12-21)
+If a needed 3D model (not maps) is not found free on Sketchfab/itch.io/Mixamo, Muse gives Zeyad a Gemini/Nano Banana prompt for a clean model reference photo (front/side/back, neutral pose, plain background), Zeyad generates photo and makes the model himself. Do not substitute boxy placeholders.
