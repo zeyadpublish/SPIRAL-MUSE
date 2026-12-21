@@ -669,3 +669,12 @@ scene instances, BowVisual->Mira LeftHand, WrenchVisual->Ren RightHand
   colors bright, prison bars white/kids tiny, monster partly occluded by
   gate pillar, Ren cap oversized. EXE release NOT done (internal gate not
   passed); GitHub LFS push started.
+Skin select EXACT REF_SkinSelect_Hero: clean plate
+Assets/Textures/UI/RefSkinSelectPlate.png (painted kids/glyph removed,
+shrine frames/spiral house/boss eyes/baked names+Back kept), real 3D
+HERO Mira left warm key+spiral glyph / Ren right inside frames, glyph
+glides on select. Fixed skin roots falling (gravity stripped) and idle
+clip collapse (animator disabled, natural standing pose). Bow recreated
+in Mira LeftHand after re-swap destroyed it; tool preserved on re-swap.
+Video HERO_Characters.mp4 (skin select Mira->Ren + Ch1 gameplay run),
+frames viewed: skin exact/stable, gameplay dark top-down slice camera.
