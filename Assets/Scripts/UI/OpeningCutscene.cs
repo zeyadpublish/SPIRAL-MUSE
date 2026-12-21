@@ -155,7 +155,7 @@ namespace Spiral.UI
         private void Update()
         {
             Elapsed += Time.deltaTime;
-            if (!_done && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Space)))
+            if (!_done && ((UnityEngine.InputSystem.Keyboard.current != null && (UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame || UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame))))
                 Skip();
             if (cam && monster && Beat != "park" && Beat != "prison_wake" && Beat != "gameplay_begins")
             {

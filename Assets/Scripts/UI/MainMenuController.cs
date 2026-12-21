@@ -62,12 +62,16 @@ namespace Spiral.UI
         public string gameplayScene = "Testbed";
         public CoopNetworkManager coop;
 
+        private GameObject _characterPanel;
+
         private void Start()
         {
-            if(fadeGroup!=null)fadeGroup.alpha=0f; ShowImmediate(mainPanel); Debug.Log("[Menu] Start visible");
+            if(fadeGroup!=null)fadeGroup.alpha=0f; ShowImmediate(mainPanel); Debug.Log("[Menu] Start visible (no chapter chooser)");
             bool hasSave = SaveSystem.HasSave;
             if (continueButton != null) continueButton.interactable = hasSave;
-            RefreshChapters();
+            // Zeyad flow: chapters are NOT chooseable.
+            if (chapterPanel != null) chapterPanel.SetActive(false);
+            BuildCharacterPanel();
             Wire();
             if (coop != null)
                 coop.OnStatusChanged += s =>
@@ -76,9 +80,9 @@ namespace Spiral.UI
 
         private void Wire()
         {
-            continueButton?.onClick.AddListener(() => LoadGameplay());
-            newGameButton?.onClick.AddListener(() => Show(chapterPanel));
-            soloButton?.onClick.AddListener(() => LoadGameplay());
+            continueButton?.onClick.AddListener(() => CampaignFlow.ContinueSaved());
+            newGameButton?.onClick.AddListener(() => Show(_characterPanel));
+            soloButton?.onClick.AddListener(() => Show(_characterPanel));
             coopButton?.onClick.AddListener(() => Show(coopPanel));
             settingsButton?.onClick.AddListener(() => Show(settingsPanel));
             quitButton?.onClick.AddListener(() =>
@@ -90,12 +94,8 @@ namespace Spiral.UI
 #endif
             });
             if (chapterButtons != null)
-                for (int i = 0; i < chapterButtons.Length; i++)
-                {
-                    int chapter = i + 1;
-                    chapterButtons[i]?.onClick.AddListener(
-                        () => LoadGameplay(chapter));
-                }
+                foreach (var b in chapterButtons)
+                    if (b != null) { b.interactable = false; b.gameObject.SetActive(false); }
             hostButton?.onClick.AddListener(() =>
             { if (coop != null && coop.StartHostLocal()) LoadGameplay(); });
             joinButton?.onClick.AddListener(() =>
@@ -155,7 +155,8 @@ namespace Spiral.UI
         }
         public void ShowImmediate(GameObject panel)
         {
-            foreach (var p in new[] { mainPanel, chapterPanel, coopPanel, settingsPanel })
+            if (panel == chapterPanel) panel = mainPanel; // chooser removed
+            foreach (var p in new[] { mainPanel, chapterPanel, coopPanel, settingsPanel, _characterPanel })
                 if (p != null) p.SetActive(p == panel);
             if (titleGroup != null) titleGroup.SetActive(panel == mainPanel);
             if (chapterBackdrop != null)
@@ -163,7 +164,7 @@ namespace Spiral.UI
             if (mainBackdrop != null)
                 mainBackdrop.SetActive(panel != chapterPanel);
             // v8 exact-ref overlays follow panel
-            bool chap = panel == chapterPanel;
+            bool chap = false; // chapter chooser removed
             foreach (var n in new[] { "RefMarkerGlow",
                          "RefChapterSelector", "ChapterUI" })
             {
@@ -240,6 +241,70 @@ namespace Spiral.UI
                 }
             }
         }
+
+
+        /// <summary>Singleplayer skin choice: Mira or Ren; the other
+        /// becomes the AI companion. Then Opening -> Ch1 instantly.</summary>
+        private void BuildCharacterPanel()
+        {
+            var canvas = GetComponentInParent<Canvas>() ??
+                         FindFirstObjectByType<Canvas>();
+            if (canvas == null) return;
+            _characterPanel = new GameObject("CharacterPanel",
+                typeof(RectTransform));
+            _characterPanel.transform.SetParent(canvas.transform, false);
+            var rt = (RectTransform)_characterPanel.transform;
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var bg = _characterPanel.AddComponent<Image>();
+            bg.color = new Color(0.01f, 0.05f, 0.06f, 0.88f);
+            MakeLabel(_characterPanel.transform, "Choose your skin",
+                new Vector2(0, 240), 44);
+            MakeLabel(_characterPanel.transform,
+                "The other child stays with you", new Vector2(0, 185), 22);
+            MakeChoice(_characterPanel.transform, "MIRA\nthe Archer",
+                new Vector2(-260, -20), () => CampaignFlow.StartNewGame("Mira"));
+            MakeChoice(_characterPanel.transform, "REN\nthe Tinkerer",
+                new Vector2(260, -20), () => CampaignFlow.StartNewGame("Ren"));
+            MakeChoice(_characterPanel.transform, "Back",
+                new Vector2(0, -300), () => Show(mainPanel), 200, 56, 24);
+            _characterPanel.SetActive(false);
+        }
+
+        private static void MakeLabel(Transform parent, string text,
+                                      Vector2 pos, int size)
+        {
+            var go = new GameObject("Label", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(900, 70);
+            var t = go.AddComponent<Text>();
+            t.text = text; t.fontSize = size;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.color = new Color(0.92f, 0.88f, 0.78f, 1f);
+        }
+
+        private static void MakeChoice(Transform parent, string text,
+            Vector2 pos, UnityEngine.Events.UnityAction onClick,
+            float w = 380, float h = 300, int size = 40)
+        {
+            var go = new GameObject("Choice_" + text.Split('\n')[0],
+                typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchoredPosition = pos; rt.sizeDelta = new Vector2(w, h);
+            var img = go.AddComponent<Image>();
+            img.color = new Color(0.05f, 0.10f, 0.11f, 0.92f);
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(onClick);
+            MakeLabel(go.transform, text, Vector2.zero, size);
+        }
+
+        public void ChooseCharacter(string character) =>
+            CampaignFlow.StartNewGame(character);
+        public GameObject CharacterPanel => _characterPanel;
 
         private void LoadGameplay(int chapter = 1)
         {

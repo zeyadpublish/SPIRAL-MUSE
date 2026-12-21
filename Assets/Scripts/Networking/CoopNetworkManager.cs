@@ -22,8 +22,10 @@ namespace Spiral.Networking
     /// linked to a Unity Services (cloud) project in the dashboard;
     /// until Sebastian links it, online calls fail gracefully with a
     /// clear status instead of crashing.
-    /// Role assignment: host = Archer, first client = Tinkerer
-    /// (client may request a role via connection payload byte).
+    /// Role assignment AUTOMATIC (Zeyad): host = character with MOST
+    /// missions = Ren/Tinkerer (valve/fuse/winch/lever), guest = Mira/
+    /// Archer (fewer but distinct high-quality bow-rope/zipline/stealth
+    /// missions). See MULTIPLAYER_MISSIONS.md audit.
     /// </summary>
     [RequireComponent(typeof(NetworkManager))]
     public class CoopNetworkManager : MonoBehaviour
@@ -77,13 +79,13 @@ namespace Spiral.Networking
             _transport.SetConnectionData("0.0.0.0",
                 port == 0 ? defaultPort : port, "0.0.0.0");
             bool ok = _nm.StartHost();
-            SetStatus(ok ? $"hosting (Archer) on port {_transport.ConnectionData.Port}"
+            SetStatus(ok ? $"hosting (Ren, most missions) on port {_transport.ConnectionData.Port}"
                          : "host start FAILED");
             return ok;
         }
 
         public bool StartClientLocal(string address = null, ushort port = 0,
-            KidRole role = KidRole.Tinkerer)
+            KidRole role = KidRole.Archer)
         {
             _transport.SetConnectionData(
                 string.IsNullOrEmpty(address) ? defaultAddress : address,
@@ -116,7 +118,7 @@ namespace Spiral.Networking
         {
             if (!_nm.IsServer) return;
             bool isHost = clientId == _nm.LocalClientId;
-            var role = isHost ? KidRole.Archer : KidRole.Tinkerer;
+            var role = isHost ? KidRole.Tinkerer : KidRole.Archer; // host=Ren most missions, guest=Mira
             var prefab = role == KidRole.Archer ? archerPrefab : tinkererPrefab;
             var spawn = role == KidRole.Archer ? archerSpawn : tinkererSpawn;
             if (prefab == null)
@@ -216,9 +218,9 @@ namespace Spiral.Networking
                     join.AllocationIdBytes, join.Key, join.ConnectionData,
                     join.HostConnectionData, ep.Secure);
                 _nm.NetworkConfig.ConnectionData =
-                    new[] { (byte)KidRole.Tinkerer };
+                    new[] { (byte)KidRole.Archer };
                 bool ok = _nm.StartClient();
-                SetStatus(ok ? "online client connecting" : "online client FAILED");
+                SetStatus(ok ? "online client connecting as Mira (guest)" : "online client FAILED");
                 return ok;
             }
             catch (Exception e)

@@ -37,6 +37,8 @@ namespace Spiral.Coop
             var col = GetComponent<Collider>();
             if (col != null) col.enabled = false;
             OnCut?.Invoke();
+            Spiral.Core.SaveSystem.RecordUnique(Spiral.Core.SaveSystem.Current.solvedPuzzles, name);
+            Spiral.Core.SaveSystem.RecordProgress("puzzle:rope-cut:"+name);
         }
     }
 }

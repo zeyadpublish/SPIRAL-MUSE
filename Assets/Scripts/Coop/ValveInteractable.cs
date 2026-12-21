@@ -68,6 +68,8 @@ namespace Spiral.Coop
                 IsTurning = false;
                 IsOpen = true;
                 OnOpened?.Invoke();
+                Spiral.Core.SaveSystem.RecordUnique(Spiral.Core.SaveSystem.Current.solvedPuzzles, name);
+                Spiral.Core.SaveSystem.RecordProgress("puzzle:valve:"+name);
             }
         }
     }

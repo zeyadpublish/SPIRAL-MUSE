@@ -68,6 +68,8 @@ namespace Spiral.Core
             SaveSystem.Current.chapter = cp.chapter;
             SaveSystem.Current.act = cp.act;
             SaveSystem.Current.checkpointId = cp.id;
+            SaveSystem.Current.sceneName =
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             foreach (var s in FindObjectsByType<SecretCollectible>(
                          FindObjectsSortMode.None))
                 if (s.collected) SaveSystem.RecordSecret(s.secretId);

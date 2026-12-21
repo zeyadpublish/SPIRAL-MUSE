@@ -29,6 +29,8 @@ namespace Spiral.Coop
         {
             if (IsBroken) return;
             IsBroken = true;
+            Spiral.Core.SaveSystem.RecordUnique(Spiral.Core.SaveSystem.Current.solvedPuzzles, name);
+            Spiral.Core.SaveSystem.RecordProgress("puzzle:break:"+name);
             if (intactVisual != null) intactVisual.SetActive(false);
             if (debrisVisuals != null)
                 foreach (var d in debrisVisuals)

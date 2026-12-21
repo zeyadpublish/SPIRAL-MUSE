@@ -12,7 +12,18 @@ namespace Spiral.Core
         public int chapter = 1;
         public int act = 1;
         public string checkpointId = "";
+        public string sceneName = "Ch1_Act1";
+        public string selectedCharacter = "Mira"; // Mira | Ren
+        public string mode = "Singleplayer";
         public List<string> secrets = new List<string>();
+        public List<string> solvedPuzzles = new List<string>();
+        public List<string> visitedRooms = new List<string>();
+        public List<string> tools = new List<string>();
+        public string lastRoomId = "";
+        public string lastSaveReason = "";
+        public Vector3 archerPosition;
+        public Vector3 tinkererPosition;
+        public bool hasPositions;
         public float playtimeSeconds;
         public string savedAtUtc = "";
     }
@@ -34,7 +45,10 @@ namespace Spiral.Core
             Current.savedAtUtc = DateTime.UtcNow.ToString("o");
             try
             {
-                File.WriteAllText(SavePath, JsonUtility.ToJson(Current, true));
+                string tmp = SavePath + ".tmp";
+                File.WriteAllText(tmp, JsonUtility.ToJson(Current, true));
+                if (File.Exists(SavePath)) File.Replace(tmp, SavePath, null);
+                else File.Move(tmp, SavePath);
                 return true;
             }
             catch (Exception e)
@@ -60,6 +74,32 @@ namespace Spiral.Core
         }
 
         public static bool HasSave => File.Exists(SavePath);
+
+        /// <summary>Autosave on EVERY progress (Zeyad): puzzle, room,
+        /// checkpoint, secret, tool, transition. Captures exact kid
+        /// positions so reconnect resumes the same state.</summary>
+        public static void RecordProgress(string reason)
+        {
+            var a = GameObject.Find("Archer");
+            var t = GameObject.Find("Tinkerer");
+            if (a != null) Current.archerPosition = a.transform.position;
+            if (t != null) Current.tinkererPosition = t.transform.position;
+            Current.hasPositions = a != null || t != null;
+            Current.sceneName =
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            CampaignFlow.Parse(Current.sceneName, out int ch, out int act);
+            if (CampaignFlow.IsGameplay(Current.sceneName))
+            { Current.chapter = ch; Current.act = act; }
+            Current.lastSaveReason = reason;
+            Current.playtimeSeconds += Time.deltaTime;
+            Save();
+            Debug.Log($"[Autosave] {reason} scene={Current.sceneName} room={Current.lastRoomId} cp={Current.checkpointId}");
+        }
+
+        public static void RecordUnique(List<string> list, string id)
+        {
+            if (!string.IsNullOrEmpty(id) && !list.Contains(id)) list.Add(id);
+        }
 
         public static void RecordSecret(string secretId)
         {
