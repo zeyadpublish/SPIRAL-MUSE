@@ -34,7 +34,7 @@ namespace Spiral.Editor
 
             var stone = Mat("UI6_PlainStone",
                 "Assets/Textures/Quality/stone_albedo.png",
-                new Color(0.25f, 0.30f, 0.32f));
+                new Color(0.13f, 0.17f, 0.18f));
             stone.SetFloat("_Smoothness", 0.55f);
             var dark = Mat("UI6_BossDark", null,
                 new Color(0.030f, 0.045f, 0.055f));
@@ -62,7 +62,7 @@ namespace Spiral.Editor
 
             // cracked stone plain: floor tile grid
             for (int ix = -4; ix <= 4; ix++)
-            for (int iz = 0; iz < 6; iz++)
+            for (int iz = 0; iz < 9; iz++)
             {
                 var t = Place(root.transform,
                     "Assets/Models/Itch/Ch1/PSX_Floor_Tiles.fbx",
@@ -83,7 +83,7 @@ namespace Spiral.Editor
 
             // colossal glowing spiral tower, center background
             var tower = Place(root.transform,
-                "Assets/Models/Core/CORE_Collectible_SpiralStatue.fbx",
+                "Assets/Models/HQ/HQ_Lighthouse.fbx",
                 "SpiralTower", new Vector3(0.55f, 0f, 11f),
                 13f, 4.3f, spiralMat);
             var towerGlow = LightAt(root.transform, "TowerGlow",
@@ -93,8 +93,19 @@ namespace Spiral.Editor
             // Reflection boss looming behind spiral
             var boss = Place(root.transform,
                 "Assets/Models/Mixamo/MIXAMO_Mutant.fbx",
-                "ReflectionBoss", new Vector3(0.05f, 0f, 13.5f),
+                "ReflectionBoss", new Vector3(0.05f, -0.4f, 12.5f),
                 186f, 6.1f, dark);
+            if (boss != null)
+                foreach (var tr in boss.GetComponentsInChildren<Transform>(true))
+                {
+                    string tn = tr.name.ToLowerInvariant();
+                    if (tn.Contains("leftarm") && !tn.Contains("fore"))
+                        tr.localRotation *= Quaternion.Euler(0f, 0f, 58f);
+                    if (tn.Contains("rightarm") && !tn.Contains("fore"))
+                        tr.localRotation *= Quaternion.Euler(0f, 0f, -58f);
+                    if (tn.Contains("spine") && tn.Contains("2"))
+                        tr.localRotation *= Quaternion.Euler(14f, 0f, 0f);
+                }
             // cracked mirror oval face + glowing eyes (head group)
             var head = new GameObject("BossHead");
             head.transform.SetParent(root.transform, false);
@@ -126,19 +137,6 @@ namespace Spiral.Editor
             Place(root.transform,
                 "Assets/Models/Core/CORE_Char_Archer.fbx", "TinyChild",
                 new Vector3(0.1f, 0f, 4.6f), 0f, 0.75f, null);
-            if (chalk != null)
-                for (int i = 0; i < 7; i++)
-                {
-                    var hp = Place(root.transform,
-                        "Assets/Models/Itch/Ch1/KK_plaque_candles.fbx",
-                        $"HandTrail{i}",
-                        new Vector3(0.1f + (i % 2 == 0 ? -0.14f : 0.14f),
-                            0.02f, 4.2f - i * 0.42f),
-                        i * 24f, 0.30f, chalk);
-                    if (hp != null)
-                        hp.transform.rotation *=
-                            Quaternion.Euler(-72f, 0f, 0f);
-                }
 
             // six gothic shrine markers, foreground row
             var fx = root.AddComponent<ChapterSelectFX>();
@@ -150,7 +148,7 @@ namespace Spiral.Editor
             {
                 float x = -2.92f + i * 1.17f + (i % 2 == 0 ? 0.03f : -0.04f);
                 var shrine = Place(root.transform,
-                    "Assets/Models/Itch/Ch1/KK_shrine.fbx",
+                    "Assets/Models/Itch/Ch1/KK_arch.fbx",
                     $"ShrineMarker{i + 1}", new Vector3(x, 0f, 2.35f + (i % 3) * 0.07f),
                     (i - 2) * 3f, 0.98f + (i % 2) * 0.07f, archDark);
                 // draped cloth in shrine opening (locked look)
@@ -190,7 +188,7 @@ namespace Spiral.Editor
             }
             // amber spiral selector glyph beside first marker
             var glyph = Place(root.transform,
-                "Assets/Models/Core/CORE_Collectible_SpiralStatue.fbx",
+                "Assets/Models/Itch/Ch1/KK_candle_triple.fbx",
                 "SpiralGlyph", new Vector3(-2.38f, 0.32f, 2.1f),
                 0f, 0.55f, amber);
             fx.glyph = glyph != null ? glyph.transform : null;
@@ -245,6 +243,10 @@ namespace Spiral.Editor
             }
             m.SetColor("_BaseColor", tint);
             m.SetFloat("_Smoothness", 0.22f);
+            m.SetFloat("_Surface", 0f); m.SetInt("_ZWrite", 1);
+            m.renderQueue = -1;
+            var mc = m.GetColor("_BaseColor"); mc.a = 1f;
+            m.SetColor("_BaseColor", mc);
             EditorUtility.SetDirty(m);
             return m;
         }
@@ -280,7 +282,11 @@ namespace Spiral.Editor
                 go.transform.localScale *= height / b.size.y;
             if (mat != null)
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
-                    r.sharedMaterial = mat;
+                {
+                    var mats = new Material[r.sharedMaterials.Length];
+                    for (int mi = 0; mi < mats.Length; mi++) mats[mi] = mat;
+                    r.sharedMaterials = mats;
+                }
             Recenter(go, pos);
             return go;
         }

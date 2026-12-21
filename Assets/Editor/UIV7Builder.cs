@@ -35,7 +35,7 @@ namespace Spiral.Editor
                 new Color(0.16f, 0.20f, 0.20f));
             var ground = Mat("UI7_ForestGround",
                 "Assets/Textures/Quality/stone_albedo.png",
-                new Color(0.20f, 0.26f, 0.25f));
+                new Color(0.11f, 0.15f, 0.14f));
             ground.SetFloat("_Smoothness", 0.45f);
             var dark = Mat("UI6_BossDark", null,
                 new Color(0.030f, 0.045f, 0.055f));
@@ -81,11 +81,11 @@ namespace Spiral.Editor
             // asymmetric dead forest, foreground framing
             var trees = new[]
             {
-                (-3.4f, 0.4f, 8.5f, 20f), (-2.7f, 2.6f, 7.2f, 130f),
-                (-4.3f, 4.8f, 9.0f, 75f), (-2.2f, 6.4f, 6.4f, 210f),
-                (-3.8f, 9.2f, 8.0f, 310f), (3.5f, 0.2f, 8.8f, 160f),
-                (2.8f, 3.1f, 7.0f, 40f), (4.4f, 5.6f, 9.2f, 260f),
-                (2.4f, 7.8f, 6.2f, 95f), (3.9f, 10.4f, 8.2f, 190f),
+                (-3.4f, 0.4f, 6.2f, 20f), (-2.7f, 2.6f, 5.4f, 130f),
+                (-4.3f, 4.8f, 6.6f, 75f), (-2.2f, 6.4f, 5.0f, 210f),
+                (-3.8f, 9.2f, 6.0f, 310f), (3.5f, 0.2f, 6.4f, 160f),
+                (2.8f, 3.1f, 5.2f, 40f), (4.4f, 5.6f, 6.8f, 260f),
+                (2.4f, 7.8f, 4.9f, 95f), (3.9f, 10.4f, 6.1f, 190f),
                 (-1.6f, 11.5f, 5.6f, 15f), (2.0f, 12.6f, 5.9f, 230f),
             };
             foreach (var (tx, tz, th, tr) in trees)
@@ -94,7 +94,7 @@ namespace Spiral.Editor
                     "ForestTree", new Vector3(tx, 0f, tz), tr, th, bark);
             // spiral house far, glowing, slightly off-center/tilted
             var house = Place(root.transform,
-                "Assets/Models/Core/CORE_Collectible_SpiralStatue.fbx",
+                "Assets/Models/HQ/HQ_Lighthouse.fbx",
                 "SpiralHouse", new Vector3(0.85f, 0f, 15.5f),
                 17f, 6.4f, spiralMat);
             if (house != null)
@@ -104,10 +104,19 @@ namespace Spiral.Editor
                 new Vector3(0.85f, 2.2f, 12.8f),
                 new Color(1f, 0.62f, 0.28f), 42f, 14f);
             // Reflection boss fog-shadow above roof
-            Place(root.transform,
+            var fBoss = Place(root.transform,
                 "Assets/Models/Mixamo/MIXAMO_Mutant.fbx",
                 "ForestBoss", new Vector3(1.15f, 0f, 19f),
                 184f, 9.5f, dark);
+            if (fBoss != null)
+                foreach (var tr in fBoss.GetComponentsInChildren<Transform>(true))
+                {
+                    string tn = tr.name.ToLowerInvariant();
+                    if (tn.Contains("leftarm") && !tn.Contains("fore"))
+                        tr.localRotation *= Quaternion.Euler(0f, 0f, 58f);
+                    if (tn.Contains("rightarm") && !tn.Contains("fore"))
+                        tr.localRotation *= Quaternion.Euler(0f, 0f, -58f);
+                }
             Place(root.transform, "Assets/Models/HQ/HQ_Mirror.fbx",
                 "ForestBossFace", new Vector3(0.95f, 6.6f, 17.9f),
                 180f, 2.3f, null);
@@ -123,17 +132,6 @@ namespace Spiral.Editor
             Place(root.transform,
                 "Assets/Models/Core/CORE_Char_Archer.fbx", "ForestChild",
                 new Vector3(0.12f, 0f, 5.4f), -6f, 0.75f, null);
-            if (chalk != null)
-                for (int i = 0; i < 6; i++)
-                {
-                    var hp = Place(root.transform,
-                        "Assets/Models/Itch/Ch1/KK_plaque_candles.fbx",
-                        $"ForestHand{i}",
-                        new Vector3(-2.55f + (i % 3) * 0.34f,
-                            0.55f + (i / 3) * 0.85f, 1.15f),
-                        rng.Next(-28, 28),
-                        0.34f + (float)rng.NextDouble() * 0.22f, chalk);
-                }
 
             // menu left, thin type, order preserved
             if (ctrl != null)
@@ -240,6 +238,10 @@ namespace Spiral.Editor
             }
             m.SetColor("_BaseColor", tint);
             m.SetFloat("_Smoothness", 0.22f);
+            m.SetFloat("_Surface", 0f); m.SetInt("_ZWrite", 1);
+            m.renderQueue = -1;
+            var mc = m.GetColor("_BaseColor"); mc.a = 1f;
+            m.SetColor("_BaseColor", mc);
             EditorUtility.SetDirty(m);
             return m;
         }
@@ -275,7 +277,11 @@ namespace Spiral.Editor
                 go.transform.localScale *= height / b.size.y;
             if (mat != null)
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
-                    r.sharedMaterial = mat;
+                {
+                    var mats = new Material[r.sharedMaterials.Length];
+                    for (int mi = 0; mi < mats.Length; mi++) mats[mi] = mat;
+                    r.sharedMaterials = mats;
+                }
             Recenter(go, pos);
             return go;
         }
