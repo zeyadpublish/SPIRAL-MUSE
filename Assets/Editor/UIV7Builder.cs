@@ -93,13 +93,8 @@ namespace Spiral.Editor
                     "Assets/Models/Itch/Ch1/KK_tree_dead_large.fbx",
                     "ForestTree", new Vector3(tx, 0f, tz), tr, th, bark);
             // spiral house far, glowing, slightly off-center/tilted
-            var house = Place(root.transform,
-                "Assets/Models/HQ/HQ_Lighthouse.fbx",
-                "SpiralHouse", new Vector3(0.85f, 0f, 15.5f),
-                17f, 6.4f, spiralMat);
-            if (house != null)
-                house.transform.rotation *=
-                    Quaternion.Euler(0f, 0f, 1.6f);
+            SpiralTowerKitbash(root.transform,
+                new Vector3(0.85f, 0f, 15.5f), 6.6f, spiralMat);
             LightAt(root.transform, "HouseGlow",
                 new Vector3(0.85f, 2.2f, 12.8f),
                 new Color(1f, 0.62f, 0.28f), 42f, 14f);
@@ -207,6 +202,28 @@ namespace Spiral.Editor
                 "Assets/Scenes/MainMenu.unity");
             AssetDatabase.SaveAssets();
             Debug.Log("[UI7] forest menu built trees=12");
+        }
+
+
+        private static void SpiralTowerKitbash(Transform parent,
+            Vector3 pos, float height, Material mat)
+        {
+            int levels = 7;
+            for (int i = 0; i < levels; i++)
+            {
+                float t = i / (float)(levels - 1);
+                float lh = height / levels * 1.55f;
+                Place(parent, "Assets/Models/Itch/Ch1/KK_arch.fbx",
+                    "SpiralTowerLevel",
+                    pos + new Vector3(Mathf.Sin(i * 1.7f) * 0.10f,
+                        i * height / levels, Mathf.Cos(i * 1.3f) * 0.08f),
+                    i * 27f + 6f, lh * (1f - t * 0.45f), mat);
+            }
+            Place(parent, "Assets/Models/Itch/Ch1/KK_pillar.fbx",
+                "SpiralTowerCore", pos, 11f, height, mat);
+            Place(parent, "Assets/Models/Itch/Ch1/KK_candle_triple.fbx",
+                "SpiralTowerLight", pos + new Vector3(0f, height * 0.35f, -0.7f),
+                0f, 0.5f, mat);
         }
 
         private static Light LightAt(Transform parent, string name,

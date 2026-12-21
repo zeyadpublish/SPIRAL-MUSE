@@ -82,10 +82,8 @@ namespace Spiral.Editor
             }
 
             // colossal glowing spiral tower, center background
-            var tower = Place(root.transform,
-                "Assets/Models/HQ/HQ_Lighthouse.fbx",
-                "SpiralTower", new Vector3(0.55f, 0f, 11f),
-                13f, 4.3f, spiralMat);
+            SpiralTowerKitbash(root.transform,
+                new Vector3(0.55f, 0f, 11f), 4.6f, spiralMat);
             var towerGlow = LightAt(root.transform, "TowerGlow",
                 new Vector3(0.55f, 1.6f, 8.8f),
                 new Color(1f, 0.62f, 0.28f), 30f, 11f);
@@ -93,8 +91,8 @@ namespace Spiral.Editor
             // Reflection boss looming behind spiral
             var boss = Place(root.transform,
                 "Assets/Models/Mixamo/MIXAMO_Mutant.fbx",
-                "ReflectionBoss", new Vector3(0.05f, -0.4f, 12.5f),
-                186f, 6.1f, dark);
+                "ReflectionBoss", new Vector3(0.05f, -0.4f, 15.5f),
+                186f, 6.8f, dark);
             if (boss != null)
                 foreach (var tr in boss.GetComponentsInChildren<Transform>(true))
                 {
@@ -212,6 +210,28 @@ namespace Spiral.Editor
                 "Assets/Scenes/MainMenu.unity");
             AssetDatabase.SaveAssets();
             Debug.Log("[UI6] spiral plain built markers=6 boss+tower");
+        }
+
+
+        private static void SpiralTowerKitbash(Transform parent,
+            Vector3 pos, float height, Material mat)
+        {
+            int levels = 7;
+            for (int i = 0; i < levels; i++)
+            {
+                float t = i / (float)(levels - 1);
+                float lh = height / levels * 1.55f;
+                Place(parent, "Assets/Models/Itch/Ch1/KK_arch.fbx",
+                    "SpiralTowerLevel",
+                    pos + new Vector3(Mathf.Sin(i * 1.7f) * 0.10f,
+                        i * height / levels, Mathf.Cos(i * 1.3f) * 0.08f),
+                    i * 27f + 6f, lh * (1f - t * 0.45f), mat);
+            }
+            Place(parent, "Assets/Models/Itch/Ch1/KK_pillar.fbx",
+                "SpiralTowerCore", pos, 11f, height, mat);
+            Place(parent, "Assets/Models/Itch/Ch1/KK_candle_triple.fbx",
+                "SpiralTowerLight", pos + new Vector3(0f, height * 0.35f, -0.7f),
+                0f, 0.5f, mat);
         }
 
         private static Light LightAt(Transform parent, string name,

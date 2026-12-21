@@ -79,7 +79,7 @@ public static class CharLightFix{
   File.WriteAllText("Assets_Raw/Core/_previews/char_light_fix_log.txt","done "+System.DateTime.Now);
   Debug.Log("[CharFix] ALL DONE");EditorApplication.Exit(0);}}
  [InitializeOnLoad] public static class CharLightRecorder{
-  const string Key="Spiral.CharLightRecorder";const int W=960,H=540,Fps=12;const float Dur=24f;
+  const string Key="Spiral.CharLightRecorder";const int W=960,H=540,Fps=12;const float Dur=14f;
   static bool started;static float t0;static int last=-1,next;static string dir;
   static RenderTexture rt;static Texture2D tex;static Camera cam;
   static GameObject archer,tink;static WeightedChildController aC,tC;
@@ -103,11 +103,11 @@ public static class CharLightFix{
     var ai=tink.GetComponent<CompanionAI>();if(ai)ai.enabled=false;
     var dio=cam.GetComponent<CameraRig.SplineDioramaCamera>();if(dio)dio.enabled=false;
     rt=new RenderTexture(W,H,24);tex=new Texture2D(W,H,TextureFormat.RGB24,false);
-    Tele(archer,new Vector3(-2f,0.05f,0.3f),180f);Tele(tink,new Vector3(-1.1f,0.05f,0.3f),180f);
+    Tele(archer,new Vector3(-2f,0.05f,0.3f),180f);Tele(tink,new Vector3(-1.1f,0.05f,0.3f),0f);
     // warm practical close, teal rim behind: single-source mood
     var pl=new GameObject("CharPractical");pl.transform.position=new Vector3(-3.4f,1.6f,-1.6f);
     var l=pl.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1f,0.66f,0.36f);
-    l.intensity=9f;l.range=7f;l.shadows=LightShadows.Soft;
+    l.intensity=6f;l.range=7f;l.shadows=LightShadows.Soft;
     log.Add("closeup start");}
    float t=Time.time-t0;
    // camera: face closeup -> body -> room wide, slow dolly
