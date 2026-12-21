@@ -1,0 +1,10 @@
+start x=-10
+r1angel archerX=-9.0
+angelCollisionStop z=3.38 (angel at z=2.15 backstop)
+r2coffin archerX=19.0
+r3cabinet archerX=47.0
+r6dollbeetle archerX=131.0
+r8mirror archerX=187.0
+frames=577 duration=48s fps=12
+traversal startX=-10.0 maxX=197.7 endX=197.7 grounded=True speed=2.30
+DONE
