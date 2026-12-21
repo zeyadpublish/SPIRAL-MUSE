@@ -678,3 +678,21 @@ clip collapse (animator disabled, natural standing pose). Bow recreated
 in Mira LeftHand after re-swap destroyed it; tool preserved on re-swap.
 Video HERO_Characters.mp4 (skin select Mira->Ren + Ch1 gameplay run),
 frames viewed: skin exact/stable, gameplay dark top-down slice camera.
+
+## Opening cinematic rebuild v2 (2026-12-21)
+- Zeyad rejected v1 (half frame empty flat ground, tiny characters, fence only).
+- Rebuilt close diorama: real Sketchfab kids playground PBR (slide/spiral slide
+  foreground), giant fence + torn gate opening, dense dead-tree forest + fog,
+  snail spiral house + lanky watcher in forest, prison cell doors (Sketchfab)
+  on all 4 levels, textured ground tiles, warm practicals.
+- Cinematic beat cameras: park close two-shot, monster burst, grab-Mira-legs
+  closeup, drag/chase, grab-Ren-face closeup, run-to-spiral follow, prison wake.
+- Models converted GLB->OBJ in Blender (normalized, textures extracted,
+  alpha-cutout + double-sided materials in builder).
+- QUALITY GATE: frames extracted and personally viewed for every beat
+  (park/burst/grab/chase/run/prison) before delivery; iterated 6 builds
+  fixing axis/scale/texture/ground/camera issues.
+- Video: Assets_Raw/Core/_previews/OPENING_Cutscene_v2.mp4 (368 frames, 24.5s).
+- Gaps: pine tree/forest Sketchfab models dropped (opaque leaf-sheet canopy
+  in Unity) in favor of dead-tree forest; ground still dark in foreground;
+  snail house pale; prison kids small behind bars.

@@ -87,3 +87,6 @@ Mira + Ren generated in Zeyad's own CGTrader AI account (Hero Asset):
 Decimated 595k->30k tris, fitted mixamorig armature + auto weights (Blender),
 Mixamo humanoid animations retargeted in Unity. License terms: CGTrader AI
 generated in user's account; verify commercial terms before release.
+- Horror Doll — Lukas Bobor — Sketchfab https://sketchfab.com/3d-models/horror-doll-5c9c1294796144249021535eea25aef2 — CC Attribution (giant doll, Ch1 Act1 Room6)
+- Decaying Prison Cell Interior — Esm 3d designer — Sketchfab https://sketchfab.com/3d-models/decaying-prison-cell-interior-8d651244f1f74cfdbf8d4d95e5090e6d — CC Attribution (Opening prison)
+- Abandoned Carousel — sergeilihandristov — Sketchfab https://sketchfab.com/3d-models/abandoned-carousel-f472e10e4ed54bd5a0871da3ec753fcc — CC Attribution (Ch3 Act1)

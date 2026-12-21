@@ -35,3 +35,72 @@ Design implications: chalk handprints = guidance/collectible language; hand-hold
 - LOCOMOTION: always face movement; no backward walk/strafe in 67 samples; smooth small-radius turns; depth plane movement; posture scales with speed; slope lean; balance arms on narrow footing.
 - WALLS: soft slide/channel, no bump recoil; furniture channels; crouch gaps/under-object stealth; cover = collision/occlusion.
 - GRAB: two-handed body-weight levers, cranks, low door handles; carrying occupies hands/posture; hand-holding NOT observed (ours is original addition, keep).
+
+## Full-review pass 3 (2026-12-22) — patterns, grammar only
+Source: full 4:40:17 walkthrough sampled every ~12s (~1,400 frames, 88 contact
+sheets) + earlier notes. Take FEEL/grammar only — never copy characters,
+layouts, rooms, bosses, names, or story beats. SPIRAL stays original (canon
+above). Correction to pass 2: hand-holding IS observed in the full review;
+it is also Zeyad canon, keep as core verb.
+
+### Co-op body grammar
+- HAND-HOLDING SYNC: holding hands = shared speed/phase, run in sync, one
+  child leads, other matches; release is a deliberate beat (separation =
+  danger, rejoin = relief). Quiet rooms: hand-hold is the story, no UI.
+- FOLLOWER CROUCH COPY: AI/second child copies leader posture (crouch,
+  tiptoe, freeze) with a short delay — stealth reads as one organism.
+  SPIRAL: CompanionAI already crouch-copies; verify delay + freeze copy.
+- WEIGHT PUZZLES: combined body weight is a tool — both hang/stand to lower,
+  seesaw/catapult, paired pry, paired push of oversized objects (feet slip,
+  lean-in), crank-while-partner-rides, boost + pull-up. One child alone =
+  visibly insufficient; the second body is the missing mass.
+- Tools stay asymmetric and physical (shoot target / crank / glide / light);
+  every tool verb changes the room, never damages an enemy.
+
+### Camera grammar
+- PULLBACK = SCALE: camera eases far back for entry wides, resident reveals,
+  chases; kids shrink to <5% frame against oversized architecture. Closer
+  only in cramped rooms / story two-shots. Pullback is punctuation.
+- Fixed 2.5D side 3/4 tracking, never player-controlled; chase shake is
+  small; foreground occlusion/blur layers depth; gameplay plane stays
+  readable mid-depth, dressing in front/behind it.
+- Transitions: fade to black, liquid-mirror portals, vehicle/ride bridges,
+  title beat between chapters. SPIRAL: short mirror walk (Zeyad) + fade.
+
+### Chapter grammar
+- One chapter = one themed place: own palette (one dominant hue), own prop
+  family, own giant resident, own light logic. Palette/prop/resident change
+  together at the mirror — never reskin the same room.
+- Resident = search/patrol/react (sound + light), not combat: hide, freeze,
+  sneak, flee; spotlight/eye-beam = threat you read on the floor.
+- Environmental storytelling only: drawings, cases/seats, hanging props,
+  damage; no dialogue, near-zero UI (rare tiny prompt).
+
+## Applied to vertical-slice iteration (camera + gameplay placement)
+Camera (SplineDioramaCamera, slice base 5.7m / min 4.7 / max 7.6, FOV 40):
+- NEW CameraPullbackZone (invisible trigger): eases +extraDistance over
+  ~1.6s while midpoint inside; overlaps take max. Placement: Opening
+  monster-burst + prison wake (+3), Ch1 Room1 entry wide (+2.5), Room6
+  doll first-reveal (+4), mirror threshold (+2). Normal puzzles: no zone.
+- Never top-down: keep offset ratio (0, 0.34, -1); interior clamp scales
+  height with depth. If a frame reads top-down, pullback/placement is wrong,
+  not the angle. Kids readable at base distance; <5% only in pullback.
+- Foreground layer (blurred silhouettes, fence/bars/frames) in front of
+  gameplay plane; resident + architecture behind; practical light pools
+  mark safe/unsafe floor. No empty flat ground in frame: foreground +
+  midground props + background wall every shot (frame gate).
+Gameplay placement (Opening + Ch1 Act1 slice):
+- Hand-hold sync in quiet beats (prison wake, Room1 entry, pre-mirror);
+  break hands at first threat. Follower crouch/freeze copy in doll stealth.
+- Weight beat early: paired push/pry or both-stand lowering before any solo
+  tool puzzle, teaching "second body = mass" in Room 2-3.
+- Resident reveal staged: sound/light first, pullback, resident crosses
+  background plane, kids foreground cover; patrol = sound/light search.
+- Chapter identity lock for slice: necropolis palette (bone/ash/teal +
+  warm practicals), prop family (glass cases, coffins, statues, candles),
+  resident = giant doll. No carnival colors / generic boxes in Ch1.
+- Mirror transition: short walk, silver fade, palette/prop/resident swap
+  on arrival; autosave on every progress (already implemented).
+- Pullback vs interior clamp: enclosed-room depth clamp can cancel pullback;
+  reveal rooms must raise interiorMaxAbsZ (or stage reveal at doorway/wide
+  end of room) or the zone does nothing. Verify in frame gate, not by code.
