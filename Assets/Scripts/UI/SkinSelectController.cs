@@ -34,9 +34,40 @@ namespace Spiral.UI
         private int _sel; // 0 Mira, 1 Ren
         private float _glyphT = 1f;
         private Vector2 _glyphFrom;
+        private Vector3 _miraPin, _renPin;
+        private bool _pinned;
 
         public int Selected => _sel;
         public string SelectedName => _sel == 0 ? "Mira" : "Ren";
+
+        private void Awake()
+        {
+            // Pin the display models: no physics may move them.
+            // CharacterController/Rigidbody left over from gameplay
+            // prefabs made them sink through the shrine floor.
+            foreach (var root in new[] { miraRoot, renRoot })
+            {
+                if (root == null) continue;
+                foreach (var cc in root.GetComponentsInChildren<CharacterController>(true))
+                    cc.enabled = false;
+                foreach (var rb in root.GetComponentsInChildren<Rigidbody>(true))
+                {
+                    rb.useGravity = false;
+                    rb.isKinematic = true;
+                    rb.linearVelocity = Vector3.zero;
+                }
+            }
+            if (miraRoot != null) _miraPin = miraRoot.position;
+            if (renRoot != null) _renPin = renRoot.position;
+            _pinned = true;
+        }
+
+        private void LateUpdate()
+        {
+            if (!_pinned) return;
+            if (miraRoot != null) miraRoot.position = _miraPin;
+            if (renRoot != null) renRoot.position = _renPin;
+        }
 
         private void Start()
         {

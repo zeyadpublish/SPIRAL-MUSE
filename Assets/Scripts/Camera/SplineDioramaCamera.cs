@@ -31,6 +31,14 @@ namespace Spiral.CameraRig
         [Tooltip("Seconds of midpoint velocity to look ahead by.")]
         public float lookAheadTime = 0.35f;
 
+        [Header("Scale pullback (LN3 grammar, 2026-12-22)")]
+        [Tooltip("Extra distance added in pullback zones (resident/scale reveals). 0 = normal framing.")]
+        public float pullbackExtra = 0f;
+        [Tooltip("Seconds to ease pullback in/out; slow = dread, never a snap zoom.")]
+        public float pullbackSmoothTime = 1.6f;
+        private float _pullbackCurrent;
+        private float _pullbackVelocity;
+
         [Header("Smoothing")]
         public float positionSmoothTime = 0.45f;
         public float lookSmoothTime = 0.35f;
@@ -78,8 +86,15 @@ namespace Spiral.CameraRig
                     new Vector3(nearest.x, nearest.y, nearest.z));
             }
 
-            float distance = Mathf.Clamp(baseDistance + separation * separationZoom,
-                minDistance, maxDistance);
+            _pullbackCurrent = Mathf.SmoothDamp(_pullbackCurrent,
+                Mathf.Max(0f, pullbackExtra), ref _pullbackVelocity,
+                pullbackSmoothTime);
+            // Zones re-assert every Update; consuming here makes overlaps
+            // resolve to the largest active zone and exit cleanly.
+            pullbackExtra = 0f;
+            float distance = Mathf.Clamp(baseDistance + _pullbackCurrent
+                + separation * separationZoom,
+                minDistance, maxDistance + _pullbackCurrent);
             Vector3 camOffset = offsetDirection.normalized * distance;
             // Enclosed-room camera: clamp depth WITHOUT steepening the
             // angle — scale height with depth so framing stays a low

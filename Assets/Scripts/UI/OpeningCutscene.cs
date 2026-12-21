@@ -173,7 +173,7 @@ namespace Spiral.UI
             switch (Beat)
             {
                 case "park": // close two-shot, playground foreground
-                    pos = new Vector3(0.4f, 1.9f, -5.4f);
+                    pos = new Vector3(0.2f, 1.35f, -3.6f);
                     look = new Vector3(0.4f, 1.0f, 1.6f);
                     break;
                 case "monster_burst": // track monster through fence gap
@@ -199,7 +199,7 @@ namespace Spiral.UI
                     look = m + new Vector3(0f, 1.6f, 0f);
                     break;
                 default: // prison wake medium shot, cell doors behind kids
-                    pos = new Vector3(28f, 2.0f, -4.4f);
+                    pos = new Vector3(28f, 1.7f, -3.2f);
                     look = new Vector3(28f, 1.25f, 2f);
                     break;
             }
