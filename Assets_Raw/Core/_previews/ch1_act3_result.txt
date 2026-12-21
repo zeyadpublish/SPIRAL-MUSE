@@ -1,0 +1,16 @@
+start x=-10
+ziplineStarted=True
+ziplineCompleted=True progress=1.00 archerX=9.8
+handles=(44.9, 0.5, 0.6),(44.9, 0.5, -0.5)
+cartDx=9.14 grabbingA=True grabbingT=True pushers=2 axisA=(1.00, 0.00, 0.00) cartVel=(0.94, 0.00, 0.00) cartPos=(54.96, 0.80, 0.00)
+r3 archerX=95.0
+r4 archerX=147.0
+r5 archerX=199.0
+r6 archerX=251.0
+bowShoot=True arrows=1 aim=(0.82, 0.57, 0.00) muzzle=(305.55, 0.54, 0.00)
+arrowPos=(310.74, 4.12, 0.75) arrowVel=(4.34, 4.30, 2.69)
+ropeCut=True arrowHit=FloorM1
+r8 archerX=355.0
+frames=841 duration=70s fps=12
+traversal startX=-10.0 maxX=359.3 endX=359.3 grounded=True speed=0.80
+DONE

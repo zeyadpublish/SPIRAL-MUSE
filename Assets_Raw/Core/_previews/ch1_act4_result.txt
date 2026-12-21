@@ -1,0 +1,16 @@
+start x=-10
+bossPhase1=1
+gazePhase=1 gazeCaught=False archerX=-9.7
+r26 archerX=55.0
+r27 archerX=119.0
+r28 archerX=183.0
+bowShoot=True
+ropeCut=True
+r30 archerX=311.0
+bossPhase2=2
+chasePhase=2 dollX=385.8 archerX=387.3
+bossPhase3=3
+mirrorPhase=3 dollX=450.3 archerX=446.4
+frames=1009 duration=84s fps=12
+traversal startX=-10.0 maxX=447.3 endX=447.3 grounded=True speed=0.80
+DONE
