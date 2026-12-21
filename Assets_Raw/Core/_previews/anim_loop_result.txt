@@ -1,0 +1,6 @@
+animator applyRootMotion=False speedParam start
+frames=337 duration=28s fps=12
+maxHipsSnapPerFrame=0.1227m (loop snap; was ~1.85m walk cycle drift)
+maxHipsHorizontalOffsetFromRoot=0.030m
+plantedFootAvgWorldSpeed=1.062m/s samples=662 (near 0 = no slide)
+endX=56.2 grounded=True
