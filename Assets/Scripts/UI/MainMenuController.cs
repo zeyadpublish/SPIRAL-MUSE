@@ -202,14 +202,17 @@ namespace Spiral.UI
                 if (chapterLabels != null && i < chapterLabels.Length &&
                     chapterLabels[i] != null)
                 {
-                    string[] names = { "The Sunken Necropolis",
-                        "The Candy Factory", "The Floating Carnevale",
-                        "The Abandoned Institute", "The Foundry of Hollows",
-                        "The Mirror Lighthouse" };
+                    string[] names = {
+                        "I.\nTHE SUNKEN\nNECROPOLIS",
+                        "II.\nTHE CANDY\nFACTORY",
+                        "III.\nTHE FLOATING\nCARNEVALE",
+                        "IV.\nTHE ABANDONED\nINSTITUTE",
+                        "V.\nTHE FOUNDRY\nOF HOLLOWS",
+                        "VI.\nTHE MIRROR\nLIGHTHOUSE" };
                     chapterLabels[i].text = names[i];
-                    var c = chapterLabels[i].color;
-                    c.a = open ? 0.85f : 0.32f;
-                    chapterLabels[i].color = c;
+                    chapterLabels[i].color = open
+                        ? new Color(1f, 0.78f, 0.42f, 1f)   // gold
+                        : new Color(0.78f, 0.74f, 0.66f, 0.5f); // bone dim
                 }
             }
         }
