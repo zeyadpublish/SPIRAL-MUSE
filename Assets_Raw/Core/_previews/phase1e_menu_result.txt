@@ -1,0 +1,2 @@
+BEGIN mode=menu archer=False tinkerer=False
+MENU screenshot /home/hatch/workspace/projects/spiral-horror-coop/Assets_Raw/Core/_previews/Unity_MainMenu.png

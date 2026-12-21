@@ -1,0 +1,8 @@
+BEGIN mode=hostonly archer=True tinkerer=True
+NET start mode=hostonly ok=True status=hosting (Archer) on port 7777
+NET spawned: mine=Archer owner=0 other=none-hostonly clients=1 PASS
+NET checkpoint component found=True
+NET movement mineMoved=8.63m remoteMovedObserved=-1.00m PASS
+NET toolRpc events=1 last='bow' PASS
+NET checkpointSync id='TESTBED_CP1' PASS
+NET status=hosting (Archer) on port 7777

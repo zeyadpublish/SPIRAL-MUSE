@@ -1,0 +1,1 @@
+archerStart=(-3.60, 0.00, 0.30) archerEnd=(2.75, 0.05, 0.30) moved=6.35m maxAnimSpeed=2.30 camStart=(-3.10, 5.69, -4.58) camEnd=(-0.43, 6.72, -5.79) camMoved=3.11m railT=0.503 grounded=True screenshot=/home/hatch/workspace/projects/spiral-horror-coop/Assets_Raw/Core/_previews/Unity_PlayMode.png verdict=PASS

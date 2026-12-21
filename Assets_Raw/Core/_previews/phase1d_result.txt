@@ -1,0 +1,10 @@
+avatars: archer human=True valid=True ctrl=ArcherMixamo; tinkerer human=True valid=True ctrl=TinkererMixamo
+mid-run: archerState=Locomotion speedParam=2.30 tinkererState=Locomotion tinkSpeedParam=2.91
+follow: archerX=-3.34 tinkererMoved=4.73m maxDist=2.35m endDist=2.13m aiState=Follow PASS=True
+bow: archerState=BowShoot PASS=True
+callout: heard=1 startDist=11.00m
+callout-return: endDist=1.80m time=3.1s answered=1 PASS=True
+checkpoint: active=testbed_mid PASS=True
+respawn: archerDistToCp=0.45m tinkererDistToCp=1.28m respawns=1 PASS=False
+save-load: saved=True checkpoint=testbed_mid secrets=statue_testbed path=/home/hatch/.config/unity3d/SpiralTeam/SPIRAL/spiral_save.json PASS=True
+restore-from-save: PASS=True
