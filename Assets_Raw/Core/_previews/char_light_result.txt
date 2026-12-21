@@ -1,0 +1,3 @@
+closeup start
+frames=169 archerX=0.2 grounded=True
+DONE
