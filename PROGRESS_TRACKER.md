@@ -631,6 +631,13 @@ Multiplayer automatic: host=Ren (most missions: Ch1 2v1, Ch2 5v2,
 Ch3 3v2 wrench vs bow), guest=Mira (fewer, distinct bow/zipline/
 stealth missions). See MULTIPLAYER_MISSIONS.md.
 Opening skip input fixed to InputSystem.
+VERIFIED Play Mode 2026-12-21: FlowRecorder PASS no-chooser flow
+(menu chapterPanelActive=False -> SkinSelect choose Ren -> Opening skip
+-> Ch1_Act1 human Ren + Mira AI target Ren, save scene/char/checkpoint
+-> mirror walk -> Ch1_Act2 save ch1 act2 char Ren). Video
+Assets_Raw/Core/_previews/FLOW_NoChooser.mp4 (15s, 960x540; defective
+black/skin-fall frames excluded). SkinSelect legacy Input fixed to
+InputSystem. FLAG: skin-select kids sink/fall after ~3s in scene.
 
 ## HERO Mira/Ren applied (2026-12-21, Zeyad approved photos)
 CGTrader AI Hero Asset homeless dirty kids replace AJ/Erika + old chibi.
