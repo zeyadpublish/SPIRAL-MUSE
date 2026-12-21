@@ -1,0 +1,21 @@
+start x=-10
+r1 archerX=-9.0
+bossPhase1=1
+gazeCaught=False
+valveTurn=True
+gateTravel=3.40 valveOpen=True
+r3 archerX=103.0
+flashlightOn=True
+weevilRepelled=True weevilDist=8.9
+r4 archerX=159.0
+bowShoot=True arrows=1
+ropeCut=True arrowHit=FloorM2
+r6 archerX=271.0
+bossPhase2=2 bossX=324.0
+chase bossX=333.1 archerX=334.8
+r8 archerX=383.0
+bossPhase3=3
+mirror bossX=392.5
+frames=1033 duration=86s fps=12
+traversal startX=-10.0 maxX=386.9 endX=386.9 grounded=True speed=0.80
+DONE
