@@ -94,7 +94,7 @@ namespace Spiral.UI
             yield return Wait(0.7f);
             Beat = "drag_mira";
             var gap = new Vector3(-9.5f, 0f, 4.5f);
-            StartCoroutine(Move(monster, gap, 3.4f, _moa, 2.6f));
+            var drag = StartCoroutine(Move(monster, gap, 3.4f, _moa, 2.6f));
             yield return Wait(1.1f);
 
             // Beat 4: Ren shocked (freeze, face monster), then chases
@@ -105,6 +105,7 @@ namespace Spiral.UI
             yield return Move(ren, monster.position + new Vector3(1.1f, 0f, -0.4f), 3.1f, _ra, 2.3f);
 
             // Beat 5: monster turns, grabs Ren by the face
+            StopCoroutine(drag);
             Beat = "grab_ren_face";
             monster.LookAt(new Vector3(ren.position.x, monster.position.y, ren.position.z));
             yield return Wait(0.6f);
@@ -156,8 +157,13 @@ namespace Spiral.UI
             Elapsed += Time.deltaTime;
             if (!_done && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Space)))
                 Skip();
-            // gentle camera drift during park beat only
-            if (Beat == "park" && cam)
+            if (cam && monster && Beat != "park" && Beat != "prison_wake" && Beat != "gameplay_begins")
+            {
+                var target = new Vector3(monster.position.x * 0.72f, 3.6f, -10f);
+                cam.position = Vector3.Lerp(cam.position, target, Time.deltaTime * 1.6f);
+                cam.LookAt(new Vector3(monster.position.x * 0.85f, 1.1f, 3f));
+            }
+            else if (Beat == "park" && cam)
                 cam.position += Vector3.right * (Time.deltaTime * 0.12f);
         }
 
