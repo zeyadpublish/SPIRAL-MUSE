@@ -56,6 +56,7 @@ namespace Spiral.UI
         public Slider bgOpacitySlider;
         public CanvasGroup fadeGroup;
         public GameObject titleGroup;
+        public GameObject chapterBackdrop; // v5 draped doorways
 
         public string gameplayScene = "Testbed";
         public CoopNetworkManager coop;
@@ -156,6 +157,8 @@ namespace Spiral.UI
             foreach (var p in new[] { mainPanel, chapterPanel, coopPanel, settingsPanel })
                 if (p != null) p.SetActive(p == panel);
             if (titleGroup != null) titleGroup.SetActive(panel == mainPanel);
+            if (chapterBackdrop != null)
+                chapterBackdrop.SetActive(panel == chapterPanel);
         }
         private void RefreshQuality()
         {
@@ -192,6 +195,9 @@ namespace Spiral.UI
                         mfx.unlocked = open;
                         if (mfx.drape != null) mfx.drape.SetActive(!open);
                     }
+                    var dfx = chapterButtons[i]
+                        .GetComponent<DoorwayChapterFX>();
+                    if (dfx != null) { dfx.unlocked = open; dfx.Refresh(); }
                 }
                 if (chapterLabels != null && i < chapterLabels.Length &&
                     chapterLabels[i] != null)
