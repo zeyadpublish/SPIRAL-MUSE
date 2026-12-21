@@ -39,12 +39,46 @@ namespace Spiral.Editor
             EditorApplication.isPlaying = true;
         }
 
+        private static RenderTexture _rt;
+        private static Texture2D _tex;
         private static void Shot()
         {
+            var cam = Camera.main;
+            if (cam == null) return;
+            if (_rt == null)
+            {
+                _rt = new RenderTexture(960, 540, 24);
+                _tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            }
+            // Temporarily bind overlay canvases to the camera so menu /
+            // skin-select UI lands in the render-texture frame.
+            var canvases = Object.FindObjectsByType<Canvas>(
+                FindObjectsSortMode.None);
+            var modes = new RenderMode[canvases.Length];
+            for (int i = 0; i < canvases.Length; i++)
+            {
+                modes[i] = canvases[i].renderMode;
+                if (modes[i] == RenderMode.ScreenSpaceOverlay)
+                {
+                    canvases[i].renderMode = RenderMode.ScreenSpaceCamera;
+                    canvases[i].worldCamera = cam;
+                    canvases[i].planeDistance = 1f;
+                }
+            }
+            var prev = cam.targetTexture;
+            cam.targetTexture = _rt;
+            cam.Render();
+            cam.targetTexture = prev;
+            for (int i = 0; i < canvases.Length; i++)
+                canvases[i].renderMode = modes[i];
+            RenderTexture.active = _rt;
+            _tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+            _tex.Apply();
+            RenderTexture.active = null;
             string path = Path.GetFullPath(Path.Combine(
                 Application.dataPath, "..", Out,
                 $"flow_frames/f_{_frame:D3}.png"));
-            ScreenCapture.CaptureScreenshot(path);
+            File.WriteAllBytes(path, _tex.EncodeToPNG());
             _frame++;
         }
 
@@ -59,12 +93,16 @@ namespace Spiral.Editor
             if (!EditorApplication.isPlaying)
             {
                 if (SessionState.GetBool(Key + ".done", false))
+                {
                     SessionState.SetBool(Key, false);
+                    EditorApplication.Exit(0);
+                }
                 return;
             }
             float now = Time.realtimeSinceStartup;
+            if (_stageAt == 0f) _stageAt = now;
             string scene = SceneManager.GetActiveScene().name;
-            if (_frame < 260 && now - _lastShot > 0.5f) { _lastShot = now; Shot(); }
+            if (_frame < 260 && now - _lastShot > 0.25f) { _lastShot = now; Shot(); }
             switch (_stage)
             {
                 case 0:
@@ -85,13 +123,13 @@ namespace Spiral.Editor
                     Next(2); break;
                 case 2:
                     if (scene != "Opening") return;
-                    if (now - _stageAt < 5f) return;
+                    if (now - _stageAt < 2.5f) return;
                     Lines.Add("opening reached, skipping");
                     Object.FindFirstObjectByType<OpeningCutscene>()?.Skip();
                     Next(3); break;
                 case 3:
                     if (scene != "Ch1_Act1") return;
-                    if (now - _stageAt < 12f) return;
+                    if (now - _stageAt < 6f) return;
                     var archer = GameObject.Find("Archer");
                     var tink = GameObject.Find("Tinkerer");
                     Lines.Add($"ch1 humanRen={tink != null} miraAI={archer != null && archer.GetComponent<CompanionAI>() != null} aiTargetRen={archer != null && archer.GetComponent<CompanionAI>() != null && archer.GetComponent<CompanionAI>().player == tink.transform}");
@@ -131,7 +169,7 @@ namespace Spiral.Editor
                         { Lines.Add("FAIL mirror transition timeout"); Finish(); }
                         return;
                     }
-                    if (now - _stageAt < 12f) return;
+                    if (now - _stageAt < 6f) return;
                     var save2 = SaveSystem.Load();
                     Lines.Add($"mirror arrived {scene} saveScene={save2?.sceneName} ch={save2?.chapter} act={save2?.act} char={save2?.selectedCharacter}");
                     Lines.Add("PASS no-chooser flow");

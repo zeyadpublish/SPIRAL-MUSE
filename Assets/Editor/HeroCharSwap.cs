@@ -66,6 +66,7 @@ namespace Spiral.Editor
             mat.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(
                 $"Assets/Textures/CharactersHero/HERO_{n}_texture_0_normal.png"));
             mat.SetFloat("_Smoothness", 0.25f);
+            mat.SetColor("_BaseColor", new Color(1.35f, 1.35f, 1.35f, 1f));
             EditorUtility.SetDirty(mat);
         }
 
@@ -103,6 +104,8 @@ namespace Spiral.Editor
                 if (t != root.transform) t.gameObject.SetActive(false);
             }
             var old = FindDeep(root.transform, "HeroModel");
+            var keepTool = FindDeep(root.transform, toolName);
+            if (keepTool != null) keepTool.SetParent(root.transform, true);
             if (old != null) Object.DestroyImmediate(old.gameObject);
             var inst = InstantiateHero(n, root.transform);
             var anim = inst.GetComponentInChildren<Animator>();
@@ -122,11 +125,24 @@ namespace Spiral.Editor
                 tool.localPosition = Vector3.zero;
                 tool.localRotation = Quaternion.identity;
                 var hs = hand.lossyScale;
+                float shrink = toolName == "BowVisual" ? 0.6f : 1f;
                 tool.localScale = new Vector3(
-                    worldScale.x / Mathf.Max(0.0001f, hs.x),
-                    worldScale.y / Mathf.Max(0.0001f, hs.y),
-                    worldScale.z / Mathf.Max(0.0001f, hs.z));
+                    shrink * worldScale.x / Mathf.Max(0.0001f, hs.x),
+                    shrink * worldScale.y / Mathf.Max(0.0001f, hs.y),
+                    shrink * worldScale.z / Mathf.Max(0.0001f, hs.z));
                 Debug.Log($"HERO {n} tool {toolName} -> {handBone}");
+            }
+            else if (toolName == "BowVisual" && hand != null)
+            {
+                // bow was destroyed with previous HeroModel: recreate
+                var bowPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    "Assets/Models/Core/CORE_Tool_BowArrow.fbx");
+                var bow = (GameObject)PrefabUtility.InstantiatePrefab(bowPrefab, hand);
+                bow.name = "BowVisual";
+                bow.transform.localPosition = Vector3.zero;
+                bow.transform.localRotation = Quaternion.identity;
+                bow.transform.localScale = Vector3.one * 0.25f;
+                Debug.Log("HERO Mira bow recreated in LeftHand");
             }
             else Debug.LogWarning($"HERO {n} tool/hand missing tool={tool != null} hand={hand != null}");
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);

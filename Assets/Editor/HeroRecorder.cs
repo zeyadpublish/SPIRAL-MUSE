@@ -44,8 +44,8 @@ namespace Spiral.Editor
             if (cam == null) return;
             if (_rt == null)
             {
-                _rt = new RenderTexture(960, 540, 24);
-                _tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+                _rt = new RenderTexture(640, 360, 24);
+                _tex = new Texture2D(640, 360, TextureFormat.RGB24, false);
                 // include overlay UI (glyph) in camera render
                 foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
                     if (c.renderMode == RenderMode.ScreenSpaceOverlay)
@@ -58,7 +58,7 @@ namespace Spiral.Editor
             cam.targetTexture = _rt;
             cam.Render();
             RenderTexture.active = _rt;
-            _tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+            _tex.ReadPixels(new Rect(0, 0, 640, 360), 0, 0);
             _tex.Apply();
             RenderTexture.active = null;
             cam.targetTexture = null;
@@ -93,21 +93,21 @@ namespace Spiral.Editor
             switch (_stage)
             {
                 case 0: // skin select idle, then select Ren
-                    if (scene != "SkinSelect" || now - _stageAt < 2.5f) return;
+                    if (scene != "SkinSelect" || now - _stageAt < 6f) return;
                     var ctrl = Object.FindFirstObjectByType<SkinSelectController>();
                     Lines.Add($"skin heroModels={Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Length} sel={(ctrl ? ctrl.SelectedName : "?")}");
                     if (ctrl) ctrl.Select(1);
                     _stage = 1; _stageAt = now; break;
                 case 1:
-                    if (now - _stageAt < 2.5f) return;
+                    if (now - _stageAt < 6f) return;
                     SceneManager.LoadScene("Ch1_Act1");
                     _stage = 2; _stageAt = now; break;
                 case 2: // gameplay walk/run
                     if (scene != "Ch1_Act1") return;
                     var kids = Object.FindObjectsByType<WeightedChildController>(FindObjectsSortMode.None);
                     foreach (var k in kids)
-                        k.SetTestInput(new Vector2(1f, 0f), sprint: now - _stageAt > 3f);
-                    if (now - _stageAt < 7f) return;
+                        k.SetTestInput(new Vector2(-1f, 0f), sprint: now - _stageAt > 5f);
+                    if (now - _stageAt < 10f) return;
                     foreach (var k in kids)
                     {
                         var a = k.GetComponentInChildren<Animator>();

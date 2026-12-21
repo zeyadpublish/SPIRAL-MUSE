@@ -43,8 +43,8 @@ namespace Spiral.Editor
                 if (t.name.StartsWith("Label_"))
                     t.gameObject.SetActive(false);
 
-            PlaceHero("Mira_Real3D", "Mira", new Vector3(-1.02f, -0.12f, 0f), 8f);
-            PlaceHero("Ren_Real3D", "Ren", new Vector3(1.06f, -0.12f, 0f), -8f);
+            PlaceHero("Mira_Real3D", "Mira", new Vector3(-1.02f, -0.12f, 0f), 172f);
+            PlaceHero("Ren_Real3D", "Ren", new Vector3(1.06f, -0.12f, 0f), 188f);
 
             // glyph at ref position beside Mira / mirrored for Ren
             var ctrl = Object.FindFirstObjectByType<SkinSelectController>();
@@ -99,8 +99,11 @@ namespace Spiral.Editor
                 if (t != root.transform) t.gameObject.SetActive(false);
             }
             foreach (Transform child in root.transform)
+            {
                 if (child.name == "HeroModel")
                     Object.DestroyImmediate(child.gameObject);
+                else child.gameObject.SetActive(false);
+            }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(
                 $"Assets/Models/CharactersHero/HERO_{n}.fbx");
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(
@@ -119,6 +122,13 @@ namespace Spiral.Editor
                 if (ctrl != null) anim.runtimeAnimatorController = ctrl;
                 anim.applyRootMotion = false;
                 anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                foreach (var p in anim.parameters)
+                {
+                    if (p.name == "Speed" || p.name == "VerticalSpeed")
+                        anim.SetFloat(p.name, 0f);
+                    if (p.name == "Grounded") anim.SetBool(p.name, true);
+                    if (p.name == "Crouch") anim.SetBool(p.name, false);
+                }
                 Debug.Log($"HERO skin {n} human={anim.isHuman}");
             }
             root.transform.position = pos;
