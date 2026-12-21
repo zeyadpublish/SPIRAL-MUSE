@@ -1,0 +1,16 @@
+start x=-10
+r1 archerX=-9.0
+winchTurn=True
+gateTravel=3.60 gateOpen=True
+r3 archerX=103.0
+spotlightCaught=False
+bowShoot=True arrows=1
+ropeCut=True arrowHit=FloorM1
+chase ringmasterX=207.7 archerX=213.9
+winch2Turn=True
+gate2Travel=3.60 gate2Open=True
+shardNoise=False
+r7 archerX=327.0
+frames=1033 duration=86s fps=12
+traversal startX=-10.0 maxX=394.3 endX=394.3 grounded=True speed=0.80
+DONE
