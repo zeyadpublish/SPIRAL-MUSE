@@ -1015,3 +1015,23 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): F07 beds boxy,
   nurse T-pose in edit captures (Walk in Play Mode), wall texture stripes.
   No EXE built. Next: Ch4 Act2.
+
+## Ch4 Act2 Institute Mechanisms (2026-12-22)
+- Ch4_Act2 built (Ch4Act2Builder, rooms 9-16): Electrotherapy Hall
+  (valve puzzle), Laundry Of Sheets (blind nurse stealth), Mirror
+  Dynamo (mirror-beam valve puzzle), Stretcher Run (chase), Childrens
+  Ward (2 blind nurses stealth + secret), Twin Valves (co-op north/
+  south valves), Pharmacy Cage (bow lamp-rope puzzle), Mirror Descent
+  (silver mirror exit). Deeper blue-mint palette vs Act1 mint.
+- Act auditor: 8 rooms, 560m rail, 4 puzzles, 2 stealth, 1 chase,
+  1 secret, 41.0min, Zero-Primitive PASS (ch4_act2_audit.txt).
+  Cumulative Acts1-2: 16 rooms, 1120m, 8 puzzles, 4 stealth, 2 chases,
+  2 secrets, 82.5min. Chapter quotas pending Acts3-4 (boss Act4,
+  +3 secrets, +1-2 stealth).
+- Frame gate iterated 17/17b: means 29-39 -> 37-45 after ambient/
+  practical lift, south dressing shrunk/pushed, sheet tint desaturated.
+  Snapshots slice_ch4_v17/ 8 rooms + contact viewed personally,
+  black 10-16%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): nurse T-pose
+  in edit captures (Walk in Play Mode), giant foreground linen carts,
+  wall texture stripes, boxy F07 beds. No EXE built. Next: Ch4 Act3.
