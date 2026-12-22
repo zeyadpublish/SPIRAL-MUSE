@@ -739,3 +739,22 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - EXE v5 NOT built: frame gate not passed yet (Room1 backdrop still mood-dark
   left void, Opening edit-view kids still old chibi models, doll static glide).
   Iterate before EXE per Zeyad rule.
+
+## Ch1 slice iteration 5 (2026-12-22)
+- Opening hero kids: root cause chibi return = OpeningBuilder spawned
+  PlushAlt/KidAlt and overwrote swap (0 HeroModel in scene). Builder now
+  spawns HERO_Mira/Ren + hero materials; scene swap re-applied, avatar
+  human/valid both. Cartoon foreground bench/lantern disabled, benches dark.
+- Room1 left backdrop: 5 hero prison cells continuous row + gallery tower,
+  warm/teal/south-fill practicals, prison/gallery stone toned bone-grey,
+  south foreground clip props off (22+), near clip 0.08.
+- DollPatrol pose variation: pause room-scan yaw sway + lean, travel lean
+  + kneeling bob (static mesh, no rig yet).
+- Snapshots slice_ch1_v5/ all 8 rooms + Opening park/prison viewed.
+  FlowRecorder PASS (menu->skin->opening skip->Ch1->mirror Ch1_Act2),
+  ITER5_Flow.mp4 + flow_contact.png.
+- FRAME GATE FAIL: Ch1 gameplay camera inside wall/dark frames + white
+  angel blob in flow frames; Room3 white angel/floating props; Room1
+  foreground floor still dark. EXE v5 NOT built per Zeyad rule.
+  Next: gameplay camera rail/clamp fix at spawn+mirror, angel material/
+  placement, then re-record + EXE.
