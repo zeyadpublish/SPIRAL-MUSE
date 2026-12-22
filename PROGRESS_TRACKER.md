@@ -696,3 +696,21 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - Gaps: pine tree/forest Sketchfab models dropped (opaque leaf-sheet canopy
   in Unity) in favor of dead-tree forest; ground still dark in foreground;
   snail house pale; prison kids small behind bars.
+
+## Ch1 slice iteration 3 (2026-12-22 overnight)
+- Root cause Room1 unreadable floor: Floor planes were 700m; normalized to
+  28x9m, generated stone-tile texture (Assets/Textures/Slice_StoneTiles.png),
+  flat ambient, teal fills off (URP light limit), lightmaps cleared.
+- CameraPullbackZone placed: Room1 entry +2.5, Room6 doll reveal +4,
+  Room8 mirror +2; interiorMaxAbsZ 6.5, maxDistance 11.
+- WeightPlate (Scripts/Coop): both kids stand = full press/gate sinks,
+  solo = 28% visibly insufficient. Placed Room2 coffin-lid plate +
+  skull-cabinet gate.
+- CompanionAI: follower crouch copy 0.25s delay, hand-holding speed sync
+  inside 1.4m (IsHandHolding/CopiedCrouch exposed for verification).
+- Snapshots slice_ch1_v3/ all 8 rooms viewed: 2-8 readable tiled floors,
+  doll grounded-ish; Room1 still mood-dark left backdrop (honest gap),
+  walls over-tiled, doll patrol pose floats. Next: Room1 backdrop/lighting
+  pass, wall texture scale, CGTrader playground/prison/gallery placement
+  in Opening/Ch1 gallery (downloads in browser_downloads sess-3905313013:
+  Playground_GLB, prison-kit sample, GothicInterior kit, abandoned building).
