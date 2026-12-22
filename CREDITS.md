@@ -100,3 +100,4 @@ Generated in Zeyad's own CGTrader AI account (Hero Asset), decimated
 License terms: CGTrader AI generated in user's account; verify commercial
 terms before release. Demon Doll (HelenNova, Custom License) downloaded but
 NOT used; verify terms before any use.
+- Kenney Factory Kit 3.0 — Kenney — CC0 — https://kenney.nl/assets/factory-kit

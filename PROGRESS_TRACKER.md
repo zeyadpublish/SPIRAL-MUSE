@@ -903,3 +903,25 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   viewed personally. FRAME GATE still FAIL for EXE v6 (await Zeyad v5
   verdict): Act4 shattered dressing, doll static, Act2 R4/R8 black
   12-15%. No EXE built.
+
+## Iteration 12 (2026-12-22)
+- Asset evaluation: CGTrader Warehouse Vol01 + Gothic kitbash (olegushenok)
+  = Unreal .uasset only, unusable; GothicInterior kit FBX = personal-use
+  only (commercial needs author contact), NOT used; Post-Apocalypse
+  kitbash = 1 exterior building FBX (330 meshes), not factory interior.
+  Used instead: HQ conveyor/crates/lantern + Kenney Factory Kit CC0
+  (machine/hopper/scanner/pipe-valve/cog/conveyor, dark-toned) in
+  Assets/Models/Factory12/.
+- Ch1_Act4 shattered dressing rebuild: clean stone-tile floors (840
+  reskinned), shard thin, south white cloth off (19) + cloth tone
+  grey-brown, density coffin/skull-cabinet/angel/crates/lantern per
+  room, washout dimmed. Means 39-60.
+- Ch2 factory quality all 4 acts (spacing 56m): fog 0.02->0.0075,
+  ambient lift, per-room warm/teal/FG practicals + R4/R7 fills, clean
+  factory floors, shard thin, south slabs shrunk, white/red/green clone
+  tone, factory density 3 props/room, spawn staging, pullback zones.
+  Means Act1 34-49, Act2 35-46, Act3 35-46, Act4 31-46 (baseline near-
+  black). Snapshots slice_ch2_v12/ + slice_ch1_v12/ all 40 rooms viewed.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Ch2 rooms
+  read samey across acts, foreground platform slabs, white cloth/case
+  highlights remain, Kenney props dark silhouettes. No EXE built.
