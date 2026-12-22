@@ -1035,3 +1035,26 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): nurse T-pose
   in edit captures (Walk in Play Mode), giant foreground linen carts,
   wall texture stripes, boxy F07 beds. No EXE built. Next: Ch4 Act3.
+
+## Ch4 Act3 Institute Gauntlet (2026-12-22)
+- Ch4_Act3 built (Ch4Act3Builder, rooms 17-24): Seclusion Cells
+  (blind nurse stealth + secret), Mirror Corridor (mirror-beam valve
+  puzzle - the act's only puzzle), Nurse Dormitory (2 blind nurses
+  stealth), Stretcher Gauntlet (chase), Name Erasure Hall (hypnotist
+  + secret), Operating Theatre, Hypnotist Gallery, Mirror Deep
+  (silver mirror exit). Violet-mint palette, side diorama camera +
+  occlusion fade, pullback zones, spawn profile staging, checkpoints,
+  added to build settings.
+- Act auditor: 8 rooms, 560m rail, 1 puzzle, 2 stealth, 1 chase,
+  2 secrets, 32.5min, Zero-Primitive PASS (ch4_act3_audit.txt).
+  Cumulative Acts1-3: 24 rooms, 1680m, 9 puzzles, 6 stealth,
+  3 chases, 4 secrets, 115min. Chapter quotas pending Act4
+  (boss 3 phases + 1 secret; puzzles/stealth/chases at quota).
+- Frame gate iterated 18/18b: south dressing shrunk, gallery
+  hypnotist moved back + light dimmed to dark silhouette. Snapshots
+  slice_ch4_v18/ 8 rooms + contact viewed personally, means 36-48,
+  black 10-13%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): nurse/
+  hypnotist T-pose in edit captures (Walk/Idle in Play Mode),
+  foreground screen slabs, wall texture stripes, boxy F07 beds.
+  No EXE built. Next: Ch4 Act4 boss.
