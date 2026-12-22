@@ -106,9 +106,9 @@ namespace Spiral.Editor
             Place(root, "PSX_Chain", "PrisonChain", new Vector3(26.2f, 1.6f, 3.6f), 0f, 1.8f, _iron);
             Place(root, "PSX_Chain", "PrisonChain2", new Vector3(30.4f, 1.9f, 3.6f), 0f, 1.5f, _iron);
 
-            // Characters: Mira by the swings, Ren by the slide
-            var mira = SpawnPlayer("Assets/Models/Core/CORE_Char_PlushAlt.fbx", "Mira", new Vector3(2.6f, 0f, 1.6f), 195f);
-            var ren = SpawnPlayer("Assets/Models/Core/CORE_Char_KidAlt.fbx", "Ren", new Vector3(-2.0f, 0f, 1.5f), -70f);
+            // Characters: HERO Mira/Ren (approved dirty homeless kids, never chibi)
+            var mira = SpawnPlayer("Assets/Models/CharactersHero/HERO_Mira.fbx", "Mira", new Vector3(2.6f, 0f, 1.6f), 195f);
+            var ren = SpawnPlayer("Assets/Models/CharactersHero/HERO_Ren.fbx", "Ren", new Vector3(-2.0f, 0f, 1.5f), -70f);
             var monster = SpawnMonster(new Vector3(-9.5f, 0f, 8.5f));
 
             var holdL = new GameObject("MiraHold"); holdL.transform.SetParent(monster.transform, false);
@@ -171,6 +171,8 @@ namespace Spiral.Editor
                 name == "Mira" ? "Assets/Animations/ArcherMixamo.controller"
                                : "Assets/Animations/TinkererMixamo.controller");
             anim.applyRootMotion = false;
+            var heroMat = AssetDatabase.LoadAssetAtPath<Material>($"Assets/Materials/HERO_{name}.mat");
+            if (heroMat) foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.sharedMaterial = heroMat;
             return go;
         }
 
