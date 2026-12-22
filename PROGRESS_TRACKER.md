@@ -802,3 +802,27 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   mirror approach, Room1 snapshot foreground dark, doll static mesh.
   EXE v5 NOT built per Zeyad rule. Next: spawn staging/camera side
   angle, foreground occlusion fade, then EXE.
+
+## Ch1 slice iteration 8 (2026-12-22)
+- Spawn staging: kids side-by-side profile facing +X (tink z0.55, arch
+  x-0.62 z0.95), camera offset x-0.22 side-angle all acts, lookHeight .58.
+- Foreground occlusion: CameraOcclusionFade component all acts -
+  spherecast camera->kids, large foreground slabs/arches hidden while
+  blocking (transparent-clone materials rendered magenta and the
+  sharedMaterial setter wiped multi-material slots + scene-local
+  materials; all restored from prev commit d043f59 YAML: 69 multi-slot
+  renderers + 79 local materials Ch1, magenta 0.0% all snapshots).
+  Mirror approach frames f_020/f_022 now clear (v7 half wall slab).
+- Room1 foreground practicals (warm/teal/spawn key): foreground floor
+  readable, Room1 snapshot mean 103 (bright, watch washout).
+- Doll rig Blender attempt: mixamorig armature + automatic weights on
+  SL_HorrorDoll, exported Assets/Models/Slice2/SL_HorrorDollRigged.fbx;
+  sitting rest pose T-pose unfold not clean, NOT adopted - doll still
+  static mesh patrol with pose sway. Next: proper rig or standing doll.
+- Snapshots slice_ch1_v8/ 8 rooms + spawn/room6/mirror viewed, means
+  59-72 rooms, black <3.5%, magenta 0. FlowRecorder PASS 34 frames,
+  only boot f_000 black; ITER8_Flow.mp4 + flow_contact.png.
+- FRAME GATE PASS (no broken/magenta/black frames): EXE v5 built
+  Succeeded 0 errors 16 scenes, SPIRAL_Windows_v5.zip 139.6MB
+  sha256 633e0caf... in your_files + releases/ for GitHub LFS link.
+  Honest gaps: doll static, Room1 foreground bright, spawn kids small.
