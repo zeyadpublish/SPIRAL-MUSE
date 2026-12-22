@@ -1133,3 +1133,31 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Room3
   orange gate slab, shattered floor pattern, pale tombstone props,
   warden/crawler T-pose edit captures. No EXE. Next: Ch5 Act3.
+
+## Ch5 Act3 Foundry Gauntlet (2026-12-22)
+- Ch5_Act3 built (Ch5Act3Builder, rooms 17-24): Ashen Descent
+  (warden far, cases to melt), Crawler Warren (3 ash crawlers
+  stealth + secret), Pulley Gauntlet (caged hollow doll, valve
+  puzzle), Steam Chase Deep (warden chase), Wind Up Rows Deep
+  (3 wind-up patrols stealth + secret), Twin Crucible Valves
+  (co-op north/south valves), Bellows Heart (warden patrol),
+  Mirror Deep (silver mirror exit). Own Foundry3_* materials
+  (previous acts untouched), side diorama camera + occlusion
+  fade, pullback zones (entry/chase/mirror), spawn profile
+  staging, checkpoints (act=3), added to build settings
+  (CampaignFlow sequences Ch5_Act3).
+- Act auditor: 8 rooms, 560m, 2 puzzles, 2 stealth, 1 chase,
+  2 secrets, 31.0min, Zero-Primitive PASS (ch5_act3_audit.txt).
+  Cumulative Acts1-3: 24 rooms, 1680m, 8 puzzles, 6 stealth,
+  3 chases, 4 secrets, 98min. Quotas pending Act4 (boss 3
+  phases + 1 secret + 1 puzzle; stealth/chases at max).
+- Frame gate iterated 22/22b/22c personally: IND_Fence gate/cage
+  orange slabs -> KK_fence_gate/KK_fence real bars, Room1 giant
+  foreground coffin moved/shrunk south, pulley rig moved east
+  off capture camera, practical/ambient lift. Snapshots
+  slice_ch5_v22/ 8 rooms + contact viewed personally, means
+  31.4-38.2, black 15.6-24.5%, white/magenta 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict):
+  shattered floor pattern, pale tombstone glass cases,
+  warden/crawler/doll T-pose edit captures (Walk in Play Mode),
+  rooms dark vs Ch4. No EXE built. Next: Ch5 Act4 boss.
