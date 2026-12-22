@@ -714,3 +714,28 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   pass, wall texture scale, CGTrader playground/prison/gallery placement
   in Opening/Ch1 gallery (downloads in browser_downloads sess-3905313013:
   Playground_GLB, prison-kit sample, GothicInterior kit, abandoned building).
+
+## Ch1 slice iteration 4 (2026-12-22)
+- CGTrader AI Hero envs Blender-decimated 590k->200k polys (60k shredded thin
+  structures), textures 1024: Assets/Models/HeroEnv/HERO_{Playground,Prison,
+  Gallery}.fbx + Assets/Textures/HeroEnv + HeroEnv_* materials.
+- Opening: hero abandoned playground replaces old colorful playground at park
+  center; hero prison placed at prison area; giant white ParkLamps shrunk/
+  warmed. Ch1: hero gallery tower Room3 centerpiece, hero prison cells Room1
+  backdrop x2.
+- Room1/walls: walls assigned Slice_StoneDark large-scale brick (1.6 tiling,
+  was bathroom tile), emissive lift, wall shadow-casting OFF (south wall was
+  shadowing rooms), duplicate FloorN/FloorS planes disabled (stripe z-fight).
+  Room1 mean brightness 17.7->32.4; rooms 2-8 mean 54-68, near-black <2%.
+- Doll grounded (bounds min.y=0.02, patrol points shifted), kneeling pose
+  contact shadow reads grounded in Room6 snapshot.
+- WeightPlate trigger enlarged (coffin scale made it 0.33m tall; now 1.67m).
+- Play Mode ITER4 PASS: handHold=True crouchCopy=True soloInsufficient=True
+  (press 0.28) bothFull=True (kids=2 press=1.00), 20 frames,
+  Assets_Raw/Core/_previews/ITER4_Proof.mp4 + iter4_result.txt.
+- Snapshots slice_ch1_v4/ all 8 rooms + Opening_Park/Wide viewed personally.
+- Demon Doll (CGTrader, Custom License, 1GB Unreal RAR): NOT adopted - no RAR
+  extractor on VM, license needs verification, current Horror Doll fits.
+- EXE v5 NOT built: frame gate not passed yet (Room1 backdrop still mood-dark
+  left void, Opening edit-view kids still old chibi models, doll static glide).
+  Iterate before EXE per Zeyad rule.

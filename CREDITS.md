@@ -90,3 +90,13 @@ generated in user's account; verify commercial terms before release.
 - Horror Doll — Lukas Bobor — Sketchfab https://sketchfab.com/3d-models/horror-doll-5c9c1294796144249021535eea25aef2 — CC Attribution (giant doll, Ch1 Act1 Room6)
 - Decaying Prison Cell Interior — Esm 3d designer — Sketchfab https://sketchfab.com/3d-models/decaying-prison-cell-interior-8d651244f1f74cfdbf8d4d95e5090e6d — CC Attribution (Opening prison)
 - Abandoned Carousel — sergeilihandristov — Sketchfab https://sketchfab.com/3d-models/abandoned-carousel-f472e10e4ed54bd5a0871da3ec753fcc — CC Attribution (Ch3 Act1)
+
+## HERO environments (2026-12-22, iteration 4)
+Generated in Zeyad's own CGTrader AI account (Hero Asset), decimated
+590k->200k polys in Blender, placed Opening/Ch1:
+- Abandoned Playground https://www.cgtrader.com/ai-3d-model-generator/3d-models/abandoned-playground-3d-model-kkzmqtiakzs
+- Gothic Prison Cell Interior https://www.cgtrader.com/ai-3d-model-generator/3d-models/gothic-prison-cell-interior-3d-model-gvncwffxzvq
+- Necropolis Museum Gallery https://www.cgtrader.com/ai-3d-model-generator/3d-models/necropolis-museum-gallery-3d-model-shmrkbxgjsh
+License terms: CGTrader AI generated in user's account; verify commercial
+terms before release. Demon Doll (HelenNova, Custom License) downloaded but
+NOT used; verify terms before any use.
