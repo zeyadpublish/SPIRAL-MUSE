@@ -1,0 +1,9 @@
+player=Archer companion=Tinkerer plate=(28.00, 0.02, 0.00)
+stage 1 at 2.4
+stage 2 at 7.2
+stage 3 at 11.2
+solo kids=1 press=0.28
+stage 4 at 15.4
+both kids=2 press=1.00 playerPos=(27.56, -0.04, 0.09) compPos=(28.51, 0.50, 0.38)
+handHold=True crouchCopy=True soloInsufficient=True bothFull=True frames=20
+ITER4 PASS
