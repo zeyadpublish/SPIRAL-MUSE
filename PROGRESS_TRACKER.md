@@ -1115,3 +1115,21 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   vs Ch4, shattered floor pattern, Room3 gate orange slab, warden/
   crawler T-pose in edit captures (Walk in Play Mode), dolls small.
   No EXE built. Next: Ch5 Act2.
+
+## Ch5 Act2 Foundry Mechanisms (2026-12-22)
+- Ch5_Act2 built (Ch5Act2Builder, rooms 9-16): Slag Channel,
+  Hollow Worker Rows (stealth), Counterweight Lift (valve puzzle),
+  Molten Conveyor Run (chase), Recasting Gallery (stealth),
+  Twin Furnace Valves (co-op + secret), Warden Bellows (valve
+  puzzle), Mirror Descent. Brighter ember lighting vs Act1:
+  practicals 90/42/32 (was 50/20/16), ambient 0.42/0.30/0.22,
+  directional 1.35, lighter shared material tints (also lifts Act1).
+- Act auditor: 8 rooms, 560m, 3 puzzles, 2 stealth, 1 chase,
+  1 secret, 33.5min, Zero-Primitive PASS (ch5_act2_audit.txt).
+  Cumulative Acts1-2: 16 rooms, 1120m, 6 puzzles, 4 stealth,
+  2 chases, 2 secrets, 67min. Quotas pending Acts3-4 (boss Act4).
+- Snapshots slice_ch5_v21/ 8 rooms + contact viewed personally,
+  means 31.0-37.5 (Act1 was 22.7-29.7), black 15-25%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Room3
+  orange gate slab, shattered floor pattern, pale tombstone props,
+  warden/crawler T-pose edit captures. No EXE. Next: Ch5 Act3.
