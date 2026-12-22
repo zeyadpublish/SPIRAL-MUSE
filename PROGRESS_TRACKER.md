@@ -781,3 +781,24 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   cylinder prop at mirror, mirror white oval, Ch1_Act2 arrival frame dark.
   EXE v5 NOT built per Zeyad rule. Next: camera height/look at spawn+
   mirror, green prop/mirror material, Act2 arrival lighting, then EXE.
+
+## Ch1 slice iteration 7 (2026-12-22)
+- Low diorama camera: offset y 0.34->0.20, interiorMaxY 2.05, lookHeight
+  0.62 all acts; SplineDioramaCamera pitch cap midpoint+1.45m (rail Y
+  stacking caused top-down spawn/mirror frames).
+- Mirror: silver reflective glass Iter7_MirrorSilver (metallic .85,
+  smooth .92, teal emission) + aged silver frame all material slots;
+  white oval gone, reads blue-silver in flow frames. 7b repaired frame
+  pass over-match (Room8 walls/arches/chalk restored stone/bone).
+- Green prop at mirror = Dress_PSX_Candle_01 KayKit_Teal -> bone wax;
+  candle triples bone. Green cylinder gone.
+- Ch1_Act2 arrival lighting: warm+teal practicals at spawn/next rooms;
+  arrival flow frames mean ~65 (was dark), 1.1% black.
+- Snapshots slice_ch1_v7/ 8 rooms + gameplay spawn/mirror/Act2 viewed;
+  FlowRecorder PASS, 33 frames analyzed (only boot f_000 black),
+  ITER7_Flow.mp4 16s + flow_contact.png.
+- FRAME GATE still FAIL for EXE: spawn Ren cap reads dark blob back-to-
+  camera floor-heavy, foreground wall slabs occlude right frame at
+  mirror approach, Room1 snapshot foreground dark, doll static mesh.
+  EXE v5 NOT built per Zeyad rule. Next: spawn staging/camera side
+  angle, foreground occlusion fade, then EXE.
