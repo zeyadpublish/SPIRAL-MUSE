@@ -43662,6 +43662,7 @@ GameObject:
   - component: {fileID: 471465290}
   - component: {fileID: 471465291}
   - component: {fileID: 471465292}
+  - component: {fileID: 471465293}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -43759,12 +43760,12 @@ MonoBehaviour:
   - {fileID: 1288084106}
   - {fileID: 1990659500}
   rail: {fileID: 986117098}
-  offsetDirection: {x: 0, y: 0.2, z: -1}
+  offsetDirection: {x: -0.22, y: 0.2, z: -1}
   baseDistance: 6.4
   separationZoom: 0.55
   minDistance: 4.8
   maxDistance: 8
-  lookHeight: 0.62
+  lookHeight: 0.58
   interiorMaxAbsZ: 3.9
   interiorMaxY: 2.05
   interiorMinY: 0.7
@@ -43836,6 +43837,20 @@ MonoBehaviour:
   - {fileID: 1990659500}
   fadedAlpha: 0.16
   fadeSpeed: 6
+--- !u!114 &471465293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471465286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af54b04a2d40c57518e6bb24899f90dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spiral.CameraRig.CameraOcclusionFade
+  fadedAlpha: 0.1
+  fadeSeconds: 0.35
 --- !u!1 &472123828
 GameObject:
   m_ObjectHideFlags: 0
