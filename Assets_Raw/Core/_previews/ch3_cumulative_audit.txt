@@ -1,0 +1,12 @@
+| Metric | Actual | Quota | Result |
+|---|---|---|---|
+| Room zones | 24 | >= 32 | FAIL |
+| Camera rail | 1680.0 m | >= 1600 m | PASS |
+| Co-op puzzles | 8 | 8-10 | PASS |
+| Stealth arenas | 5 | 5-6 | PASS |
+| Chases | 2 | 2-3 | PASS |
+| Boss (phases) | 0 (0) | 1 (>= 3 phases) | FAIL |
+| Secrets | 3 | >= 5 | FAIL |
+| Estimated playtime | 93.0 min | >= 80 min | PASS |
+| Zero-Primitive Check | clean | 0 visible primitives | PASS |
+OVERALL: FAIL
