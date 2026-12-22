@@ -6,7 +6,7 @@ ch1 humanRen=True miraAI=True aiTargetRen=True
 save scene=Ch1_Act1 char=Ren cp=ch1_act1_cp1
 mirrorTrigger=True next=Ch1_Act2
 teleported both kids to mirror (205.00, 1.50, 0.00)
-diag t=4 scene=Ch1_Act1 tink=(204.14, 0.31, 0.07) timeScale=1
+diag t=5 scene=Ch1_Act1 tink=(204.14, -0.02, 0.08) timeScale=1
 mirror arrived Ch1_Act2 saveScene=Ch1_Act2 ch=1 act=2 char=Ren
 PASS no-chooser flow
-frames=34
+frames=33
