@@ -853,3 +853,28 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   cluttered/shattered dressing + teal door frames. No EXE (await
   Zeyad v5 verdict). Next iter: prison material/emissive, density
   dressing Acts2-4, mound removal, doll standing solution.
+
+## Ch1 slice iteration 10 (2026-12-22)
+- Density dressing Acts2-4: 24 HQ props/act (2 north-wall + 1 low south
+  FG per room: coffin/skull cabinet/angel/crates/lantern/mirror, fitted
+  colliders). Lying-flat angel/crate FBX stood up + rescaled (angel 2.3m
+  Iter6_AngelStone, crates 1.4m), thin mirrors Iter7_MirrorSilver.
+- Prison white fix: HeroEnv_Prison base 0.72->0.32, Gallery ->0.42,
+  emission black; Act2 R1 mean 97->44. White lambert/Chain toned,
+  Case_Glass smoky silver-teal (teal door frames gone), red cabinet
+  materials (Wood_01/red/red glow) -> Q_wood all acts (251 slots).
+- Act2 80 giant 700m FloorS/FloorN planes normalized 30x9m. Act3 mound =
+  giant south DressS: shrunk x0.5 then x0.6 (14+36), Act4 DressS 25+53,
+  giant WarrenBones moved north/shrunk Acts2-3, Act4 small debris thinned.
+- Demon Doll evaluated via python rarfile listing: RAR5, 233 entries,
+  Unreal project only (142 .uasset skeletal meshes SKM_DemonDoll_Var1/2,
+  textures, .umap) - NO FBX/OBJ/glTF, cannot import to Unity/Blender
+  without Unreal; Custom License unverified. NOT adopted; static Horror
+  Doll patrol remains. Next doll: standing FBX model or Blender re-rig.
+- Snapshots slice_ch1_v10/ all 32 rooms + spawns + contacts viewed
+  personally (iterated 10/10b/10c/10d): means Act1 37-62, Act2 44-66,
+  Act3 35-45, Act4 34-47, white/magenta 0.00% everywhere.
+- FRAME GATE still FAIL for EXE v6 (await Zeyad v5 verdict): Act2 R1
+  prison texture highlights still blow locally, Act2 R2 white arch,
+  Act3/4 dark foregrounds (black up to 27%), Act4 shattered debris floor
+  + dark door slabs, doll static. No EXE built.
