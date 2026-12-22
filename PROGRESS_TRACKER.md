@@ -826,3 +826,30 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   Succeeded 0 errors 16 scenes, SPIRAL_Windows_v5.zip 139.6MB
   sha256 633e0caf... in your_files + releases/ for GitHub LFS link.
   Honest gaps: doll static, Room1 foreground bright, spawn kids small.
+
+## Ch1 slice iteration 9 (2026-12-22)
+- Applied Act1 slice quality to Acts2-4: side diorama camera
+  (-0.22,0.20,-1), interiorMaxAbsZ 3.9, interiorMaxY 2.05, lookHeight
+  .58, CameraOcclusionFade, spawn staging profile, fog 0.02->0.0075,
+  ambient flat lift (0.22,0.27,0.29), per-room warm/teal/fill
+  practicals + spawn key, pullback zones entry/mirror/chase/boss.
+- Per-act room spacing found: Act1 28m, Act2 30m, Act3 52m, Act4 64m
+  (9b corrected lights/hero/zones/snapshots to true centers).
+- Hero backdrops: prison Act2 R1/R8, Act3 R6, Act4 R1/R8x2; gallery
+  Act2 R5 vault, Act3 R1/R8, Act4 boss R7 (5.2m). HeroEnv materials
+  toned 0.72 bone-grey. White untextured mats toned (14 Act2), red
+  emissive/base tone pass Acts2-4.
+- Doll rig: SL_HorrorDollRigged humanoid avatar created valid/human,
+  Iter9_DollWalk controller (Mixamo Walking 0.55). FRAME GATE FAIL:
+  sitting-pose weights deform horizontal/giant-head in scene at all
+  yaws (DollYaw0/90/180/270), white untextured until static material
+  assigned. Adoption reverted everywhere (9d), static doll restored;
+  beetles wrongly replaced via DollPatrol restored (9c). Next: proper
+  Blender re-rig in standing pose or standing doll model download.
+- Snapshots slice_ch1_v9/ all 32 rooms + spawns + contacts viewed:
+  means Act1 42-62, Act2 49-98, Act3 31-48, Act4 36-49, magenta 0.
+- FRAME GATE FAIL for EXE v6: Act2 R1 hero prison blown white, rooms
+  sparse/giant bone props, Act3 R2 dark foreground mound, Act4
+  cluttered/shattered dressing + teal door frames. No EXE (await
+  Zeyad v5 verdict). Next iter: prison material/emissive, density
+  dressing Acts2-4, mound removal, doll standing solution.
