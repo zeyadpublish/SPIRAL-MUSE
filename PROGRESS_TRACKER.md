@@ -993,3 +993,25 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): ringmaster
   T-pose in edit captures, pink wash, low-poly carnival read.
   No EXE built. Next: Ch4 Institute Act1.
+
+## Ch4 Act1 Institute Arrival (2026-12-22)
+- Ch4_Act1 built (Ch4Act1Builder, rooms 1-8): Admission Hall (hypnotist
+  reveal), Ward Of Beds (blind nurse stealth), Mirror Light (puzzle),
+  Wheelchair Corridor (nurse chase), Dark Ward (2 blind nurses stealth),
+  Split Switches (co-op valves + secret), Hypnotist Office (bow lamp-rope
+  puzzle), Mirror Threshold (silver mirror exit).
+- Assets: CGTrader Abandoned Hospital F07 FBX atlaskits Royalty Free
+  (33 props extracted Assets/Models/Hospital16/, no textures in FBX zip -
+  institute materials applied), itch Modular Hospital Madduck textures
+  (Assets/Textures/Ch4/), HQ hospital bed tris.blend CC BY + wheelchair
+  IZaRTaX CC BY, Mixamo blind nurses (dark silhouette) + Parasite hypnotist.
+- Act auditor: 8 rooms, 560m rail, 4 puzzles, 2 stealth, 1 chase,
+  1 secret, 41.5min, Zero-Primitive PASS (ch4_act1_audit.txt). Chapter
+  quotas pending Acts2-4 (boss Act4).
+- Frame gate iterated 16/16b/16c: shattered floor texture -> stone tiles
+  mint, glowing handprint dimmed/shrunk, pale nurse -> dark silhouette,
+  cone IV stands removed, gate slab shrunk. Snapshots slice_ch4_v16/
+  8 rooms + contact viewed personally, means 35-42, black 10-15%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): F07 beds boxy,
+  nurse T-pose in edit captures (Walk in Play Mode), wall texture stripes.
+  No EXE built. Next: Ch4 Act2.

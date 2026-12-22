@@ -102,3 +102,4 @@ terms before release. Demon Doll (HelenNova, Custom License) downloaded but
 NOT used; verify terms before any use.
 - Kenney Factory Kit 3.0 — Kenney — CC0 — https://kenney.nl/assets/factory-kit
 - Circus Wagon — R3g3nerator — CGTrader https://www.cgtrader.com/free-3d-models/car/antique-car/circus-wagon — free, Custom License (verify terms before commercial) (Ch3)
+- Abandoned Hospital Free Horror Hospital Ward and Corridor (F07 FBX props) — atlaskits — CGTrader Royalty Free — https://www.cgtrader.com/free-3d-models/interior/other/abandoned-hospital-free-horror-hospital-ward-and-corridor
