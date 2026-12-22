@@ -63590,7 +63590,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.08
   far clip plane: 120
   field of view: 40
   orthographic: 0
@@ -63645,10 +63645,10 @@ MonoBehaviour:
   baseDistance: 6.4
   separationZoom: 0.55
   minDistance: 4.8
-  maxDistance: 10
+  maxDistance: 8
   lookHeight: 0.55
-  interiorMaxAbsZ: 4.4
-  interiorMaxY: 2.6
+  interiorMaxAbsZ: 3.9
+  interiorMaxY: 2.9
   interiorMinY: 0.7
   lookAheadTime: 0.35
   pullbackExtra: 0
@@ -272736,6 +272736,8 @@ MonoBehaviour:
   teleportDistance: 14
   arriveRadius: 0.45
   puzzleWaitPoint: {fileID: 0}
+  crouchCopyDelay: 0.25
+  handHoldDistance: 1.4
 --- !u!1 &1990696791
 GameObject:
   m_ObjectHideFlags: 0

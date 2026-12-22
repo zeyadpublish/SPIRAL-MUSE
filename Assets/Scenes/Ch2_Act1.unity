@@ -38437,8 +38437,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: ch2_act1_cp7
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &428612741
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -43076,7 +43079,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.08
   far clip plane: 120
   field of view: 40
   orthographic: 0
@@ -43131,12 +43134,14 @@ MonoBehaviour:
   baseDistance: 6.4
   separationZoom: 0.55
   minDistance: 4.8
-  maxDistance: 10
+  maxDistance: 8
   lookHeight: 0.55
-  interiorMaxAbsZ: 4.4
-  interiorMaxY: 2.6
+  interiorMaxAbsZ: 3.9
+  interiorMaxY: 2.9
   interiorMinY: 0.7
   lookAheadTime: 0.35
+  pullbackExtra: 0
+  pullbackSmoothTime: 1.6
   positionSmoothTime: 0.45
   lookSmoothTime: 0.35
 --- !u!114 &471465291
@@ -55539,8 +55544,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: ch2_act1_cp5
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &574338850
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -73606,21 +73614,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 746337775}
   m_Mesh: {fileID: -1664794671764248938, guid: e4e118e219cb1b424ba1d45a9c323b83, type: 3}
---- !u!115 &747334112
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CalloutListener
-  m_Namespace: Spiral.Coop
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &747628471
 GameObject:
   m_ObjectHideFlags: 0
@@ -88911,8 +88904,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: ch2_act1_cp3
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &886533591
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -141077,21 +141073,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1091669484}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &1414962442
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CheckpointTrigger
-  m_Namespace: Spiral.Core
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1416151909
 GameObject:
   m_ObjectHideFlags: 0
@@ -141476,8 +141457,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: ch2_act1_cp1
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &1418266764
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -175380,8 +175364,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: ch2_act1_cp8
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &1767896251
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -195854,6 +195841,8 @@ MonoBehaviour:
   teleportDistance: 14
   arriveRadius: 0.45
   puzzleWaitPoint: {fileID: 0}
+  crouchCopyDelay: 0.25
+  handHoldDistance: 1.4
 --- !u!1 &1991110418
 GameObject:
   m_ObjectHideFlags: 0

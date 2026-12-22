@@ -1989,21 +1989,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &155842754
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: StreamTrigger
-  m_Namespace: Spiral.Core
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &159896157
 GameObject:
   m_ObjectHideFlags: 0
@@ -6710,7 +6695,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.08
   far clip plane: 120
   field of view: 40
   orthographic: 0
@@ -6765,12 +6750,14 @@ MonoBehaviour:
   baseDistance: 6.4
   separationZoom: 0.55
   minDistance: 4.8
-  maxDistance: 10
+  maxDistance: 8
   lookHeight: 0.55
-  interiorMaxAbsZ: 4.4
-  interiorMaxY: 2.6
+  interiorMaxAbsZ: 3.9
+  interiorMaxY: 2.9
   interiorMinY: 0.7
   lookAheadTime: 0.35
+  pullbackExtra: 0
+  pullbackSmoothTime: 1.6
   positionSmoothTime: 0.45
   lookSmoothTime: 0.35
 --- !u!114 &471465291
@@ -10116,21 +10103,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &667283158
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CheckpointTrigger
-  m_Namespace: Spiral.Core
-  m_AssemblyName: Assembly-CSharp
 --- !u!1001 &668622727
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11390,21 +11362,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!115 &747334112
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CalloutListener
-  m_Namespace: Spiral.Coop
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &751650293
 GameObject:
   m_ObjectHideFlags: 0
@@ -14792,21 +14749,6 @@ Transform:
   - {fileID: 537363875}
   m_Father: {fileID: 1779742732}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &1048983249
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: UISoundBank
-  m_Namespace: Spiral.UI
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1053902770
 GameObject:
   m_ObjectHideFlags: 0
@@ -15139,9 +15081,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d12348f3d8939870c99720fd7c3afdd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.StreamTrigger
-  activateScene: Testbed_Act2
-  unloadScene: 
-  preloadOnly: 0
 --- !u!65 &1098671082
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17992,8 +17931,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: testbed_mid
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &1328666172
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25607,6 +25549,7 @@ MonoBehaviour:
   requiresArcher: 1
   requiresTinkerer: 1
   estimatedMinutes: 3
+  solved: 0
 --- !u!4 &1865394595
 Transform:
   m_ObjectHideFlags: 0
@@ -26339,8 +26282,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087bdf3b4d7f74a9e8f1b20ebc7df998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spiral.Core.CheckpointTrigger
-  checkpointId: testbed_start
-  system: {fileID: 1837988363}
+  checkpoints: []
+  kids: []
+  killY: -6
+  autosave: 1
+  activationRadius: 1.1
 --- !u!65 &1903985248
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -27426,6 +27372,8 @@ MonoBehaviour:
   teleportDistance: 14
   arriveRadius: 0.45
   puzzleWaitPoint: {fileID: 0}
+  crouchCopyDelay: 0.25
+  handHoldDistance: 1.4
 --- !u!1 &2000238385
 GameObject:
   m_ObjectHideFlags: 0
