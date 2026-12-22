@@ -949,3 +949,29 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Ch3 giant
   tilted existing props R4/R5, carousel reads as disc, Ch2 capture-cam
   foreground floor slabs, Ch2 Act3 dark. No EXE built.
+
+## Iteration 14 + Ch3 Act3 Gauntlet (2026-12-22)
+- Ch3 Act3 built (Ch3Act3Builder, rooms 17-24): Spotlight Crossfire
+  (stealth), Winch Trap III, Audience Stampede (chase), Hanging Dummy
+  Rope II (bow), Mirror-Shard Gallery (stealth), Carousel Winch,
+  Puppet Rows Deep, Mirror Maze Heart (secret+mirror). Act auditor:
+  8 rooms, 560m, 3 puzzles, 2 stealth, 1 chase, 1 secret, 35min,
+  Zero-Primitive PASS. Cumulative Acts1-3: 24 rooms, 1680m PASS,
+  8 puzzles PASS, 5 stealth PASS, 2 chases PASS, 3 secrets, 93min
+  PASS, boss pending Act4 (ch3_cumulative_audit.txt).
+- Tilted/giant props Acts1-2: 31 giants + 34 south FG blockers shrunk/
+  grounded/wall-laned; cannons shrunk x0.45 to north lane. Root cause
+  found: iter13 lights/captures used 60m centers, true spacing 56m -
+  lights re-placed at 56m, Acts1-2 rooms 3-8 no longer dark.
+- Carousel: SL_Carousel flat disc replaced with CAR_carousel angled
+  backdrop z5.6 + warm under-roof light; ferris re-placed fresh.
+  Detour: carousel pass rotated Room6 parent 28deg (contents flung
+  z-140, black R6 frames) - room parents reset identity (14d).
+- Act3 quality: violet/gold palette, per-room practicals, clean
+  floors, Carnival13 density, camera/occlusion/pullback, mirror silver.
+- Snapshots slice_ch3_v14/ all 24 rooms + contacts viewed personally
+  (iterated 14/14b/14c/14d): means Act1 33-50, Act2 27-43, Act3 32-62,
+  black <=7.5%, magenta 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): saturated
+  red tent/clown accents, carousel colors bright, ringmaster T-pose
+  in edit captures, floor hole pattern. No EXE built.
