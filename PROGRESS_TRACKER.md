@@ -975,3 +975,21 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): saturated
   red tent/clown accents, carousel colors bright, ringmaster T-pose
   in edit captures, floor hole pattern. No EXE built.
+
+## Ch3 Act4 Boss + Iteration 15 (2026-12-22)
+- Ch3 Act4 built (Ch3Act4Builder, rooms 25-32): Seated Silence
+  (stealth), Last Winch (puzzle+secret), Ringmaster Chase, Puppet
+  Gallery, Carousel Heart, Mirror Maze Deep (secret), Ringmaster
+  And Dummy boss arena, Mirror Escape. New RingmasterBoss.cs 3
+  phases: dummy spotlight search / chase / mirror lure.
+- CHAPTER 3 AUDIT PASS: 32 rooms, 2240m, 9 puzzles, 6 stealth,
+  3 chases, boss 1 (3 phases), 5 secrets, 126min, Zero-Primitive
+  clean (ch3_cumulative_audit.txt).
+- Iter15 frame-gate fix: lighting lift means 22-29 -> 42-53,
+  chalk handprint T-glow shrunk/dimmed, clean tiled floors (840),
+  ferris toned, boss staging closer + burgundy ringmaster,
+  saturated tone 273 slots. Snapshots slice_ch3_v15/ 8 rooms +
+  contact viewed personally.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): ringmaster
+  T-pose in edit captures, pink wash, low-poly carnival read.
+  No EXE built. Next: Ch4 Institute Act1.
