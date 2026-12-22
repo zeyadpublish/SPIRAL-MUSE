@@ -1085,3 +1085,33 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   foreground screen/IV slabs, wall texture stripes, boxy F07 beds,
   pale floor patches. Boss phases code-verified, not Play Mode
   recorded. No EXE built. Next: Ch5 Foundry Act1.
+
+## Ch5 Act1 Foundry of Hollows Arrival (2026-12-22)
+- Ch5_Act1 built (Ch5Act1Builder, rooms 1-8): Furnace Gate (warden
+  reveal, glass cases on conveyor to melt), Ash Crawler Rows (2 goblin
+  crawlers stealth), Pulley Cage (gear pulley + caged hollow doll,
+  valve puzzle), Steam Vent Run (warden chase), Wind Up Doll Gallery
+  (doll patrol stealth, valve keys), Twin Gears (co-op north/south
+  valves + secret), Crucible Heart (valve puzzle), Mirror Threshold
+  (silver mirror exit). Ember/ash palette, side diorama camera +
+  occlusion fade, pullback zones (entry/chase/mirror), spawn profile
+  staging, checkpoints, added to build settings (CampaignFlow
+  sequences Ch5_Act1).
+- Assets: Kenney Factory Kit CC0 (machine/hopper/scanner/pipe-valve/
+  cog, Factory12), itch PSX Industrial (pipes/generator/barrels/
+  cooling tower/reservoir/ventilation), HQ conveyor/crates/lantern/
+  coffin/beetle, SL Horror Doll wind-ups, Mixamo Pumpkinhulk Furnace
+  Warden + goblin ash crawlers, Sketchfab core valve/mirror/statue.
+- Act auditor: 8 rooms, 560m rail, 3 puzzles, 2 stealth, 1 chase,
+  1 secret, 33.5min, Zero-Primitive PASS (ch5_act1_audit.txt).
+  Chapter quotas pending Acts2-4 (boss Act4).
+- Frame gate iterated 20/20b/20c: south miniwall shrunk (brick slab
+  foreground), cog gears normalized by max dimension (Room6 mean
+  5.7 -> 22.7, giant dark disc gone), white dolls/bags/conveyor
+  toned, glass coffin gold blob -> ash stone, ambient/practical lift.
+  Snapshots slice_ch5_v20/ 8 rooms + contact viewed personally,
+  means 22.7-29.7, black 14-24%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): rooms dark
+  vs Ch4, shattered floor pattern, Room3 gate orange slab, warden/
+  crawler T-pose in edit captures (Walk in Play Mode), dolls small.
+  No EXE built. Next: Ch5 Act2.
