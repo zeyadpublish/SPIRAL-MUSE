@@ -1161,3 +1161,30 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   shattered floor pattern, pale tombstone glass cases,
   warden/crawler/doll T-pose edit captures (Walk in Play Mode),
   rooms dark vs Ch4. No EXE built. Next: Ch5 Act4 boss.
+
+## Ch5 Act4 Furnace Warden Boss (2026-12-22)
+- Ch5_Act4 built (Ch5Act4Builder, rooms 25-32): Molten Descent
+  (warden far, cases to melt), Silent Rows (+secret), Last Pulley
+  (the act's one puzzle), Bellows Gallery (wind-up patrols),
+  Hollow Choir (recast workers), Crucible Heart, Furnace Arena
+  (boss), Mirror Escape. Ember finale palette, side diorama camera
+  + occlusion fade, pullback zones (entry/boss reveal/mirror),
+  spawn profile staging, checkpoints (act=4), added to build
+  settings (CampaignFlow sequences Ch5_Act4).
+- New FurnaceWardenBoss.cs 3 phases SOUND-HUNTING: 1 Listen
+  (running loud/walking faint/crouched silent, loudest child in
+  hearing range flagged, head turns to noise), 2 Sound Hunt
+  (lumbers to loudest moving child, silent ignored), 3 Furnace
+  Lure (returns to furnace/mirror, kids escape). Boss 1.25x dark
+  silhouette, furnacePoint + mirrorPoint wired.
+- CHAPTER 5 AUDIT PASS (ch5_cumulative_audit.txt): 32 rooms,
+  2240m rail, 9 puzzles, 6 stealth, 3 chases, boss 1 (3 phases),
+  5 secrets, 123.5min, Zero-Primitive clean.
+- Frame gate iterated 23/23b personally: arena furnace ember slab
+  -> rust reservoir smaller; snapshots slice_ch5_v23/ 8 rooms +
+  contact viewed, means 31.2-36.4, black 16-23%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): shattered
+  floor pattern, pale tombstone cases, warden/doll T-pose edit
+  captures (Walk/Idle in Play Mode), rooms dark vs Ch4. Boss
+  phases code-verified, not Play Mode recorded. No EXE built.
+  Next: Ch6 Mirror Lighthouse Act1.
