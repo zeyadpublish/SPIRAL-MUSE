@@ -758,3 +758,26 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   foreground floor still dark. EXE v5 NOT built per Zeyad rule.
   Next: gameplay camera rail/clamp fix at spawn+mirror, angel material/
   placement, then re-record + EXE.
+
+## Ch1 slice iteration 6 (2026-12-22)
+- Gameplay camera: interiorMaxAbsZ 6.5->3.9 in ALL act scenes (was beyond
+  south wall z=-4.6, inside-wall near-black frames), hard z/y clamp on
+  desired+smoothed position in SplineDioramaCamera, pullback widens FOV
+  (+2.4/zone-m, cap 56) instead of exiting room.
+- Angels: were lying flat (bounds y1.2/z4.7) white in play lane; now
+  upright 2.3m, grounded, z=3.3 north wall, bone-grey Iter6_AngelStone.
+- White props: near-white materials toned (coffins/cases/skulls/cloth,
+  geo1_PBR speckled coffin, CaseGlass); stray emission pass reverted for
+  walls/lanterns (6c/6d/6e). Room1 foreground floor lights added;
+  GameplayCam_Room1 mean 96, 0% black.
+- DollPatrol: ease in/out at patrol ends, weight-shift roll + yaw wobble
+  (static mesh still, no rig - Blender rig attempt deferred, patrol reads
+  heavy now).
+- Snapshots slice_ch1_v6/ all 8 rooms + gameplay cams viewed: means
+  41-68, black <2.5%, angel upright grey Room3, no white blob.
+- FlowRecorder PASS, 34 frames analyzed: only f_000 boot black, no
+  inside-wall frames; ITER6_Flow.mp4 + flow_contact.png.
+- FRAME GATE still FAIL for EXE: spawn/mirror camera top-down-ish, green
+  cylinder prop at mirror, mirror white oval, Ch1_Act2 arrival frame dark.
+  EXE v5 NOT built per Zeyad rule. Next: camera height/look at spawn+
+  mirror, green prop/mirror material, Act2 arrival lighting, then EXE.
