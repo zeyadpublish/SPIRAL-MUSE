@@ -1058,3 +1058,30 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   hypnotist T-pose in edit captures (Walk/Idle in Play Mode),
   foreground screen slabs, wall texture stripes, boxy F07 beds.
   No EXE built. Next: Ch4 Act4 boss.
+
+## Ch4 Act4 Institute Hypnotist Boss (2026-12-22) — CHAPTER 4 COMPLETE
+- Ch4_Act4 built (Ch4Act4Builder, rooms 25-32): Memory Ward,
+  Pendulum Hall, Name Vault (+secret), Twin Mirror Valves (co-op
+  north/south split-path puzzle, the act's only puzzle), Nurse
+  Gallery, Erasure Theatre, Hypnotist Arena (boss), Mirror Escape.
+  Violet-mint finale palette, side diorama camera + occlusion fade,
+  pullback zones (entry/boss reveal/mirror), spawn profile staging,
+  checkpoints, added to build settings (CampaignFlow sequences Ch4_Act4).
+- New HypnotistBoss.cs 3 phases: 1 pendulum gaze spotlight sweep
+  (moving kids in cone flagged), 2 name hunt pursuit, 3 mirror lure
+  (drawn to own reflection, kids escape, names intact). Boss scaled
+  1.3x dark silhouette, gaze spotlight wired, mirrorPoint set from
+  Room8 mirror exit.
+- CHAPTER 4 AUDIT PASS (ch4_cumulative_audit.txt): 32 rooms,
+  2240m rail, 10 puzzles, 6 stealth, 3 chases, boss 1 (3 phases),
+  5 secrets, 140.5min, Zero-Primitive clean.
+- Frame gate iterated 19/19b: gaze spotlight was washing boss pale
+  in edit captures -> disabled until StartPhase(1), boss moved off
+  ceiling lamp, arena practical dimmed; boss now dark silhouette.
+  Snapshots slice_ch4_v19/ 8 rooms + contact viewed personally,
+  means 37-49, black 9-13%, white 0.
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): nurse/
+  hypnotist T-pose in edit captures (Walk/Idle in Play Mode),
+  foreground screen/IV slabs, wall texture stripes, boxy F07 beds,
+  pale floor patches. Boss phases code-verified, not Play Mode
+  recorded. No EXE built. Next: Ch5 Foundry Act1.
