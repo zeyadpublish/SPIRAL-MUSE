@@ -38,6 +38,7 @@ namespace Spiral.CameraRig
         public float pullbackSmoothTime = 1.6f;
         private float _pullbackCurrent;
         private float _pullbackVelocity;
+        private float _baseFov;
 
         [Header("Smoothing")]
         public float positionSmoothTime = 0.45f;
@@ -108,6 +109,19 @@ namespace Spiral.CameraRig
             Vector3 desiredPos = railPoint + camOffset;
             desiredPos.y = Mathf.Clamp(desiredPos.y,
                 interiorMinY, interiorMaxY);
+            // Hard interior clamp: camera NEVER inside/behind the south
+            // wall (iter6: 6.5 clamp put it in the wall, near-black frames).
+            desiredPos.z = Mathf.Clamp(desiredPos.z,
+                -interiorMaxAbsZ, interiorMaxAbsZ);
+            // Pullback inside an enclosed room widens FOV instead of
+            // exiting through the wall, so scale reveals still read.
+            var cam = GetComponent<Camera>();
+            if (cam != null)
+            {
+                if (_baseFov <= 0f) _baseFov = cam.fieldOfView;
+                cam.fieldOfView = Mathf.Clamp(
+                    _baseFov + _pullbackCurrent * 2.4f, _baseFov, 56f);
+            }
 
             Vector3 midpointVel = _initialized && Time.deltaTime > 0f
                 ? (midpoint - _lastMidpoint) / Time.deltaTime
@@ -124,8 +138,13 @@ namespace Spiral.CameraRig
             }
             else
             {
-                transform.position = Vector3.SmoothDamp(
+                var smoothed = Vector3.SmoothDamp(
                     transform.position, desiredPos, ref _posVelocity, positionSmoothTime);
+                smoothed.z = Mathf.Clamp(smoothed.z,
+                    -interiorMaxAbsZ, interiorMaxAbsZ);
+                smoothed.y = Mathf.Clamp(smoothed.y,
+                    interiorMinY, interiorMaxY);
+                transform.position = smoothed;
                 _smoothedLook = Vector3.SmoothDamp(
                     _smoothedLook, desiredLook, ref _lookVelocity, lookSmoothTime);
             }
