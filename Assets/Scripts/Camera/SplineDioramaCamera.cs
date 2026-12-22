@@ -109,6 +109,10 @@ namespace Spiral.CameraRig
             Vector3 desiredPos = railPoint + camOffset;
             desiredPos.y = Mathf.Clamp(desiredPos.y,
                 interiorMinY, interiorMaxY);
+            // Iter7 low-diorama pitch cap: camera never more than 1.45m
+            // above the kids, whatever the rail height (spawn/mirror
+            // frames read top-down when rail Y stacked with offset Y).
+            desiredPos.y = Mathf.Min(desiredPos.y, midpoint.y + 1.45f);
             // Hard interior clamp: camera NEVER inside/behind the south
             // wall (iter6: 6.5 clamp put it in the wall, near-black frames).
             desiredPos.z = Mathf.Clamp(desiredPos.z,
@@ -144,6 +148,7 @@ namespace Spiral.CameraRig
                     -interiorMaxAbsZ, interiorMaxAbsZ);
                 smoothed.y = Mathf.Clamp(smoothed.y,
                     interiorMinY, interiorMaxY);
+                smoothed.y = Mathf.Min(smoothed.y, midpoint.y + 1.45f);
                 transform.position = smoothed;
                 _smoothedLook = Vector3.SmoothDamp(
                     _smoothedLook, desiredLook, ref _lookVelocity, lookSmoothTime);
