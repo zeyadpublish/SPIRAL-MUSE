@@ -43081,7 +43081,7 @@ Camera:
     height: 1
   near clip plane: 0.08
   far clip plane: 120
-  field of view: 40
+  field of view: 44
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -43130,14 +43130,14 @@ MonoBehaviour:
   - {fileID: 1288084106}
   - {fileID: 1990659500}
   rail: {fileID: 764962456}
-  offsetDirection: {x: 0, y: 0.34, z: -1}
+  offsetDirection: {x: 0, y: 0.2, z: -1}
   baseDistance: 6.4
   separationZoom: 0.55
   minDistance: 4.8
   maxDistance: 8
-  lookHeight: 0.55
+  lookHeight: 0.62
   interiorMaxAbsZ: 3.9
-  interiorMaxY: 2.9
+  interiorMaxY: 2.05
   interiorMinY: 0.7
   lookAheadTime: 0.35
   pullbackExtra: 0
