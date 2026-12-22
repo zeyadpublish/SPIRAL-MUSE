@@ -925,3 +925,27 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
 - FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Ch2 rooms
   read samey across acts, foreground platform slabs, white cloth/case
   highlights remain, Kenney props dark silhouettes. No EXE built.
+
+## Iteration 13 (2026-12-22)
+- Ch2 per-act identity: palettes Act1 amber/teal, Act2 syrup green,
+  Act3 rust red, Act4 cold blue+red accent (fog/ambient/light recolor/
+  floor tint per act) + signature props per act (conveyor/hopper,
+  pipe-valve/machine, scanner/fortified, fortified/hopper). Cog and
+  conveyor-long signature attempts frame-gate rejected (giant blank
+  walls), replaced. Means Act1 34-51, Act2 37-51, Act3 28-38, Act4 33-49.
+- Slab rebuild: south DressS large shrunk/pushed north (Ch3 x4/act),
+  south FloorM2 rows darkened (168/act) for foreground depth.
+- Ch3 Acts1-2 carnival quality (centers 60m spacing found): camera/
+  occlusion/pullback, burgundy + teal palettes, per-room practicals,
+  clean floors, density from Low Poly Carnival pack (sign arch, clown
+  statue, ticket booth, mirror maze, big top, stalls, swing ride,
+  haunted house) + SL_Carousel + HQ_Ferris backdrop entry/exit +
+  CGTrader Circus Wagon (R3g3nerator, credited), muted carnival
+  material cycle, saturated existing dressing desaturated (647/640
+  slots). Assets in Assets/Models/Carnival13/. Means Act1 34-57,
+  Act2 31-43. Snapshots slice_ch2_v13/ + slice_ch3_v13/ all 48 rooms
+  + contacts viewed personally (iterated 13/13b/13c/13d; Xvfb + Unity
+  license reactivated mid-run).
+- FRAME GATE still FAIL for EXE (await Zeyad v5 verdict): Ch3 giant
+  tilted existing props R4/R5, carousel reads as disc, Ch2 capture-cam
+  foreground floor slabs, Ch2 Act3 dark. No EXE built.

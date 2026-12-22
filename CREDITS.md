@@ -101,3 +101,4 @@ License terms: CGTrader AI generated in user's account; verify commercial
 terms before release. Demon Doll (HelenNova, Custom License) downloaded but
 NOT used; verify terms before any use.
 - Kenney Factory Kit 3.0 — Kenney — CC0 — https://kenney.nl/assets/factory-kit
+- Circus Wagon — R3g3nerator — CGTrader https://www.cgtrader.com/free-3d-models/car/antique-car/circus-wagon — free, Custom License (verify terms before commercial) (Ch3)
