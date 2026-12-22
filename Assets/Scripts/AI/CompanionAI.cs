@@ -34,6 +34,14 @@ namespace Spiral.AI
         public float DistanceToPlayer =>
             player == null ? -1f : Vector3.Distance(transform.position, player.position);
 
+        [Header("LN3 grammar: posture copy + hand-hold sync")]
+        public float crouchCopyDelay = 0.25f;  // follower copies crouch a beat late
+        public float handHoldDistance = 1.4f;  // inside this, speeds sync (holding hands)
+        public bool IsHandHolding { get; private set; }
+        public bool CopiedCrouch { get; private set; }
+        private bool _crouchTarget;
+        private float _crouchTimer;
+
         private WeightedChildController _ctrl;
         private WeightedChildController _playerCtrl;
         private CalloutListener _listener;
@@ -132,7 +140,15 @@ namespace Spiral.AI
             Vector3 to = target - transform.position;
             to.y = 0f;
             float d = to.magnitude;
-            bool playerCrouch = _playerCtrl != null && _playerCtrl.IsCrouching;
+            bool playerCrouchRaw = _playerCtrl != null && _playerCtrl.IsCrouching;
+            // Follower crouch copy with short delay (posture reads as imitation).
+            if (playerCrouchRaw != _crouchTarget) { _crouchTarget = playerCrouchRaw; _crouchTimer = crouchCopyDelay; }
+            if (_crouchTimer > 0f) _crouchTimer -= Time.deltaTime;
+            else CopiedCrouch = _crouchTarget;
+            bool playerCrouch = CopiedCrouch;
+            // Hand-holding sync: close + player moving => match player speed.
+            float playerSpeed = _playerCtrl != null ? _playerCtrl.HorizontalVelocity.magnitude : 0f;
+            IsHandHolding = dist < handHoldDistance && playerSpeed > 0.25f && !playerCrouchRaw;
             if (d <= stopRadius)
             {
                 _ctrl.speedMultiplier = 1f;
@@ -142,7 +158,11 @@ namespace Spiral.AI
             Vector2 move = new Vector2(to.x, to.z).normalized;
             bool sprint = dist > runDistance && !playerCrouch;
             // Catch-up boost so companion can close on a sprinting player.
-            _ctrl.speedMultiplier = sprint ? 1.45f : 1f;
+            // Hand-holding: shared pace, no rubber-banding while together.
+            _ctrl.speedMultiplier = IsHandHolding
+                ? Mathf.Clamp(playerSpeed / 1.15f, 0.6f, 2.2f)
+                : sprint ? 1.45f : 1f;
+            if (IsHandHolding) sprint = playerSpeed > 1.6f;
             // Ease in near the target so the weighted controller settles.
             if (d < 0.8f) move *= Mathf.Clamp01(d / 0.8f) * 0.7f + 0.3f;
             _ctrl.SetTestInput(move, crouch: playerCrouch, sprint: sprint);
