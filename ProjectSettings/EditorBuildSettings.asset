@@ -56,5 +56,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ch3_Act3.unity
     guid: e0c7b1ca6d61e4be3a4bdfb740453921
+  - enabled: 1
+    path: Assets/Scenes/Ch3_Act4.unity
+    guid: 4078144a11ea8d1bbb1dadc769d0effd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
