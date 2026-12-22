@@ -878,3 +878,28 @@ frames viewed: skin exact/stable, gameplay dark top-down slice camera.
   prison texture highlights still blow locally, Act2 R2 white arch,
   Act3/4 dark foregrounds (black up to 27%), Act4 shattered debris floor
   + dark door slabs, doll static. No EXE built.
+
+## Ch1 slice iteration 11 (2026-12-22)
+- Act2 prison highlights: HeroEnv_Prison base 0.32->0.20 smooth .12,
+  Gallery ->0.34, Room1 point lights capped 14 (8 dimmed). R1 mean 40,
+  no blown white. White arch R2 = lambert9 pCylinder cluster: clone-
+  toned stone (381 slots x20-42); arch now bone-grey, R2 mean 61.
+  Iter11 over-toned shared Q_*/chalk/character materials; 11b restored
+  12 asset materials (means recovered Act2 40-61).
+- Act3/4 foreground lighting: Iter11_FG warm point fills per room
+  (intensity 17 range 14) + ambient flat lift 0.31/0.36/0.38.
+  Means Act3 52-65 (was 35-45), Act4 54-68 (was 34-47), black <=18%.
+- Act4 debris/slabs: shards are inside dressing meshes (renderer thin
+  found only 4); south CaseBack dark slabs (11) renderer-disabled,
+  glass remains. Shattered floor dressing still visible R1/R5-R8.
+- Doll hunt: HQ_Doll = seamstress diorama, Demon Doll Unreal-only.
+  Standing candidate Mixamo Zombiegirl 3m test shot beside static doll:
+  T-pose in edit capture, patchy white texture - REJECTED, not adopted.
+  Static Horror Doll patrol remains. Next: standing doll FBX download
+  or Blender re-rig in standing pose.
+- Capture warmup: first frame after scene open renders near-black
+  (lighting not ready); 11d warmup shots fix Act4 R1 10->57.
+- Snapshots slice_ch1_v11/ all 32 rooms + contacts + doll candidate
+  viewed personally. FRAME GATE still FAIL for EXE v6 (await Zeyad v5
+  verdict): Act4 shattered dressing, doll static, Act2 R4/R8 black
+  12-15%. No EXE built.
